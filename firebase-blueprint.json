@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "Report": {
+      "title": "Report",
+      "description": "Laporan temuan sisa makanan MBG yang dikirim masyarakat untuk dipilih kelompok murid.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "namaPelapor": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "lokasi": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "jenis": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tanggal": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "keterangan": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "foto": { "type": "string", "maxLength": 200000 },
+        "status": { "type": "string", "enum": ["Belum dipilih", "Sedang dikerjakan", "Selesai"] },
+        "chosenByGroupId": { "type": "string", "maxLength": 128 },
+        "chosenByGroupIds": { "type": "array", "description": "Daftar ID kelompok yang mengerjakan laporan ini (maksimal 30)." },
+        "createdAt": { "type": "string", "minLength": 1, "maxLength": 64 }
+      },
+      "required": ["id", "namaPelapor", "lokasi", "jenis", "tanggal", "keterangan", "foto", "status", "chosenByGroupId", "chosenByGroupIds", "createdAt"]
+    },
+    "Group": {
+      "title": "Group",
+      "description": "Data kelompok murid kelas IX beserta usulan solusi dan penilaian guru.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "kelas": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "members": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "reportId": { "type": "string", "maxLength": 128 },
+        "solution": { "type": "object", "description": "Usulan produk olahan bioteknologi dan status persetujuan guru." },
+        "stageAssessments": { "type": "object", "description": "Nilai guru (0-100) untuk bagian 1 sampai 4." },
+        "teacherAssessment": { "type": "object", "description": "Ringkasan rata-rata nilai akhir guru." },
+        "createdAt": { "type": "string", "minLength": 1, "maxLength": 64 }
+      },
+      "required": ["id", "name", "kelas", "members", "reportId", "solution", "stageAssessments", "teacherAssessment", "createdAt"]
+    },
+    "Stage": {
+      "title": "Stage",
+      "description": "Progres pengerjaan dan dokumentasi foto per bagian CSP (1=Tahap 1-4, 2=Tahap 5 Poster, 3=Tahap 6 Presentasi, 4=Tahap 7 Evaluasi).",
+      "type": "object",
+      "properties": {
+        "stageId": { "type": "number", "enum": [1, 2, 3, 4] },
+        "orientasi": { "type": "string", "maxLength": 4000 },
+        "tools": { "type": "string", "maxLength": 4000 },
+        "steps": { "type": "string", "maxLength": 4000 },
+        "notes": { "type": "string", "maxLength": 4000 },
+        "timeline": { "type": "array", "description": "Daftar linimasa pengerjaan proyek (maksimal 30 baris)." },
+        "execution": { "type": "string", "maxLength": 4000 },
+        "posterTitle": { "type": "string", "maxLength": 200 },
+        "posterSummary": { "type": "string", "maxLength": 4000 },
+        "observations": { "type": "array", "description": "Catatan observasi monitoring proyek (maksimal 30 baris)." },
+        "presentationTitle": { "type": "string", "maxLength": 200 },
+        "presentationLink": { "type": "string", "maxLength": 500 },
+        "bentuk": { "type": "string", "maxLength": 2000 },
+        "bau": { "type": "string", "maxLength": 2000 },
+        "manfaat": { "type": "string", "maxLength": 2000 },
+        "kesesuaian": { "type": "string", "maxLength": 2000 },
+        "berhasil": { "type": "string", "maxLength": 3000 },
+        "perbaiki": { "type": "string", "maxLength": 3000 },
+        "pelajaran": { "type": "string", "maxLength": 3000 },
+        "photos": { "type": "array", "description": "Maksimal 3 foto terkompresi (data URL JPEG <= 200KB per foto)." },
+        "completed": { "type": "boolean" },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": [
+        "stageId",
+        "orientasi",
+        "tools",
+        "steps",
+        "notes",
+        "timeline",
+        "execution",
+        "posterTitle",
+        "posterSummary",
+        "observations",
+        "presentationTitle",
+        "presentationLink",
+        "bentuk",
+        "bau",
+        "manfaat",
+        "kesesuaian",
+        "berhasil",
+        "perbaiki",
+        "pelajaran",
+        "photos",
+        "completed",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Tanggapan dan rating bintang masyarakat (1-5) untuk aktivitas kelompok murid.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "stageId": { "type": "number", "enum": [1, 2, 3, 4] },
+        "reviewer": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "rating": { "type": "number", "enum": [1, 2, 3, 4, 5] },
+        "comment": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "string", "minLength": 1, "maxLength": 64 }
+      },
+      "required": ["id", "stageId", "reviewer", "role", "rating", "comment", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Koleksi publik laporan sisa makanan MBG lintas perangkat."
+    },
+    "/groups/{groupId}": {
+      "schema": { "$ref": "#/entities/Group" },
+      "description": "Koleksi kelompok murid kelas IX beserta solusi dan penilaian guru."
+    },
+    "/groups/{groupId}/stages/{stageId}": {
+      "schema": { "$ref": "#/entities/Stage" },
+      "description": "Subkoleksi progres dan foto 4 bagian CSP milik masing-masing kelompok."
+    },
+    "/groups/{groupId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Subkoleksi ulasan dan rating bintang masyarakat per kelompok."
+    }
+  }
+}

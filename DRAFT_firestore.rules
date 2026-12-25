@@ -1,0 +1,291 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ============ GLOBAL PRIMITIVES ============
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidScore(val) {
+      return val == null || (val is number && val >= 0 && val <= 100);
+    }
+
+    function isValidStageAssessment(item) {
+      return item is map
+        && item.keys().hasAll(['score', 'comment', 'gradedAt'])
+        && item.keys().hasOnly(['score', 'comment', 'gradedAt'])
+        && isValidScore(item.score)
+        && isValidStr(item.comment, 0, 2000)
+        && isValidStr(item.gradedAt, 0, 64);
+    }
+
+    function isValidStageAssessmentsMap(m) {
+      return m is map
+        && m.keys().hasAll(['1', '2', '3', '4'])
+        && m.keys().hasOnly(['1', '2', '3', '4'])
+        && isValidStageAssessment(m['1'])
+        && isValidStageAssessment(m['2'])
+        && isValidStageAssessment(m['3'])
+        && isValidStageAssessment(m['4']);
+    }
+
+    function isValidSolution(sol) {
+      return sol is map
+        && sol.keys().hasAll(['title', 'microorganism', 'description', 'status', 'teacherNote', 'submittedAt', 'reviewedAt'])
+        && sol.keys().hasOnly(['title', 'microorganism', 'description', 'status', 'teacherNote', 'submittedAt', 'reviewedAt'])
+        && isValidStr(sol.title, 0, 160)
+        && isValidStr(sol.microorganism, 0, 160)
+        && isValidStr(sol.description, 0, 3000)
+        && sol.status in ['Belum diajukan', 'Menunggu', 'Perlu revisi', 'Disetujui']
+        && isValidStr(sol.teacherNote, 0, 2000)
+        && isValidStr(sol.submittedAt, 0, 64)
+        && isValidStr(sol.reviewedAt, 0, 64);
+    }
+
+    function isValidGroupIdList(lst) {
+      return lst is list
+        && lst.size() <= 30
+        && (lst.size() == 0 || isValidId(lst[0]));
+    }
+
+    function isValidPhotoList(lst) {
+      return lst is list
+        && lst.size() <= 3
+        && (lst.size() < 1 || isValidStr(lst[0], 0, 200000))
+        && (lst.size() < 2 || isValidStr(lst[1], 0, 200000))
+        && (lst.size() < 3 || isValidStr(lst[2], 0, 200000));
+    }
+
+    function isValidTimelineRow(row) {
+      return row is map
+        && row.keys().hasAll(['waktu', 'kegiatan', 'pj'])
+        && row.keys().hasOnly(['waktu', 'kegiatan', 'pj'])
+        && isValidStr(row.waktu, 0, 120)
+        && isValidStr(row.kegiatan, 0, 500)
+        && isValidStr(row.pj, 0, 160);
+    }
+
+    function isValidTimelineList(lst) {
+      return lst is list
+        && lst.size() <= 30
+        && (lst.size() == 0 || isValidTimelineRow(lst[0]));
+    }
+
+    function isValidObservationRow(row) {
+      return row is map
+        && row.keys().hasAll(['hari', 'perubahan', 'catatan'])
+        && row.keys().hasOnly(['hari', 'perubahan', 'catatan'])
+        && isValidStr(row.hari, 0, 120)
+        && isValidStr(row.perubahan, 0, 600)
+        && isValidStr(row.catatan, 0, 600);
+    }
+
+    function isValidObservationList(lst) {
+      return lst is list
+        && lst.size() <= 30
+        && (lst.size() == 0 || isValidObservationRow(lst[0]));
+    }
+
+    // ============ VALIDATION BLUEPRINTS ============
+    function isValidReport(data, reportId) {
+      return data.keys().hasAll(['id', 'namaPelapor', 'lokasi', 'jenis', 'tanggal', 'keterangan', 'foto', 'status', 'chosenByGroupId', 'chosenByGroupIds', 'createdAt'])
+        && data.keys().hasOnly(['id', 'namaPelapor', 'lokasi', 'jenis', 'tanggal', 'keterangan', 'foto', 'status', 'chosenByGroupId', 'chosenByGroupIds', 'createdAt'])
+        && data.id == reportId
+        && isValidId(data.id)
+        && isValidStr(data.namaPelapor, 1, 120)
+        && isValidStr(data.lokasi, 1, 200)
+        && isValidStr(data.jenis, 1, 120)
+        && isValidStr(data.tanggal, 1, 30)
+        && isValidStr(data.keterangan, 1, 3000)
+        && isValidStr(data.foto, 0, 200000)
+        && data.status in ['Belum dipilih', 'Sedang dikerjakan', 'Selesai']
+        && (data.chosenByGroupId == '' || isValidId(data.chosenByGroupId))
+        && isValidGroupIdList(data.chosenByGroupIds)
+        && isValidStr(data.createdAt, 1, 64);
+    }
+
+    function isValidGroup(data, groupId) {
+      return data.keys().hasAll(['id', 'name', 'kelas', 'members', 'reportId', 'solution', 'stageAssessments', 'teacherAssessment', 'createdAt'])
+        && data.keys().hasOnly(['id', 'name', 'kelas', 'members', 'reportId', 'solution', 'stageAssessments', 'teacherAssessment', 'createdAt'])
+        && data.id == groupId
+        && isValidId(data.id)
+        && isValidStr(data.name, 1, 120)
+        && isValidStr(data.kelas, 1, 60)
+        && isValidStr(data.members, 1, 600)
+        && (data.reportId == '' || isValidId(data.reportId))
+        && isValidSolution(data.solution)
+        && isValidStageAssessmentsMap(data.stageAssessments)
+        && isValidStageAssessment(data.teacherAssessment)
+        && isValidStr(data.createdAt, 1, 64);
+    }
+
+    function isValidStage(data, stageId) {
+      return data.keys().hasAll([
+          'stageId', 'orientasi', 'tools', 'steps', 'notes', 'timeline', 'execution',
+          'posterTitle', 'posterSummary', 'observations',
+          'presentationTitle', 'presentationLink', 'bentuk', 'bau', 'manfaat', 'kesesuaian',
+          'berhasil', 'perbaiki', 'pelajaran',
+          'photos', 'completed', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'stageId', 'orientasi', 'tools', 'steps', 'notes', 'timeline', 'execution',
+          'posterTitle', 'posterSummary', 'observations',
+          'presentationTitle', 'presentationLink', 'bentuk', 'bau', 'manfaat', 'kesesuaian',
+          'berhasil', 'perbaiki', 'pelajaran',
+          'photos', 'completed', 'updatedAt'
+        ])
+        && stageId in ['1', '2', '3', '4']
+        && data.stageId is int
+        && data.stageId >= 1 && data.stageId <= 4
+        && string(data.stageId) == stageId
+        && isValidStr(data.orientasi, 0, 4000)
+        && isValidStr(data.tools, 0, 4000)
+        && isValidStr(data.steps, 0, 4000)
+        && isValidStr(data.notes, 0, 4000)
+        && isValidTimelineList(data.timeline)
+        && isValidStr(data.execution, 0, 4000)
+        && isValidStr(data.posterTitle, 0, 200)
+        && isValidStr(data.posterSummary, 0, 4000)
+        && isValidObservationList(data.observations)
+        && isValidStr(data.presentationTitle, 0, 200)
+        && isValidStr(data.presentationLink, 0, 500)
+        && isValidStr(data.bentuk, 0, 2000)
+        && isValidStr(data.bau, 0, 2000)
+        && isValidStr(data.manfaat, 0, 2000)
+        && isValidStr(data.kesesuaian, 0, 2000)
+        && isValidStr(data.berhasil, 0, 3000)
+        && isValidStr(data.perbaiki, 0, 3000)
+        && isValidStr(data.pelajaran, 0, 3000)
+        && isValidPhotoList(data.photos)
+        && data.completed is bool
+        && isValidStr(data.updatedAt, 0, 64);
+    }
+
+    function isValidReview(data, reviewId) {
+      return data.keys().hasAll(['id', 'stageId', 'reviewer', 'role', 'rating', 'comment', 'createdAt'])
+        && data.keys().hasOnly(['id', 'stageId', 'reviewer', 'role', 'rating', 'comment', 'createdAt'])
+        && data.id == reviewId
+        && isValidId(data.id)
+        && data.stageId is int
+        && data.stageId >= 1 && data.stageId <= 4
+        && isValidStr(data.reviewer, 1, 120)
+        && isValidStr(data.role, 1, 80)
+        && data.rating is number
+        && data.rating >= 1 && data.rating <= 5
+        && isValidStr(data.comment, 1, 2000)
+        && isValidStr(data.createdAt, 1, 64);
+    }
+
+    // ============ /reports/{reportId} ============
+    match /reports/{reportId} {
+      // Public citizen science board (no login required by app design)
+      allow get: if isValidId(reportId);
+      allow list: if resource.data.status in ['Belum dipilih', 'Sedang dikerjakan', 'Selesai'];
+
+      allow create: if isValidId(reportId)
+        && isValidReport(incoming(), reportId);
+
+      allow update: if isValidId(reportId)
+        && isValidReport(incoming(), reportId)
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && (
+          // Action: Update report status / claiming groups
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'chosenByGroupId', 'chosenByGroupIds']) ||
+          // Action: Full edit/restore (excluding immutable id & createdAt)
+          incoming().diff(existing()).affectedKeys().hasOnly(['namaPelapor', 'lokasi', 'jenis', 'tanggal', 'keterangan', 'foto', 'status', 'chosenByGroupId', 'chosenByGroupIds'])
+        );
+
+      allow delete: if isValidId(reportId);
+    }
+
+    // ============ /groups/{groupId} ============
+    match /groups/{groupId} {
+      // Public student project showcase (no login required by app design)
+      allow get: if isValidId(groupId);
+      allow list: if resource.data.solution.status in ['Belum diajukan', 'Menunggu', 'Perlu revisi', 'Disetujui'];
+
+      allow create: if isValidId(groupId)
+        && isValidGroup(incoming(), groupId);
+
+      allow update: if isValidId(groupId)
+        && isValidGroup(incoming(), groupId)
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && (
+          // Action: Claim or detach report
+          incoming().diff(existing()).affectedKeys().hasOnly(['reportId']) ||
+          // Action: Submit or review solution
+          incoming().diff(existing()).affectedKeys().hasOnly(['solution']) ||
+          // Action: Teacher stage grading
+          incoming().diff(existing()).affectedKeys().hasOnly(['stageAssessments', 'teacherAssessment']) ||
+          // Action: Full group metadata sync/restore
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'kelas', 'members', 'reportId', 'solution', 'stageAssessments', 'teacherAssessment'])
+        );
+
+      allow delete: if isValidId(groupId);
+
+      // -------- /groups/{groupId}/stages/{stageId} --------
+      match /stages/{stageId} {
+        allow get: if isValidId(groupId)
+          && stageId in ['1', '2', '3', '4']
+          && exists(/databases/$(database)/documents/groups/$(groupId));
+        allow list: if resource.data.stageId in [1, 2, 3, 4];
+
+        allow create: if isValidId(groupId)
+          && isValidStage(incoming(), stageId)
+          && exists(/databases/$(database)/documents/groups/$(groupId));
+
+        allow update: if isValidId(groupId)
+          && isValidStage(incoming(), stageId)
+          && exists(/databases/$(database)/documents/groups/$(groupId))
+          && incoming().stageId == existing().stageId
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'orientasi', 'tools', 'steps', 'notes', 'timeline', 'execution',
+            'posterTitle', 'posterSummary', 'observations',
+            'presentationTitle', 'presentationLink', 'bentuk', 'bau', 'manfaat', 'kesesuaian',
+            'berhasil', 'perbaiki', 'pelajaran',
+            'photos', 'completed', 'updatedAt'
+          ]);
+
+        allow delete: if isValidId(groupId)
+          && stageId in ['1', '2', '3', '4'];
+      }
+
+      // -------- /groups/{groupId}/reviews/{reviewId} --------
+      match /reviews/{reviewId} {
+        allow get: if isValidId(groupId)
+          && isValidId(reviewId)
+          && exists(/databases/$(database)/documents/groups/$(groupId));
+        allow list: if resource.data.rating in [1, 2, 3, 4, 5];
+
+        allow create: if isValidId(groupId)
+          && isValidId(reviewId)
+          && isValidReview(incoming(), reviewId)
+          && exists(/databases/$(database)/documents/groups/$(groupId));
+
+        allow update: if false;
+
+        allow delete: if isValidId(groupId)
+          && isValidId(reviewId);
+      }
+    }
+  }
+}

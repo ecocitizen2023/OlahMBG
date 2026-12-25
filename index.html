@@ -3595,8 +3595,8 @@
         <p>Tampilan OlahMBG menyesuaikan ukuran layar laptop maupun HP secara otomatis, jadi pengguna HP tidak perlu mengaktifkan mode situs <em>desktop</em>. Pada layar kecil, menu atas diringkas ke tombol garis tiga.</p>
         <h3>Penyimpanan Data</h3>
         <ul>
-          <li>Laman ini murni statis tanpa <em>backend</em> atau <em>database cloud</em>. Pengisian 7 sintaks proyek murid diarahkan langsung ke Google Form pada tab baru.</li>
-          <li>Data laporan, kelompok, nilai, ulasan, dan foto di laman ini tersimpan di penyimpanan lokal <em>browser</em> (<em>localStorage</em>), dengan tombol Cadangan JSON, Pulihkan JSON, dan CSV Rekap.</li>
+          <li>Seluruh data laporan masyarakat, kelompok murid, progres tahap, foto, nilai guru, dan ulasan publik tersinkron otomatis lintas perangkat melalui <em>database cloud</em> (Firebase Firestore).</li>
+          <li>Penyimpanan lokal <em>browser</em> (<em>localStorage</em>) hanya digunakan sebagai <em>cache</em> cepat saat halaman dibuka, lengkap dengan fitur Cadangan JSON, Pulihkan JSON, dan CSV Rekap.</li>
           <li>Tombol Unduh <em>File</em> HTML Tunggal di bagian bawah halaman menghasilkan satu <em>file</em> OlahMBG lengkap.</li>
         </ul>
         <h3>Kontak Ahli Pendamping</h3>
@@ -4060,6 +4060,30 @@
         showToast("Penyimpanan browser penuh. Hapus sebagian foto lama atau ekspor cadangan JSON.", true);
         return false;
       }
+    }
+
+    function syncAffectedReportsToCloud(reportIds) {
+      if (!window.OlahMBGCloud || !Array.isArray(reportIds)) return;
+      const uniqueIds = Array.from(new Set(reportIds.filter(Boolean)));
+      if (!uniqueIds.length) return;
+      syncReportStatuses(state.data);
+      const targets = uniqueIds.map(function (rid) { return getReportById(rid); }).filter(Boolean);
+      if (targets.length) {
+        void window.OlahMBGCloud.updateReportStatuses(targets);
+      }
+    }
+
+    function isUserActivelyEditingForm() {
+      const active = document.activeElement;
+      if (!active) return false;
+      const tag = active.tagName;
+      if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") return false;
+      if (active.type === "search") return false;
+      return Boolean(
+        active.closest("#view-kelompok") ||
+        active.closest("#view-guru") ||
+        active.closest("[data-public-review-form]")
+      );
     }
 
     function getReportById(id) {
@@ -4664,6 +4688,10 @@
           const prevRepId = activeGroup.reportId;
           activeGroup.reportId = rep.id;
           saveData();
+          if (window.OlahMBGCloud) {
+            void window.OlahMBGCloud.updateGroupFields(activeGroup.id, { reportId: rep.id });
+            syncAffectedReportsToCloud([prevRepId, rep.id]);
+          }
           closeModal("claimModal");
           showToast(activeGroup.name + " berhasil memilih laporan ini.");
           navigate("kelompok");
@@ -4680,6 +4708,10 @@
           g.reportId = rep.id;
           setActiveGroup(g.id);
           saveData();
+          if (window.OlahMBGCloud) {
+            void window.OlahMBGCloud.updateGroupFields(g.id, { reportId: rep.id });
+            syncAffectedReportsToCloud([prevRepId, rep.id]);
+          }
           closeModal("claimModal");
           showToast(g.name + " berhasil memilih laporan ini.");
           navigate("kelompok");
@@ -4726,6 +4758,11 @@
         state.data.groups.push(newGrp);
         setActiveGroup(newGrp.id);
         saveData();
+        if (window.OlahMBGCloud) {
+          void window.OlahMBGCloud.upsertGroup(newGrp, true).then(function (ok) {
+            if (ok) syncAffectedReportsToCloud([rep.id]);
+          });
+        }
         closeModal("claimModal");
         showToast("Kelompok " + name + " terdaftar dan memilih laporan ini.");
         navigate("kelompok");
@@ -5207,6 +5244,9 @@
           group.solution.status = "Menunggu";
           group.solution.submittedAt = new Date().toISOString();
           saveData();
+          if (window.OlahMBGCloud) {
+            void window.OlahMBGCloud.updateGroupFields(group.id, { solution: group.solution });
+          }
           showToast("Pengajuan solusi berhasil dikirim ke guru.");
           renderRuangKelompok();
         };
@@ -5216,6 +5256,9 @@
         btn.onclick = function () {
           readCurrentStageInputsIntoObject(stage.id, group.stages[stage.id]);
           saveData();
+          if (window.OlahMBGCloud) {
+            void window.OlahMBGCloud.upsertStage(group.id, stage.id, group.stages[stage.id]);
+          }
           state.activeStageId = parseInt(btn.getAttribute("data-stage-nav"), 10);
           renderRuangKelompok();
         };
@@ -5227,6 +5270,9 @@
           if (stage.id > 1) {
             readCurrentStageInputsIntoObject(stage.id, group.stages[stage.id]);
             saveData();
+            if (window.OlahMBGCloud) {
+              void window.OlahMBGCloud.upsertStage(group.id, stage.id, group.stages[stage.id]);
+            }
             state.activeStageId = stage.id - 1;
             renderRuangKelompok();
           }
@@ -5239,6 +5285,9 @@
           if (stage.id < 4) {
             readCurrentStageInputsIntoObject(stage.id, group.stages[stage.id]);
             saveData();
+            if (window.OlahMBGCloud) {
+              void window.OlahMBGCloud.upsertStage(group.id, stage.id, group.stages[stage.id]);
+            }
             state.activeStageId = stage.id + 1;
             renderRuangKelompok();
           }
@@ -5251,6 +5300,9 @@
           readCurrentStageInputsIntoObject(stage.id, group.stages[stage.id]);
           group.stages[1].timeline.push({ waktu: "", kegiatan: "", pj: "" });
           saveData();
+          if (window.OlahMBGCloud) {
+            void window.OlahMBGCloud.upsertStage(group.id, 1, group.stages[1]);
+          }
           renderRuangKelompok();
         };
       }
@@ -5261,6 +5313,9 @@
           const idx = parseInt(btn.getAttribute("data-remove-tl"), 10);
           group.stages[1].timeline.splice(idx, 1);
           saveData();
+          if (window.OlahMBGCloud) {
+            void window.OlahMBGCloud.upsertStage(group.id, 1, group.stages[1]);
+          }
           renderRuangKelompok();
         };
       });
@@ -5271,6 +5326,9 @@
           readCurrentStageInputsIntoObject(stage.id, group.stages[stage.id]);
           group.stages[2].observations.push({ hari: "", perubahan: "", catatan: "" });
           saveData();
+          if (window.OlahMBGCloud) {
+            void window.OlahMBGCloud.upsertStage(group.id, 2, group.stages[2]);
+          }
           renderRuangKelompok();
         };
       }
@@ -5281,6 +5339,9 @@
           const idx = parseInt(btn.getAttribute("data-remove-obs"), 10);
           group.stages[2].observations.splice(idx, 1);
           saveData();
+          if (window.OlahMBGCloud) {
+            void window.OlahMBGCloud.upsertStage(group.id, 2, group.stages[2]);
+          }
           renderRuangKelompok();
         };
       });
@@ -5306,6 +5367,9 @@
             }
           }
           saveData();
+          if (window.OlahMBGCloud) {
+            void window.OlahMBGCloud.upsertStage(group.id, stage.id, group.stages[stage.id]);
+          }
           renderRuangKelompok();
         };
       }
@@ -5319,6 +5383,10 @@
             group.stages[stage.id].completed = false;
           }
           saveData();
+          if (window.OlahMBGCloud) {
+            void window.OlahMBGCloud.upsertStage(group.id, stage.id, group.stages[stage.id]);
+            syncAffectedReportsToCloud(group.reportId ? [group.reportId] : []);
+          }
           renderRuangKelompok();
         };
       });
@@ -5378,6 +5446,13 @@
 
         sObj.updatedAt = todayISO();
         if (saveData()) {
+          if (window.OlahMBGCloud) {
+            void window.OlahMBGCloud.upsertStage(group.id, stage.id, sObj).then(function (ok) {
+              if (ok && group.reportId) {
+                syncAffectedReportsToCloud([group.reportId]);
+              }
+            });
+          }
           showToast(sObj.completed ? (stage.code + " ditandai selesai (100%).") : ("Progres " + stage.code + " disimpan."));
           renderRuangKelompok();
         }
@@ -5494,6 +5569,11 @@
         state.data.groups.push(g);
         setActiveGroup(g.id);
         saveData();
+        if (window.OlahMBGCloud) {
+          void window.OlahMBGCloud.upsertGroup(g, true).then(function (ok) {
+            if (ok && reportId) syncAffectedReportsToCloud([reportId]);
+          });
+        }
         showToast("Ruang kerja " + name + " berhasil dibuat.");
         renderRuangKelompok();
       };
@@ -5720,6 +5800,9 @@
           g.solution.teacherNote = note;
           g.solution.reviewedAt = new Date().toISOString();
           saveData();
+          if (window.OlahMBGCloud) {
+            void window.OlahMBGCloud.updateGroupFields(g.id, { solution: g.solution });
+          }
           showToast("Solusi " + g.name + " telah disetujui.");
           renderHalamanGuru();
         };
@@ -5741,6 +5824,9 @@
           g.solution.teacherNote = note;
           g.solution.reviewedAt = new Date().toISOString();
           saveData();
+          if (window.OlahMBGCloud) {
+            void window.OlahMBGCloud.updateGroupFields(g.id, { solution: g.solution });
+          }
           showToast("Permintaan revisi dikirim ke " + g.name + ".");
           renderHalamanGuru();
         };
@@ -5780,6 +5866,12 @@
             gradedAt: todayISO()
           };
           saveData();
+          if (window.OlahMBGCloud) {
+            void window.OlahMBGCloud.updateGroupFields(g.id, {
+              stageAssessments: g.stageAssessments,
+              teacherAssessment: g.teacherAssessment
+            });
+          }
           showToast("Nilai " + stCfg.code + " untuk " + g.name + " disimpan (berlaku untuk semua anggota).");
           renderHalamanGuru();
         };
@@ -5796,6 +5888,9 @@
             function () {
               g.communityReviews = g.communityReviews.filter(function (rv) { return rv.id !== parts[1]; });
               saveData();
+              if (window.OlahMBGCloud) {
+                void window.OlahMBGCloud.deleteReview(g.id, parts[1]);
+              }
               showToast("Ulasan masyarakat dihapus.");
               renderHalamanGuru();
             }
@@ -5817,6 +5912,11 @@
               state.data.groups = state.data.groups.filter(function (x) { return x.id !== gid; });
               if (state.activeGroupId === gid) setActiveGroup("");
               saveData();
+              if (window.OlahMBGCloud) {
+                void window.OlahMBGCloud.deleteGroup(gid, revIds).then(function (ok) {
+                  if (ok && affectedRepId) syncAffectedReportsToCloud([affectedRepId]);
+                });
+              }
               showToast(g.name + " dihapus.");
               renderHalamanGuru();
             }
@@ -5964,6 +6064,9 @@
               state.data.reports = state.data.reports.filter(function (x) { return x.id !== rid; });
               affectedGroups.forEach(function (g) { g.reportId = ""; });
               saveData();
+              if (window.OlahMBGCloud) {
+                void window.OlahMBGCloud.deleteReport(rid, affectedGroups);
+              }
               showToast("Laporan dihapus.");
               renderHalamanGuru();
             }
@@ -6269,6 +6372,9 @@
           state.draftRatings[gid] = 0;
           state.publicReviewOpen[gid] = false;
           saveData();
+          if (window.OlahMBGCloud) {
+            void window.OlahMBGCloud.addReview(gid, newReview);
+          }
           showToast("Terima kasih! Penilaian untuk " + g.name + " sudah tampil terbuka.");
           renderAktivitasMurid();
         };
@@ -6638,6 +6744,9 @@
           state.data.reports.shift();
           return;
         }
+        if (window.OlahMBGCloud) {
+          void window.OlahMBGCloud.upsertReport(newReport);
+        }
 
         err.style.display = "none";
         document.getElementById("reportForm").reset();
@@ -6865,6 +6974,9 @@
               state.data = prevData;
               return;
             }
+            if (window.OlahMBGCloud) {
+              void window.OlahMBGCloud.importAllData(state.data);
+            }
             showToast("Cadangan data berhasil dipulihkan.");
             renderCurrentView();
           } catch (e) {
@@ -6887,6 +6999,9 @@
             state.data = createSeedData();
             setActiveGroup("");
             saveData();
+            if (window.OlahMBGCloud) {
+              void window.OlahMBGCloud.resetAllData(oldReports, oldGroups);
+            }
             showToast("Seluruh data berhasil direset ke 0.");
             renderCurrentView();
           }
@@ -6983,6 +7098,50 @@
         };
       }
 
+      /* Sinkronisasi real-time lintas perangkat (Firebase Firestore) */
+      state.pendingCloudRender = false;
+      window.OlahMBGAppBridge = {
+        onCloudData: function (payload) {
+          if (!payload || typeof payload !== "object") return;
+          state.data = normalizeData({
+            reports: Array.isArray(payload.reports) ? payload.reports : [],
+            groups: Array.isArray(payload.groups) ? payload.groups : []
+          });
+          if (state.activeGroupId && !getGroupById(state.activeGroupId)) {
+            state.activeGroupId = "";
+            localStorage.removeItem(SESSION_GROUP_KEY);
+          }
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+          } catch (_) {
+            /* Abaikan jika cache lokal penuh */
+          }
+          if (isUserActivelyEditingForm()) {
+            state.pendingCloudRender = true;
+            return;
+          }
+          state.pendingCloudRender = false;
+          renderCurrentView();
+        },
+        onSyncError: function (message) {
+          if (message) showToast(message, true);
+        }
+      };
+
+      document.addEventListener("focusout", function () {
+        if (!state.pendingCloudRender) return;
+        setTimeout(function () {
+          if (state.pendingCloudRender && !isUserActivelyEditingForm()) {
+            state.pendingCloudRender = false;
+            renderCurrentView();
+          }
+        }, 120);
+      });
+
+      if (window.OlahMBGCloud && typeof window.OlahMBGCloud.start === "function") {
+        window.OlahMBGCloud.start();
+      }
+
       /* Sinkronisasi otomatis antar tab pada browser/perangkat yang sama */
       window.addEventListener("storage", function (ev) {
         if (ev.key === STORAGE_KEY) {
@@ -6990,7 +7149,9 @@
           if (state.activeGroupId && !getGroupById(state.activeGroupId)) {
             state.activeGroupId = "";
           }
-          renderCurrentView();
+          if (!isUserActivelyEditingForm()) {
+            renderCurrentView();
+          }
         }
       });
 
@@ -7006,6 +7167,7 @@
     init();
   })();
   </script>
+  <script type="module" src="/src/firebaseSync.ts"></script>
 
 </body>
 </html>
