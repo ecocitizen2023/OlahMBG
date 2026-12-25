@@ -19,6 +19,12 @@ service cloud.firestore {
       return resource.data;
     }
 
+    function isTeacher() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'ecocitizen2023@gmail.com';
+    }
+
     function isValidStr(val, minLen, maxLen) {
       return val is string && val.size() >= minLen && val.size() <= maxLen;
     }
@@ -44,6 +50,14 @@ service cloud.firestore {
         && isValidStageAssessment(m['2'])
         && isValidStageAssessment(m['3'])
         && isValidStageAssessment(m['4']);
+    }
+
+    function hasNoScores(sa, ta) {
+      return sa['1'].score == null
+        && sa['2'].score == null
+        && sa['3'].score == null
+        && sa['4'].score == null
+        && ta.score == null;
     }
 
     function isValidSolution(sol) {
@@ -195,52 +209,71 @@ service cloud.firestore {
 
     // ============ /reports/{reportId} ============
     match /reports/{reportId} {
-      // Public citizen science board (no login required by app design)
+      // Public citizen science board
       allow get: if isValidId(reportId);
       allow list: if resource.data.status in ['Belum dipilih', 'Sedang dikerjakan', 'Selesai'];
 
+      // Anyone can submit a new MBG waste report
       allow create: if isValidId(reportId)
         && isValidReport(incoming(), reportId);
 
+      // Students can update status/claiming groups; only verified teacher can fully edit/restore
       allow update: if isValidId(reportId)
         && isValidReport(incoming(), reportId)
         && incoming().id == existing().id
         && incoming().createdAt == existing().createdAt
         && (
-          // Action: Update report status / claiming groups
           incoming().diff(existing()).affectedKeys().hasOnly(['status', 'chosenByGroupId', 'chosenByGroupIds']) ||
-          // Action: Full edit/restore (excluding immutable id & createdAt)
-          incoming().diff(existing()).affectedKeys().hasOnly(['namaPelapor', 'lokasi', 'jenis', 'tanggal', 'keterangan', 'foto', 'status', 'chosenByGroupId', 'chosenByGroupIds'])
+          (isTeacher() && incoming().diff(existing()).affectedKeys().hasOnly(['namaPelapor', 'lokasi', 'jenis', 'tanggal', 'keterangan', 'foto', 'status', 'chosenByGroupId', 'chosenByGroupIds']))
         );
 
-      allow delete: if isValidId(reportId);
+      // Only verified teacher Google account can delete reports
+      allow delete: if isValidId(reportId) && isTeacher();
     }
 
     // ============ /groups/{groupId} ============
     match /groups/{groupId} {
-      // Public student project showcase (no login required by app design)
+      // Public student project showcase
       allow get: if isValidId(groupId);
       allow list: if resource.data.solution.status in ['Belum diajukan', 'Menunggu', 'Perlu revisi', 'Disetujui'];
 
+      // Students can register a group ONLY with null grades & unapproved solution; teacher can restore any valid group
       allow create: if isValidId(groupId)
-        && isValidGroup(incoming(), groupId);
+        && isValidGroup(incoming(), groupId)
+        && (
+          isTeacher() ||
+          (
+            hasNoScores(incoming().stageAssessments, incoming().teacherAssessment)
+            && incoming().solution.status in ['Belum diajukan', 'Menunggu']
+            && incoming().solution.teacherNote == ''
+            && incoming().solution.reviewedAt == ''
+          )
+        );
 
       allow update: if isValidId(groupId)
         && isValidGroup(incoming(), groupId)
         && incoming().id == existing().id
         && incoming().createdAt == existing().createdAt
         && (
-          // Action: Claim or detach report
+          // Action: Claim or detach report (student or teacher)
           incoming().diff(existing()).affectedKeys().hasOnly(['reportId']) ||
-          // Action: Submit or review solution
-          incoming().diff(existing()).affectedKeys().hasOnly(['solution']) ||
-          // Action: Teacher stage grading
-          incoming().diff(existing()).affectedKeys().hasOnly(['stageAssessments', 'teacherAssessment']) ||
-          // Action: Full group metadata sync/restore
-          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'kelas', 'members', 'reportId', 'solution', 'stageAssessments', 'teacherAssessment'])
+          // Action: Student submits or resubmits solution for review (cannot self-approve or edit teacherNote/reviewedAt)
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['solution'])
+            && incoming().solution.status == 'Menunggu'
+            && incoming().solution.teacherNote == existing().solution.teacherNote
+            && incoming().solution.reviewedAt == existing().solution.reviewedAt
+          ) ||
+          // Action: Verified teacher approves or requests revision on solution
+          (isTeacher() && incoming().diff(existing()).affectedKeys().hasOnly(['solution'])) ||
+          // Action: Verified teacher saves stage grades and overall average
+          (isTeacher() && incoming().diff(existing()).affectedKeys().hasOnly(['stageAssessments', 'teacherAssessment'])) ||
+          // Action: Verified teacher full group metadata restore/update
+          (isTeacher() && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'kelas', 'members', 'reportId', 'solution', 'stageAssessments', 'teacherAssessment']))
         );
 
-      allow delete: if isValidId(groupId);
+      // Only verified teacher Google account can delete groups
+      allow delete: if isValidId(groupId) && isTeacher();
 
       // -------- /groups/{groupId}/stages/{stageId} --------
       match /stages/{stageId} {
@@ -265,8 +298,10 @@ service cloud.firestore {
             'photos', 'completed', 'updatedAt'
           ]);
 
+        // Only verified teacher Google account can delete stages
         allow delete: if isValidId(groupId)
-          && stageId in ['1', '2', '3', '4'];
+          && stageId in ['1', '2', '3', '4']
+          && isTeacher();
       }
 
       // -------- /groups/{groupId}/reviews/{reviewId} --------
@@ -283,8 +318,10 @@ service cloud.firestore {
 
         allow update: if false;
 
+        // Only verified teacher Google account can delete community reviews
         allow delete: if isValidId(groupId)
-          && isValidId(reviewId);
+          && isValidId(reviewId)
+          && isTeacher();
       }
     }
   }

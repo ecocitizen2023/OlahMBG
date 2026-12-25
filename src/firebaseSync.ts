@@ -10,7 +10,13 @@ import {
   updateDoc,
   type Unsubscribe,
 } from 'firebase/firestore';
-import { db, OperationType, handleFirestoreError } from './firebase';
+import {
+  onAuthStateChanged,
+  signInWithPopup,
+  signOut,
+  type User,
+} from 'firebase/auth';
+import { auth, db, googleProvider, TEACHER_EMAIL, OperationType, handleFirestoreError } from './firebase';
 
 const STORAGE_KEY = 'olahmbg_smpn8_v4_data';
 const MIGRATION_KEY = 'olahmbg_smpn8_v4_cloud_migrated_v1';
@@ -25,6 +31,7 @@ interface OlahMBGAppBridge {
   onCloudData: (payload: { reports: Dict[]; groups: Dict[]; ready: boolean }) => void;
   onSyncError?: (message: string) => void;
   onSyncStatus?: (status: 'connecting' | 'synced' | 'error') => void;
+  onTeacherAuthChange?: (info: { signedIn: boolean; email: string; authReady: boolean }) => void;
 }
 
 declare global {
@@ -213,6 +220,26 @@ let groupsLoaded = false;
 let migrationDone = false;
 let emitTimer: ReturnType<typeof setTimeout> | null = null;
 let started = false;
+let currentUser: User | null = null;
+let authReady = false;
+
+function isVerifiedTeacher(user: User | null): boolean {
+  return Boolean(
+    user &&
+      user.emailVerified &&
+      user.email &&
+      user.email.toLowerCase() === TEACHER_EMAIL.toLowerCase()
+  );
+}
+
+function notifyAuthState(): void {
+  const signedIn = isVerifiedTeacher(currentUser);
+  window.OlahMBGAppBridge?.onTeacherAuthChange?.({
+    signedIn,
+    email: signedIn && currentUser?.email ? currentUser.email : '',
+    authReady,
+  });
+}
 
 function scheduleEmit(): void {
   if (!reportsLoaded || !groupsLoaded) return;
@@ -350,9 +377,18 @@ async function migrateLocalDataOnce(): Promise<void> {
 }
 
 function startListeners(): void {
-  if (started) return;
+  if (started) {
+    notifyAuthState();
+    return;
+  }
   started = true;
   window.OlahMBGAppBridge?.onSyncStatus?.('connecting');
+
+  onAuthStateChanged(auth, (user) => {
+    currentUser = user;
+    authReady = true;
+    notifyAuthState();
+  });
 
   const reportsQuery = query(
     collection(db, 'reports'),
@@ -421,6 +457,59 @@ function startListeners(): void {
 const cloudApi = {
   isReady(): boolean {
     return reportsLoaded && groupsLoaded;
+  },
+
+  isTeacherSignedIn(): boolean {
+    return isVerifiedTeacher(currentUser);
+  },
+
+  getTeacherEmail(): string {
+    return isVerifiedTeacher(currentUser) && currentUser?.email ? currentUser.email : '';
+  },
+
+  async signInTeacher(): Promise<{ ok: boolean; email?: string; error?: string }> {
+    try {
+      googleProvider.setCustomParameters({ prompt: 'select_account' });
+      const cred = await signInWithPopup(auth, googleProvider);
+      const user = cred.user;
+      if (!isVerifiedTeacher(user)) {
+        const pickedEmail = user?.email || 'tidak diketahui';
+        await signOut(auth);
+        currentUser = null;
+        notifyAuthState();
+        return {
+          ok: false,
+          error: `Akun Google (${pickedEmail}) tidak memiliki izin guru/peneliti. Gunakan akun ${TEACHER_EMAIL}.`,
+        };
+      }
+      currentUser = user;
+      authReady = true;
+      notifyAuthState();
+      return { ok: true, email: user.email || TEACHER_EMAIL };
+    } catch (err: any) {
+      const code = String(err?.code || '');
+      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+        return { ok: false, error: 'Login Google dibatalkan.' };
+      }
+      if (code === 'auth/unauthorized-domain') {
+        return {
+          ok: false,
+          error:
+            'Domain ini belum didaftarkan di Firebase Console (Authentication → Settings → Authorized domains). Tambahkan domain website ini lalu coba lagi.',
+        };
+      }
+      console.error('Teacher Google Sign-In Error:', err);
+      return { ok: false, error: 'Gagal masuk dengan Google. Pastikan popup tidak diblokir dan coba lagi.' };
+    }
+  },
+
+  async signOutTeacher(): Promise<void> {
+    try {
+      await signOut(auth);
+    } finally {
+      currentUser = null;
+      notifyAuthState();
+    }
   },
 
   async upsertReport(rawReport: Dict): Promise<boolean> {
@@ -635,29 +724,6 @@ const cloudApi = {
     } catch (err) {
       reportError(err, 'Gagal memulihkan sebagian data JSON ke server cloud.');
       return false;
-    }
-  },
-
-  async resetAllData(
-    oldReportIds: string[],
-    oldGroups: Array<{ id: string; revIds: string[] }>
-  ): Promise<boolean> {
-    try {
-      for (const g of oldGroups) {
-        await cloudApi.deleteGroup(g.id, g.revIds || []);
-      }
-      for (const rid of oldReportIds) {
-        if (!rid) continue;
-        await deleteDoc(doc(db, 'reports', cleanId(rid, 'rep')));
-      }
-      return true;
-    } catch (err) {
-      try {
-        handleFirestoreError(err, OperationType.DELETE, 'reset');
-      } catch (wrapped) {
-        reportError(wrapped, 'Gagal mereset seluruh data di server cloud.');
-        return false;
-      }
     }
   },
 

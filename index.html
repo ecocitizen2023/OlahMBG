@@ -3310,11 +3310,11 @@
           <h1 id="guruHeading" class="page-heading">Pemantauan Aktivitas Guru</h1>
           <p class="page-lead">Tinjau pengajuan solusi bioteknologi konvensional dari tiap kelompok, setujui atau minta revisi, dan nilai progres 7 tahap CSP (4 bagian penilaian).</p>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+          <span id="teacherAccountBadge" class="status-block success" style="display:none;"></span>
           <button type="button" class="btn btn-light btn-sm" id="exportCsvBtn">Unduh CSV Rekap</button>
           <button type="button" class="btn btn-light btn-sm" id="exportJsonBtn">Cadangan JSON</button>
           <button type="button" class="btn btn-light btn-sm" id="importJsonBtn">Pulihkan JSON</button>
-          <button type="button" class="btn btn-light btn-sm" id="openTeacherPassBtn">Ganti Kode Akses</button>
           <input type="file" id="importJsonInput" accept="application/json" style="display:none;" />
         </div>
       </div>
@@ -3385,8 +3385,6 @@
         <span>SMPN 8 Makassar · Kelas IX Bioteknologi Konvensional</span>
         <span aria-hidden="true">·</span>
         <button type="button" class="footer-link-btn" id="footerDownloadHtmlBtn">Unduh File HTML Tunggal</button>
-        <span aria-hidden="true">·</span>
-        <button type="button" class="footer-link-btn" id="footerResetDemoBtn">Reset Data ke 0</button>
       </div>
     </div>
   </footer>
@@ -3548,7 +3546,7 @@
         <p>Guru membimbing alur pengerjaan proyek, meninjau kelayakan ilmiah rancangan tiap kelompok, memberi nilai resmi pada keempat bagian CSP, serta menyimpan rekap nilai kelas.</p>
         <h3>Langkah Meninjau dan Menilai</h3>
         <ol>
-          <li>Dari Beranda, tekan Pilih Peran ▾ lalu pilih Guru, kemudian masukkan kode akses guru untuk membuka halaman.</li>
+          <li>Dari Beranda, tekan Pilih Peran ▾ lalu pilih Guru, kemudian masuk menggunakan akun Google guru/peneliti yang terdaftar (<strong>ecocitizen2023@gmail.com</strong>).</li>
           <li>Pada <em>tab</em> Semua Kelompok, periksa laporan yang dipilih dan usulan produk setiap kelompok. Tambahkan catatan bila perlu, lalu tekan Setujui Solusi atau Minta Revisi.</li>
           <li>Buka rincian tiap bagian untuk memeriksa tulisan, gambar <em>poster</em> Tahap 5, tautan atau foto presentasi Tahap 6, dan dokumentasi evaluasi Tahap 7.</li>
           <li>Masukkan nilai 0–100 serta umpan balik pada masing-masing bagian (Tahap 1–4, Tahap 5, Tahap 6, dan Tahap 7), lalu tekan Simpan Nilai.</li>
@@ -3560,7 +3558,7 @@
           <li>Buka <em>tab</em> Kelola Laporan Masyarakat untuk meninjau atau menghapus laporan yang tidak relevan.</li>
           <li>Gunakan Unduh CSV Rekap untuk membuka daftar nilai di Excel atau Google Sheets.</li>
           <li>Gunakan Cadangan JSON untuk menyimpan seluruh data dan foto sebagai cadangan, serta Pulihkan JSON bila ingin membukanya kembali di perangkat lain.</li>
-          <li>Gunakan Ganti Kode Akses di bagian atas Halaman Guru untuk memperbarui kode kunci peran guru. Saat menekan tombol Keluar, halaman akan otomatis terkunci kembali.</li>
+          <li>Fitur hapus data, penilaian guru, persetujuan solusi, dan pemulihan JSON dikunci langsung di server sehingga hanya akun Google guru/peneliti yang terdaftar yang dapat menjalankannya. Saat menekan tombol Keluar, sesi Google guru otomatis ditutup.</li>
         </ul>
       </div>
 
@@ -3625,33 +3623,35 @@
     </div>
   </div>
 
-  <!-- ================= MODAL: KUNCI PERAN GURU ================= -->
+  <!-- ================= MODAL: KUNCI PERAN GURU (GOOGLE SIGN-IN) ================= -->
   <div class="modal-backdrop" id="teacherLockModal" role="dialog" aria-modal="true" aria-labelledby="teacherLockTitle">
-    <div class="modal-dialog" style="max-width:420px;">
+    <div class="modal-dialog" style="max-width:440px;">
       <div class="modal-head" style="align-items:center;">
         <div style="display:flex; align-items:center; gap:9px;">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--forest)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          <h2 id="teacherLockTitle" style="margin:0;">Akses Khusus Guru</h2>
+          <h2 id="teacherLockTitle" style="margin:0;">Akses Khusus Guru / Peneliti</h2>
         </div>
         <button type="button" class="expert-close-btn" data-close-modal="teacherLockModal" aria-label="Tutup">&times;</button>
       </div>
-      <p style="margin:0 0 16px; font-size:0.9rem; color:var(--ink-muted); line-height:1.6; text-align:justify;">
-        Peran Guru dikunci agar pengelolaan nilai, persetujuan solusi, dan data laporan tetap aman. Masukkan kode akses guru untuk melanjutkan.
+      <p style="margin:0 0 18px; font-size:0.9rem; color:var(--ink-muted); line-height:1.65; text-align:justify;">
+        Penilaian guru, persetujuan solusi, penghapusan laporan/kelompok/ulasan, serta pemulihan JSON dilindungi di server. Silakan masuk menggunakan <strong>akun Google guru/peneliti</strong> yang terdaftar untuk melanjutkan.
       </p>
-      <form id="teacherLockForm" novalidate>
-        <div class="field" style="margin-bottom:10px;">
-          <label for="teacherCodeInput">Kode akses guru</label>
-          <div class="lock-input-wrap">
-            <input class="input" id="teacherCodeInput" type="password" autocomplete="current-password" placeholder="Masukkan kode akses" required />
-            <button type="button" class="lock-toggle-btn" id="toggleTeacherCodeBtn">Lihat</button>
-          </div>
-          <div class="field-error" id="teacherLockError" style="display:none; margin-top:6px;"></div>
-        </div>
-        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
-          <button type="button" class="btn btn-light" data-close-modal="teacherLockModal">Batal</button>
-          <button type="submit" class="btn btn-primary">Buka Halaman Guru</button>
-        </div>
-      </form>
+      <div class="notice-box" style="margin-bottom:14px; font-size:0.84rem; text-align:left;">
+        Akun terdaftar: <strong>ecocitizen2023@gmail.com</strong>
+      </div>
+      <div class="field-error" id="teacherLockError" style="display:none; margin-bottom:14px;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-light" data-close-modal="teacherLockModal">Batal</button>
+        <button type="button" class="btn btn-primary" id="googleTeacherSignInBtn" style="display:inline-flex; align-items:center; gap:8px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path fill="#ffffff" d="M21.35 11.1h-9.17v2.98h5.24c-.23 1.24-.92 2.29-1.96 3v2.48h3.17c1.86-1.71 2.92-4.24 2.92-7.24 0-.42-.04-.83-.2-1.22z"/>
+            <path fill="#e2efe7" d="M12.18 22c2.65 0 4.88-.88 6.5-2.38l-3.17-2.48c-.88.59-2 0.94-3.33 0.94-2.56 0-4.73-1.73-5.51-4.05H3.4v2.56A9.99 9.99 0 0 0 12.18 22z"/>
+            <path fill="#d4e6da" d="M6.67 14.03a5.98 5.98 0 0 1 0-3.86V7.61H3.4a9.99 9.99 0 0 0 0 8.98l3.27-2.56z"/>
+            <path fill="#ffffff" d="M12.18 5.92c1.44 0 2.74.5 3.76 1.47l2.82-2.82C17.05 2.98 14.83 2 12.18 2a9.99 9.99 0 0 0-8.78 5.61l3.27 2.56c.78-2.32 2.95-4.25 5.51-4.25z"/>
+          </svg>
+          Masuk dengan Google
+        </button>
+      </div>
     </div>
   </div>
 
@@ -3779,34 +3779,40 @@
     }
 
     function isTeacherUnlocked() {
-      try {
-        return sessionStorage.getItem(TEACHER_SESSION_KEY) === "1";
-      } catch (_) {
-        return false;
+      return Boolean(window.OlahMBGCloud && window.OlahMBGCloud.isTeacherSignedIn());
+    }
+
+    function updateTeacherBadgeUI() {
+      const badge = document.getElementById("teacherAccountBadge");
+      if (!badge) return;
+      const email = window.OlahMBGCloud && window.OlahMBGCloud.getTeacherEmail ? window.OlahMBGCloud.getTeacherEmail() : "";
+      if (email) {
+        badge.textContent = "Terverifikasi: " + email;
+        badge.style.display = "inline-flex";
+      } else {
+        badge.textContent = "";
+        badge.style.display = "none";
       }
     }
 
     function unlockTeacherSession() {
-      try {
-        sessionStorage.setItem(TEACHER_SESSION_KEY, "1");
-      } catch (_) {}
+      updateTeacherBadgeUI();
     }
 
     function lockTeacherSession() {
       try {
         sessionStorage.removeItem(TEACHER_SESSION_KEY);
       } catch (_) {}
+      if (window.OlahMBGCloud && typeof window.OlahMBGCloud.signOutTeacher === "function") {
+        void window.OlahMBGCloud.signOutTeacher();
+      }
+      updateTeacherBadgeUI();
     }
 
     function openTeacherLockModal() {
-      const inp = document.getElementById("teacherCodeInput");
       const err = document.getElementById("teacherLockError");
-      const tog = document.getElementById("toggleTeacherCodeBtn");
       if (err) { err.style.display = "none"; err.textContent = ""; }
-      if (inp) { inp.value = ""; inp.type = "password"; }
-      if (tog) tog.textContent = "Lihat";
       openModal("teacherLockModal");
-      setTimeout(function () { if (inp) inp.focus(); }, 60);
     }
 
     /* 7 Tahapan CSP dirangkum menjadi 4 bagian pengisian & penilaian di web:
@@ -6987,114 +6993,39 @@
         importInput.value = "";
       };
 
-      document.getElementById("footerResetDemoBtn").onclick = function () {
-        askConfirm(
-          "Reset seluruh data ke 0?",
-          "Tindakan ini akan mengosongkan seluruh laporan, kelompok, penilaian, dan aktivitas murid kembali ke 0.",
-          function () {
-            const oldReports = state.data.reports.map(function (r) { return r.id; });
-            const oldGroups = state.data.groups.map(function (g) {
-              return { id: g.id, revIds: (g.communityReviews || []).map(function (rv) { return rv.id; }) };
-            });
-            state.data = createSeedData();
-            setActiveGroup("");
-            saveData();
-            if (window.OlahMBGCloud) {
-              void window.OlahMBGCloud.resetAllData(oldReports, oldGroups);
-            }
-            showToast("Seluruh data berhasil direset ke 0.");
-            renderCurrentView();
-          }
-        );
-      };
-
-      /* Kunci Peran Guru Events */
-      const toggleTeacherCodeBtn = document.getElementById("toggleTeacherCodeBtn");
-      if (toggleTeacherCodeBtn) {
-        toggleTeacherCodeBtn.onclick = function () {
-          const inp = document.getElementById("teacherCodeInput");
-          if (!inp) return;
-          const show = inp.type === "password";
-          inp.type = show ? "text" : "password";
-          toggleTeacherCodeBtn.textContent = show ? "Sembunyikan" : "Lihat";
-          inp.focus();
-        };
-      }
-
-      const teacherLockForm = document.getElementById("teacherLockForm");
-      if (teacherLockForm) {
-        teacherLockForm.onsubmit = function (ev) {
-          ev.preventDefault();
-          const inp = document.getElementById("teacherCodeInput");
+      /* Kunci Peran Guru (Google Sign-In terverifikasi server) */
+      const googleSignInBtn = document.getElementById("googleTeacherSignInBtn");
+      if (googleSignInBtn) {
+        googleSignInBtn.onclick = async function () {
           const err = document.getElementById("teacherLockError");
-          const raw = (inp ? inp.value : "").trim();
-          if (!raw) {
-            err.textContent = "Masukkan kode akses guru terlebih dahulu.";
-            err.style.display = "block";
-            if (inp) inp.focus();
-            return;
-          }
-          if (sha256Hex(raw) !== getTeacherPassHash()) {
-            err.textContent = "Kode akses salah. Silakan coba kembali.";
-            err.style.display = "block";
-            if (inp) { inp.value = ""; inp.focus(); }
-            return;
-          }
-          unlockTeacherSession();
-          closeModal("teacherLockModal");
-          showToast("Akses guru terbuka.");
-          navigate("guru");
-        };
-      }
-
-      const openTeacherPassBtn = document.getElementById("openTeacherPassBtn");
-      if (openTeacherPassBtn) {
-        openTeacherPassBtn.onclick = function () {
-          if (!isTeacherUnlocked()) { openTeacherLockModal(); return; }
-          const err = document.getElementById("teacherPassError");
           if (err) { err.style.display = "none"; err.textContent = ""; }
-          const form = document.getElementById("teacherPassForm");
-          if (form) form.reset();
-          openModal("teacherPassModal");
-          setTimeout(function () {
-            const oldInp = document.getElementById("tpOldInput");
-            if (oldInp) oldInp.focus();
-          }, 60);
-        };
-      }
-
-      const teacherPassForm = document.getElementById("teacherPassForm");
-      if (teacherPassForm) {
-        teacherPassForm.onsubmit = function (ev) {
-          ev.preventDefault();
-          const oldVal = (document.getElementById("tpOldInput").value || "").trim();
-          const newVal = (document.getElementById("tpNewInput").value || "").trim();
-          const cfmVal = (document.getElementById("tpConfirmInput").value || "").trim();
-          const err = document.getElementById("teacherPassError");
-          if (!oldVal || !newVal || !cfmVal) {
-            err.textContent = "Mohon lengkapi semua kolom.";
-            err.style.display = "block";
+          if (!window.OlahMBGCloud || typeof window.OlahMBGCloud.signInTeacher !== "function") {
+            if (err) {
+              err.textContent = "Layanan login Google masih dimuat. Tunggu beberapa detik lalu coba lagi.";
+              err.style.display = "block";
+            }
             return;
           }
-          if (sha256Hex(oldVal) !== getTeacherPassHash()) {
-            err.textContent = "Kode akses saat ini tidak sesuai.";
-            err.style.display = "block";
-            return;
+          googleSignInBtn.disabled = true;
+          const prevText = googleSignInBtn.innerHTML;
+          googleSignInBtn.textContent = "Membuka login Google...";
+          try {
+            const res = await window.OlahMBGCloud.signInTeacher();
+            if (!res.ok) {
+              if (err) {
+                err.textContent = res.error || "Login Google gagal. Silakan coba lagi.";
+                err.style.display = "block";
+              }
+              return;
+            }
+            unlockTeacherSession();
+            closeModal("teacherLockModal");
+            showToast("Berhasil masuk sebagai guru/peneliti (" + res.email + ").");
+            navigate("guru");
+          } finally {
+            googleSignInBtn.disabled = false;
+            googleSignInBtn.innerHTML = prevText;
           }
-          if (newVal.length < 6) {
-            err.textContent = "Kode akses baru minimal 6 karakter.";
-            err.style.display = "block";
-            return;
-          }
-          if (newVal !== cfmVal) {
-            err.textContent = "Ulangan kode akses baru tidak cocok.";
-            err.style.display = "block";
-            return;
-          }
-          const newHash = sha256Hex(newVal);
-          localStorage.setItem(TEACHER_AUTH_KEY, newHash);
-          closeModal("teacherPassModal");
-          showToast("Kode akses guru berhasil diperbarui.");
         };
       }
 
@@ -7122,6 +7053,14 @@
           }
           state.pendingCloudRender = false;
           renderCurrentView();
+        },
+        onTeacherAuthChange: function (info) {
+          updateTeacherBadgeUI();
+          if (info && !info.signedIn && info.authReady && state.view === "guru") {
+            navigate("beranda", { isBack: true });
+          } else if (info && info.signedIn && state.view === "guru") {
+            renderHalamanGuru();
+          }
         },
         onSyncError: function (message) {
           if (message) showToast(message, true);
