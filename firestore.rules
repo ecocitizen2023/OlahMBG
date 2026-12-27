@@ -207,6 +207,36 @@ service cloud.firestore {
         && isValidStr(data.createdAt, 1, 64);
     }
 
+    function isAllowedHelpMime(mime) {
+      return mime in [
+        'application/pdf',
+        'image/jpeg',
+        'image/png',
+        'image/webp',
+        'image/gif',
+        'application/msword',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'application/vnd.ms-powerpoint',
+        'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+        'text/plain'
+      ];
+    }
+
+    function isValidHelpFile(data, fileId) {
+      return data.keys().hasAll(['id', 'name', 'mimeType', 'kind', 'size', 'dataUrl', 'createdAt'])
+        && data.keys().hasOnly(['id', 'name', 'mimeType', 'kind', 'size', 'dataUrl', 'createdAt'])
+        && data.id == fileId
+        && isValidId(data.id)
+        && isValidStr(data.name, 1, 180)
+        && isAllowedHelpMime(data.mimeType)
+        && data.kind in ['pdf', 'image', 'doc', 'ppt', 'other']
+        && data.size is number
+        && data.size >= 1 && data.size <= 716800
+        && isValidStr(data.dataUrl, 20, 960000)
+        && data.dataUrl.split(';base64,')[0] == 'data:' + data.mimeType
+        && isValidStr(data.createdAt, 1, 64);
+    }
+
     // ============ /reports/{reportId} ============
     match /reports/{reportId} {
       // Public citizen science board
@@ -323,6 +353,20 @@ service cloud.firestore {
           && isValidId(reviewId)
           && isTeacher();
       }
+    }
+
+    // ============ /helpFiles/{fileId} ============
+    match /helpFiles/{fileId} {
+      // Public reading and downloading of Pusat Bantuan learning materials
+      allow get: if isValidId(fileId);
+      allow list: if resource.data.kind in ['pdf', 'image', 'doc', 'ppt', 'other'];
+
+      // Only verified teacher Google account can upload or delete help files
+      allow create: if isValidId(fileId)
+        && isValidHelpFile(incoming(), fileId)
+        && isTeacher();
+      allow update: if false;
+      allow delete: if isValidId(fileId) && isTeacher();
     }
   }
 }

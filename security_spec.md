@@ -19,11 +19,12 @@ OlahMBG is a public school Citizen Science Project (SMPN 8 Makassar, Kelas IX).
 10. Subcollection documents under `/groups/{groupId}/stages` and `/groups/{groupId}/reviews` require parent group existence (`exists(/databases/$(database)/documents/groups/$(groupId))`).
 11. Compressed photo strings are bounded to `<= 200000` characters and stage photo arrays are bounded to `<= 3` items.
 12. `timeline`, `observations`, and `chosenByGroupIds` arrays are strictly bounded to `<= 30` items.
-13. All unknown collections/paths hit the default-deny catch-all rule (`allow read, write: if false`).
+13. `/helpFiles/{fileId}` learning materials are readable by everyone, restricted to safe allowlisted MIME types (`pdf`, `image/*`, `doc/docx`, `ppt/pptx`, `text/plain`), bounded to `size <= 716800` bytes / `dataUrl <= 960000` chars with strict `data:<mimeType>;base64,` prefix matching, and can only be created or deleted by `isTeacher()` (no updates).
+14. All unknown collections/paths hit the default-deny catch-all rule (`allow read, write: if false`).
 
 ## 2. Rejected Payloads (Dirty Dozen + RBAC)
-1. **Unauthenticated Delete on Report/Group/Stage/Review:** -> DENIED (`isTeacher()`).
-2. **Wrong Google Account Delete/Grade:** `email: 'student@gmail.com'` -> DENIED (`email == 'ecocitizen2023@gmail.com'`).
+1. **Unauthenticated Delete on Report/Group/Stage/Review/HelpFile:** -> DENIED (`isTeacher()`).
+2. **Wrong Google Account Delete/Grade/HelpFile Upload:** `email: 'student@gmail.com'` -> DENIED (`email == 'ecocitizen2023@gmail.com'`).
 3. **Unverified Teacher Email Spoof:** `email: 'ecocitizen2023@gmail.com', email_verified: false` -> DENIED (`email_verified == true`).
 4. **Student Self-Grading on Create:** `stageAssessments['1'].score: 100` -> DENIED (`hasNoScores`).
 5. **Student Self-Grading on Update:** `affectedKeys: ['stageAssessments']` -> DENIED (`isTeacher()`).
@@ -33,4 +34,4 @@ OlahMBG is a public school Citizen Science Project (SMPN 8 Makassar, Kelas IX).
 9. **Oversized Photo Blob:** `foto` length `500000` -> DENIED (`size() <= 200000`).
 10. **Orphan Stage Creation:** `/groups/nonexistent_grp/stages/1` -> DENIED (`exists` parent check).
 11. **Excessive Stage Photos Array:** `photos` with 4 items -> DENIED (`photos.size() <= 3`).
-12. **Out-of-Range Star Rating / Unlisted Path:** `rating: 6` or `/secrets/abc` -> DENIED.
+12. **Out-of-Range Star Rating / Unlisted Path / Unsafe HelpFile MIME:** `rating: 6`, `/secrets/abc`, or `mimeType: 'text/html'` -> DENIED.

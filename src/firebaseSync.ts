@@ -23,12 +23,26 @@ const MIGRATION_KEY = 'olahmbg_smpn8_v4_cloud_migrated_v1';
 
 const VALID_REPORT_STATUSES = ['Belum dipilih', 'Sedang dikerjakan', 'Selesai'] as const;
 const VALID_SOLUTION_STATUSES = ['Belum diajukan', 'Menunggu', 'Perlu revisi', 'Disetujui'] as const;
+const VALID_HELP_FILE_KINDS = ['pdf', 'image', 'doc', 'ppt', 'other'] as const;
+const ALLOWED_HELP_MIMES = new Set<string>([
+  'application/pdf',
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+  'application/msword',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'application/vnd.ms-powerpoint',
+  'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  'text/plain',
+]);
 const STAGE_IDS = [1, 2, 3, 4] as const;
 
 type Dict = Record<string, any>;
 
 interface OlahMBGAppBridge {
   onCloudData: (payload: { reports: Dict[]; groups: Dict[]; ready: boolean }) => void;
+  onHelpFiles?: (files: Dict[]) => void;
   onSyncError?: (message: string) => void;
   onSyncStatus?: (status: 'connecting' | 'synced' | 'error') => void;
   onTeacherAuthChange?: (info: { signedIn: boolean; email: string; authReady: boolean }) => void;
@@ -202,6 +216,34 @@ function sanitizeReview(raw: Dict): Dict {
   };
 }
 
+function sanitizeHelpFile(raw: Dict): Dict {
+  const id = cleanId(raw.id, 'hf');
+  const mimeType = ALLOWED_HELP_MIMES.has(String(raw.mimeType || ''))
+    ? String(raw.mimeType)
+    : 'application/pdf';
+  const kind = (VALID_HELP_FILE_KINDS as readonly string[]).includes(String(raw.kind || ''))
+    ? String(raw.kind)
+    : mimeType === 'application/pdf'
+      ? 'pdf'
+      : mimeType.startsWith('image/')
+        ? 'image'
+        : mimeType.includes('presentation') || mimeType.includes('powerpoint')
+          ? 'ppt'
+          : mimeType.includes('word')
+            ? 'doc'
+            : 'other';
+  const sizeNum = Math.max(1, Math.min(716800, Math.round(Number(raw.size) || 1)));
+  return {
+    id,
+    name: clampStr(raw.name || 'Materi', 180).trim() || 'Materi',
+    mimeType,
+    kind,
+    size: sizeNum,
+    dataUrl: clampStr(raw.dataUrl, 960000),
+    createdAt: clampStr(raw.createdAt || new Date().toISOString(), 64),
+  };
+}
+
 function reportError(err: unknown, fallbackMessage: string): void {
   console.error('OlahMBG Cloud Sync:', err);
   window.OlahMBGAppBridge?.onSyncStatus?.('error');
@@ -211,6 +253,7 @@ function reportError(err: unknown, fallbackMessage: string): void {
 // ============ REAL-TIME CLOUD STATE ============
 const reportsMap = new Map<string, Dict>();
 const groupsMap = new Map<string, Dict>();
+const helpFilesMap = new Map<string, Dict>();
 const stagesByGroup = new Map<string, Dict>();
 const reviewsByGroup = new Map<string, Dict[]>();
 const groupUnsubs = new Map<string, { stages: Unsubscribe; reviews: Unsubscribe }>();
@@ -448,6 +491,33 @@ function startListeners(): void {
         handleFirestoreError(err, OperationType.LIST, 'groups');
       } catch (wrapped) {
         reportError(wrapped, 'Gagal memuat data kelompok dari server cloud.');
+      }
+    }
+  );
+
+  const helpFilesQuery = query(
+    collection(db, 'helpFiles'),
+    where('kind', 'in', [...VALID_HELP_FILE_KINDS]),
+    limit(50)
+  );
+  onSnapshot(
+    helpFilesQuery,
+    (snap) => {
+      helpFilesMap.clear();
+      snap.forEach((docSnap) => {
+        const d = docSnap.data();
+        if (d?.id) helpFilesMap.set(d.id, d);
+      });
+      const files = Array.from(helpFilesMap.values()).sort((a, b) =>
+        String(b.createdAt || '').localeCompare(String(a.createdAt || ''))
+      );
+      window.OlahMBGAppBridge?.onHelpFiles?.(files);
+    },
+    (err) => {
+      try {
+        handleFirestoreError(err, OperationType.LIST, 'helpFiles');
+      } catch (wrapped) {
+        reportError(wrapped, 'Gagal memuat file materi Pusat Bantuan.');
       }
     }
   );
@@ -724,6 +794,38 @@ const cloudApi = {
     } catch (err) {
       reportError(err, 'Gagal memulihkan sebagian data JSON ke server cloud.');
       return false;
+    }
+  },
+
+  async addHelpFile(rawFile: Dict): Promise<boolean> {
+    const clean = sanitizeHelpFile(rawFile);
+    const path = `helpFiles/${clean.id}`;
+    try {
+      await setDoc(doc(db, 'helpFiles', clean.id), clean);
+      return true;
+    } catch (err) {
+      try {
+        handleFirestoreError(err, OperationType.CREATE, path);
+      } catch (wrapped) {
+        reportError(wrapped, 'Gagal mengunggah file materi. Pastikan Anda masuk dengan akun Google guru.');
+        return false;
+      }
+    }
+  },
+
+  async deleteHelpFile(fileId: string): Promise<boolean> {
+    const fid = cleanId(fileId, 'hf');
+    const path = `helpFiles/${fid}`;
+    try {
+      await deleteDoc(doc(db, 'helpFiles', fid));
+      return true;
+    } catch (err) {
+      try {
+        handleFirestoreError(err, OperationType.DELETE, path);
+      } catch (wrapped) {
+        reportError(wrapped, 'Gagal menghapus file materi dari server cloud.');
+        return false;
+      }
     }
   },
 

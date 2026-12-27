@@ -103,6 +103,21 @@
         "createdAt": { "type": "string", "minLength": 1, "maxLength": 64 }
       },
       "required": ["id", "stageId", "reviewer", "role", "rating", "comment", "createdAt"]
+    },
+    "HelpFile": {
+      "title": "HelpFile",
+      "description": "Berkas materi bioteknologi tambahan yang diunggah guru di Pusat Bantuan.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "mimeType": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "kind": { "type": "string", "enum": ["pdf", "image", "doc", "ppt", "other"] },
+        "size": { "type": "number", "minimum": 1, "maximum": 716800 },
+        "dataUrl": { "type": "string", "minLength": 1, "maxLength": 960000 },
+        "createdAt": { "type": "string", "minLength": 1, "maxLength": 64 }
+      },
+      "required": ["id", "name", "mimeType", "kind", "size", "dataUrl", "createdAt"]
     }
   },
   "firestore": {
@@ -121,6 +136,10 @@
     "/groups/{groupId}/reviews/{reviewId}": {
       "schema": { "$ref": "#/entities/Review" },
       "description": "Subkoleksi ulasan dan rating bintang masyarakat per kelompok."
+    },
+    "/helpFiles/{fileId}": {
+      "schema": { "$ref": "#/entities/HelpFile" },
+      "description": "Koleksi berkas materi bioteknologi di Pusat Bantuan (dibaca publik, dikelola guru)."
     }
   }
 }

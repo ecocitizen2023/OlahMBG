@@ -2984,6 +2984,202 @@
         flex-direction: row;
       }
     }
+
+    /* ================= PUSAT BANTUAN ================= */
+    .help-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 22px 0 18px;
+    }
+
+    .help-tab-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-align: center;
+      transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .help-tab-btn:hover {
+      border-color: var(--forest);
+      color: var(--forest);
+    }
+
+    .help-tab-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    .help-panel {
+      display: none;
+    }
+
+    .help-panel.active {
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .help-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    #view-bantuan .help-panel p,
+    #view-bantuan .help-panel li {
+      max-width: none;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    #view-bantuan .help-panel ul {
+      color: var(--ink-muted);
+      padding-left: 20px;
+      margin: 0 0 16px;
+      line-height: 1.72;
+    }
+
+    #view-bantuan .help-panel li {
+      margin-bottom: 6px;
+    }
+
+    #view-bantuan .help-panel li:last-child {
+      margin-bottom: 0;
+    }
+
+    .help-files-section {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .help-files-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .help-files-head h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      color: var(--forest);
+    }
+
+    .help-upload-box {
+      border: 1.5px dashed #b9c5ba;
+      border-radius: 12px;
+      background: #f8faf6;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .help-upload-info {
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+
+    .help-upload-info strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .help-upload-info span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .help-file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .help-file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    .help-file-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+
+    .help-file-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 48px;
+      height: 36px;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: var(--sage-soft);
+      color: var(--forest);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .help-file-text {
+      min-width: 0;
+    }
+
+    .help-file-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .help-file-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .help-file-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .help-file-empty {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      padding: 10px 2px 0;
+      margin: 0;
+    }
   </style>
 </head>
 <body>
@@ -3002,6 +3198,7 @@
         <nav class="nav-links" aria-label="Menu utama">
           <button type="button" class="nav-link" data-nav="tentang">Pengenalan</button>
           <button type="button" class="nav-link" data-open-guide>Panduan Penggunaan</button>
+          <button type="button" class="nav-link" data-nav="bantuan">Pusat Bantuan</button>
           <button type="button" class="nav-link" data-open-experts>Chat dengan Ahli</button>
         </nav>
       </div>
@@ -3021,6 +3218,7 @@
       <div class="mobile-drawer-list">
         <button type="button" class="mobile-nav-link" data-nav="tentang">Pengenalan</button>
         <button type="button" class="mobile-nav-link" data-open-guide>Panduan Penggunaan</button>
+        <button type="button" class="mobile-nav-link" data-nav="bantuan">Pusat Bantuan</button>
         <button type="button" class="mobile-nav-link" data-open-experts>Chat dengan Ahli</button>
       </div>
     </div>
@@ -3054,7 +3252,7 @@
           <div class="hero-media-inner">
             <img
               id="heroPhoto"
-              src="/assets/hero-mbg.jpg"
+              src="/assets/aistudio/image_c178270b.png"
               alt="Pemilahan sisa makanan program Makan Bergizi Gratis ke dalam wadah kompos"
               referrerpolicy="no-referrer"
             />
@@ -3079,7 +3277,7 @@
         <div>
           <p class="section-kicker">Pengenalan &amp; Petunjuk Penggunaan</p>
           <h1 id="aboutHeading" class="page-heading">Tentang OlahMBG</h1>
-          <p class="page-lead">Belajar bersama, bertindak untuk bumi melalui proyek IPA kelas IX SMPN 8 Makassar.</p>
+          <p class="page-lead">Belajar bersama, bertindak untuk bumi melalui proyek IPA.</p>
         </div>
       </div>
 
@@ -3090,7 +3288,7 @@
             OlahMBG merupakan ruang belajar berbasis <em>Citizen Science Project</em> bagi murid kelas IX SMPN 8 Makassar pada materi Bioteknologi Konvensional, khususnya peran makhluk hidup pengurai dan pengolahan sisa makanan Program Makan Bergizi Gratis (MBG). Melalui laman ini, temuan nyata di sekitar sekolah dihubungkan langsung dengan kerja pemecahan masalah secara ilmiah oleh murid.
           </p>
           <p>
-            Program MBG memberikan banyak manfaat bagi peserta didik, tetapi sisa makanan yang dibiarkan menumpuk dapat menimbulkan bau dan mencemari lingkungan sekolah. Di OlahMBG, masyarakat menyampaikan laporan sisa makanan apa adanya, lalu kelompok murid memilih masalah tersebut untuk diolah menjadi produk bioteknologi konvensional yang berguna.
+            Program MBG memberikan banyak manfaat bagi murid, tetapi sisa makanan yang dibiarkan menumpuk dapat menimbulkan bau dan mencemari lingkungan sekolah. Di OlahMBG, masyarakat menyampaikan laporan sisa makanan, lalu kelompok murid memilih masalah tersebut untuk diolah menjadi produk bioteknologi konvensional yang berguna.
           </p>
 
           <h2>Prinsip Solusi Mandiri Kelompok</h2>
@@ -3102,19 +3300,19 @@
           <ul class="stage-guide-list">
             <li>
               <span class="stage-guide-num">1.</span>
-              <div><strong>Tahap 1–4 (digabung, 1x isi dan 1x nilai):</strong> orientasi masalah proyek, pembuatan rencana proyek, pembuatan linimasa, dan pembuatan proyek. Kelompok wajib mengunggah foto bukti pembuatan.</div>
+              <div><strong>Tahap 1–4 (digabung, 1x nilai):</strong> orientasi masalah proyek, pembuatan rencana proyek, pembuatan linimasa, dan pelaksanaan proyek. Kelompok wajib mengunggah foto bukti pembuatan.</div>
             </li>
             <li>
               <span class="stage-guide-num">2.</span>
-              <div><strong>Tahap 5 — <em>Monitoring</em> Proyek (<em>Poster</em>):</strong> dibuat dalam bentuk <em>poster</em> sesuai produk pilihan kelompok, dilengkapi ringkasan perubahan warna, bau, dan suhu. Kelompok wajib mengunggah gambar <em>poster</em>.</div>
+              <div><strong>Tahap 5 — <em>Monitoring</em> Proyek:</strong> dibuat dalam bentuk poster, video proses pembuatan proyek, ataupun PowerPoint (PPT), dan sebagainya sesuai pilihan kelompok. Kelompok wajib mengunggah gambar poster.</div>
             </li>
             <li>
               <span class="stage-guide-num">3.</span>
-              <div><strong>Tahap 6 — Penilaian dan Presentasi Proyek:</strong> memuat ringkasan hasil produk, manfaat, kesesuaian dengan rencana, tautan <em>slide</em> atau <em>video</em> presentasi (opsional), serta dokumentasi presentasi untuk dinilai. Wajib foto.</div>
+              <div><strong>Tahap 6 — Penilaian dan Presentasi Proyek:</strong> memuat ringkasan hasil produk, presentasi.</div>
             </li>
             <li>
               <span class="stage-guide-num">4.</span>
-              <div><strong>Tahap 7 — Evaluasi Proyek:</strong> berisi refleksi keberhasilan, hal yang perlu diperbaiki, dan pelajaran penting selama proyek berlangsung. Wajib foto.</div>
+              <div><strong>Tahap 7 — Evaluasi Proyek:</strong> berisi refleksi keberhasilan, hal yang perlu diperbaiki, dan pelajaran penting selama proyek berlangsung.</div>
             </li>
           </ul>
 
@@ -3133,19 +3331,11 @@
             <div class="faq-list">
               <details open>
                 <summary>Siapa yang bisa mengirim laporan?</summary>
-                <p>Siapa saja di lingkungan sekolah maupun warga sekitar (murid, orang tua, guru, petugas kantin, atau masyarakat umum) dapat mengisi formulir laporan.</p>
+                <p>Siapa saja di lingkungan sekolah maupun warga sekitar (murid, guru, staf sekolah, petugas kantin, petugas kebersihan, dan lain-lain sebagai masyarakat sekolah) dapat mengisi formulir laporan.</p>
               </details>
               <details>
                 <summary>Apakah satu laporan bisa dipilih lebih dari satu kelompok?</summary>
-                <p>Bisa. Setiap kelompok bebas memilih masalah sisa makanan MBG atau sampah organik yang ingin diangkat. Nama semua kelompok yang memilih akan tertulis di kartu laporan tersebut, dan tiap karya tetap dinilai sendiri-sendiri.</p>
-              </details>
-              <details>
-                <summary>Apakah semua anggota kelompok mendapat nilai yang sama?</summary>
-                <p>Ya. Nilai yang diberikan guru pada Tahap 1–4, Tahap 5, Tahap 6, dan Tahap 7 beserta rata-rata akhirnya berlaku sama untuk seluruh anggota dalam satu kelompok.</p>
-              </details>
-              <details>
-                <summary>Di mana data dan foto disimpan?</summary>
-                <p>Formulir pengerjaan 7 sintaks proyek murid dibuka langsung melalui Google Form pada tab baru. Sementara itu, data pada laman ini berjalan secara statis tanpa <em>database cloud</em> dan tersimpan di penyimpanan lokal <em>browser</em> (<em>localStorage</em>), dilengkapi fitur ekspor dan impor <em>file</em> <em>JSON</em> serta CSV.</p>
+                <p>Bisa. Setiap kelompok bebas memilih masalah sisa makanan MBG atau sampah organik yang ingin diangkat. Nama semua kelompok yang memilih akan tertulis di kartu laporan tersebut.</p>
               </details>
             </div>
           </div>
@@ -3170,23 +3360,17 @@
         </div>
       </div>
 
-      <div class="form-layout">
+      <div class="form-layout" style="grid-template-columns: 1fr;">
         <form id="reportForm" class="card card-pad" novalidate>
           <div id="reportFormSuccess" class="notice-box success" style="display:none;"></div>
 
-          <div class="form-grid-2">
-            <div class="field">
-              <label for="repNama">Nama pelapor *</label>
-              <input class="input" id="repNama" type="text" placeholder="Masukkan nama pelapor" required />
-            </div>
-            <div class="field">
-              <label for="repTanggal">Tanggal pengamatan *</label>
-              <input class="input tabular" id="repTanggal" type="date" required />
-            </div>
+          <div class="field">
+            <label for="repNama">Nama pelapor *</label>
+            <input class="input" id="repNama" type="text" placeholder="Masukkan nama pelapor" required />
           </div>
 
           <div class="field">
-            <label for="repLokasi">Lokasi / sekolah *</label>
+            <label for="repLokasi">Lokasi di sekolah *</label>
             <input class="input" id="repLokasi" type="text" placeholder="Contoh: Kantin SMPN 8 Makassar, belakang kelas IX.1" required />
           </div>
 
@@ -3194,26 +3378,9 @@
             <label for="repJenis">Jenis sisa makanan *</label>
             <select class="select" id="repJenis" required>
               <option value="">Pilih jenis sisa makanan...</option>
-              <option value="Sisa makanan MBG (campuran)">Sisa makanan MBG (campuran)</option>
-              <option value="Nasi dan lauk pauk">Nasi dan lauk pauk</option>
-              <option value="Sayur dan kuah">Sayur dan kuah</option>
-              <option value="Buah dan kulit buah">Buah dan kulit buah</option>
-              <option value="Roti atau snack">Roti atau snack</option>
-              <option value="Lainnya">Lainnya (jelaskan di keterangan)</option>
+              <option value="Sisa makanan MBG">Sisa makanan MBG</option>
+              <option value="Sampah organik lingkungan">Sampah organik lingkungan</option>
             </select>
-          </div>
-
-          <div class="field">
-            <label for="repFotoInput">Foto kondisi sisa makanan</label>
-            <div class="upload-zone" id="repUploadZone">
-              <input type="file" id="repFotoInput" accept="image/*" />
-              <p style="margin:0 0 8px; font-size:0.9rem; color:var(--ink-muted);">
-                Unggah foto sisa makanan agar murid lebih mudah mengidentifikasi jenis dan kondisinya.
-              </p>
-              <button type="button" class="btn btn-light btn-sm" id="repFotoPickBtn">Pilih Foto dari Perangkat</button>
-              <div class="field-hint" style="margin-top:8px;">Format JPG, PNG, atau WEBP. Foto akan diperkecil otomatis agar hemat penyimpanan.</div>
-            </div>
-            <div class="photo-preview-grid" id="repFotoPreview"></div>
           </div>
 
           <div class="field">
@@ -3225,21 +3392,8 @@
 
           <div class="form-actions">
             <button type="submit" class="btn btn-primary">Kirim Laporan</button>
-            <button type="button" class="btn btn-light" id="repResetBtn">Bersihkan Form</button>
           </div>
         </form>
-
-        <aside class="card card-pad aside-justified" style="background:var(--surface-sand); border-color:var(--surface-sand-strong);">
-          <h2 class="section-title" style="font-size:1.25rem; margin-bottom:10px;">Panduan Pelaporan</h2>
-          <p style="font-size:0.9rem; color:var(--ink-muted); margin-top:0;">
-            Laporan yang jelas membantu murid kelas IX merancang solusi bioteknologi konvensional yang tepat sasaran.
-          </p>
-          <ul style="padding-left:18px; margin:0; font-size:0.89rem; color:var(--ink-muted); display:flex; flex-direction:column; gap:10px;">
-            <li>Sebutkan titik lokasi secara spesifik di sekolah atau sekitarnya, misalnya kantin, belakang kelas, atau tempat sampah depan musala.</li>
-            <li>Sertakan foto yang jelas dan tidak perlu memuat wajah orang lain bila tidak diperlukan.</li>
-            <li>Jelaskan apakah sisa makanan masih segar, mulai berbau, atau bercampur sampah plastik.</li>
-          </ul>
-        </aside>
       </div>
     </section>
 
@@ -3256,7 +3410,7 @@
         <div>
           <p class="section-kicker">Alur 2 · Temuan Lapangan</p>
           <h1 id="daftarHeading" class="page-heading">Daftar Laporan Masyarakat</h1>
-          <p class="page-lead">Setiap kelompok bebas memilih masalah yang ingin diselesaikan. Laporan yang sudah dipilih kelompok lain tetap boleh dipilih kembali, dan semua kelompok yang memilih akan tertera pada kartu.</p>
+          <p class="page-lead">Setiap kelompok bebas memilih masalah yang ingin diselesaikan. Laporan yang sudah dipilih kelompok lain tetap boleh dipilih kembali, dan semua kelompok yang memilih akan tertera.</p>
         </div>
         <button type="button" class="btn btn-primary" data-nav="lapor">+ Kirim Laporan Baru</button>
       </div>
@@ -3265,13 +3419,68 @@
         <div class="segmented" role="tablist" aria-label="Filter status laporan">
           <button type="button" class="seg-btn active" data-report-filter="semua">Semua</button>
           <button type="button" class="seg-btn" data-report-filter="Belum dipilih">Belum dipilih</button>
-          <button type="button" class="seg-btn" data-report-filter="Sedang dikerjakan">Sedang dikerjakan</button>
-          <button type="button" class="seg-btn" data-report-filter="Selesai">Selesai</button>
         </div>
-        <input type="search" class="input search-input" id="reportSearchInput" placeholder="Cari lokasi, jenis makanan, atau pelapor..." aria-label="Cari laporan" />
       </div>
 
       <div class="reports-grid" id="reportsGrid"></div>
+    </section>
+
+    <!-- ===== PUSAT BANTUAN ===== -->
+    <section id="view-bantuan" class="view" aria-labelledby="bantuanHeading">
+      <div style="margin-bottom:18px;">
+        <button type="button" class="btn btn-light btn-sm" data-room-back>← Kembali</button>
+      </div>
+      <div>
+        <h1 id="bantuanHeading" class="page-heading">Pusat Bantuan</h1>
+        <p class="page-lead">Bahan bantu untuk memahami, merancang, dan menjalankan proyek.</p>
+      </div>
+
+      <div class="help-tabs" role="tablist" aria-label="Tab Pusat Bantuan">
+        <button type="button" class="help-tab-btn active" role="tab" aria-selected="true" data-help-tab="cp">Capaian Pembelajaran (CP)</button>
+        <button type="button" class="help-tab-btn" role="tab" aria-selected="false" data-help-tab="materi">Materi Bioteknologi</button>
+      </div>
+
+      <div class="card card-pad help-panel active" data-help-panel="cp">
+        <h2 style="font-family:var(--font-display); font-size:1.38rem; color:var(--forest); margin:0 0 10px;">Capaian Pembelajaran (CP)</h2>
+        <p style="margin:0; color:var(--ink-muted); font-size:0.98rem; line-height:1.7;">CP: Pada akhir fase D, murid memiliki kemampuan membuat bioteknologi konvensional di lingkungan sekitarnya.</p>
+      </div>
+
+      <div class="card card-pad prose help-panel" data-help-panel="materi">
+        <h2 style="margin-top:0;">Materi Bioteknologi Konvensional</h2>
+        <p>
+          <strong>Bioteknologi konvensional</strong> adalah pemanfaatan mikroorganisme (seperti bakteri, jamur, atau ragi) secara langsung untuk menghasilkan produk yang bermanfaat bagi manusia dan lingkungan dengan peralatan sederhana.
+        </p>
+        <p>
+          Dalam pengelolaan sisa makanan program Makan Bergizi Gratis (MBG) dan sampah organik lingkungan sekolah, proses fermentasi atau penguraian oleh mikroorganisme dapat mengubah limbah organik menjadi produk bernilai guna:
+        </p>
+        <ul>
+          <li><strong>Kompos:</strong> penguraian sisa makanan, sayur, dan daun kering oleh mikroorganisme pengurai hingga menjadi pupuk padat yang menyuburkan tanah.</li>
+          <li><strong>Pupuk Organik Cair (POC):</strong> hasil fermentasi cair dari sisa bahan organik dengan bantuan mikroorganisme (misalnya EM4) untuk menyiram tanaman.</li>
+          <li><strong><em>Eco-Enzyme</em>:</strong> cairan serbaguna hasil fermentasi sisa kulit buah/sayur, gula, dan air dalam wadah tertutup selama beberapa minggu.</li>
+          <li><strong>Pakan Fermentasi / Silase:</strong> pengolahan sisa makanan tertentu agar lebih awet dan aman melalui fermentasi terkendali.</li>
+          <li><strong>Biogas:</strong> gas yang dihasilkan dari penguraian limbah organik oleh bakteri anaerob dalam ruang tertutup tanpa oksigen, yang dapat dimanfaatkan sebagai sumber energi terbarukan.</li>
+          <li><strong>Pakan Ternak Alternatif:</strong> pengolahan sisa makanan atau limbah organik tertentu melalui proses fermentasi maupun budi daya organisme pengurai (seperti <em>maggot</em>) untuk menghasilkan pakan ternak yang lebih awet, aman, dan bernilai gizi.</li>
+        </ul>
+        <p style="margin-bottom:0;">
+          Sebelum melaksanakan proyek, pastikan setiap kelompok mengamati jenis sisa makanan pada laporan yang dipilih, menentukan mikroorganisme yang sesuai, menjaga kebersihan alat, serta mendokumentasikan setiap perubahan warna, bau, dan tekstur secara berkala.
+        </p>
+
+        <div class="help-files-section">
+          <div class="help-files-head">
+            <h3>File Materi Tambahan</h3>
+          </div>
+          <div class="help-upload-box">
+            <div class="help-upload-info">
+              <strong>Unggah File Materi (PDF, PPT, DOC, Gambar)</strong>
+              <span>File tersimpan di <em>cloud</em> agar dapat dibaca dan diunduh semua murid. Khusus guru (ecocitizen2023@gmail.com), maksimal 700 KB per file; gambar otomatis dikompres.</span>
+            </div>
+            <input type="file" id="helpFileInput" accept=".pdf,.ppt,.pptx,.doc,.docx,.txt,image/jpeg,image/png,image/webp,image/gif" style="display:none;" />
+            <button type="button" class="btn btn-primary btn-sm" id="helpFilePickBtn">+ Unggah File Materi</button>
+          </div>
+          <div id="helpFileStatus" class="field-error" style="display:none; margin-bottom:10px;"></div>
+          <div class="help-file-list" id="helpFilesList"></div>
+        </div>
+      </div>
     </section>
 
     <!-- ===== 5. RUANG KELOMPOK ===== -->
@@ -3355,7 +3564,7 @@
         <div>
           <p class="section-kicker">Akses Terbuka · Transparansi Proyek</p>
           <h1 id="aktivitasHeading" class="page-heading">Aktivitas Murid</h1>
-          <p class="page-lead">Semua kiriman murid terbuka untuk dibaca oleh siapa saja yang mengunjungi laman ini. Masyarakat dapat melihat perkembangan tiap bagian proyek, melihat nilai guru, serta memberikan tanggapan dan <em>rating</em> bintang.</p>
+          <p class="page-lead">Semua kiriman murid terbuka untuk dibaca oleh siapa saja yang mengunjungi laman ini. Masyarakat dapat melihat perkembangan tiap bagian proyek serta memberikan tanggapan dan <em>rating</em> bintang.</p>
         </div>
       </div>
 
@@ -3381,11 +3590,6 @@
     <div class="footer-inner">
       <div class="footer-brand">OlahMBG</div>
       <p class="footer-tagline">Belajar bersama, bertindak untuk bumi.</p>
-      <div class="footer-links">
-        <span>SMPN 8 Makassar · Kelas IX Bioteknologi Konvensional</span>
-        <span aria-hidden="true">·</span>
-        <button type="button" class="footer-link-btn" id="footerDownloadHtmlBtn">Unduh File HTML Tunggal</button>
-      </div>
     </div>
   </footer>
 
@@ -3410,7 +3614,7 @@
       <div class="expert-grid">
         <article class="expert-card">
           <div class="expert-photo-frame">
-            <img src="/assets/ahli-sitti.jpg" alt="Dr. Sitti Saenab, S.Pd., M.Pd." />
+            <img src="/assets/aistudio/image_33fa99a1.png" alt="Dr. Sitti Saenab, S.Pd., M.Pd." />
           </div>
           <h3 class="expert-name">Dr. Sitti Saenab, S.Pd., M.Pd.</h3>
           <p class="expert-phone">No. HP: 085255626679</p>
@@ -3421,7 +3625,7 @@
         </article>
         <article class="expert-card">
           <div class="expert-photo-frame">
-            <img src="/assets/ahli-salma.jpg" alt="Dr. Salma Samputri, M.Pd." />
+            <img src="/assets/aistudio/image_d6750a77.png" alt="Dr. Salma Samputri, M.Pd." />
           </div>
           <h3 class="expert-name">Dr. Salma Samputri, M.Pd.</h3>
           <p class="expert-phone">No. HP: 081283100538</p>
@@ -3432,7 +3636,7 @@
         </article>
         <article class="expert-card">
           <div class="expert-photo-frame">
-            <img src="/assets/ahli-mutia.jpg" alt="St. Mutia Alfiyanti Muhiddin, S.Pd., M.Pd." />
+            <img src="/assets/aistudio/image_2f45b568.png" alt="St. Mutia Alfiyanti Muhiddin, S.Pd., M.Pd." />
           </div>
           <h3 class="expert-name">St. Mutia Alfiyanti Muhiddin, S.Pd., M.Pd.</h3>
           <p class="expert-phone">No. HP: 085242787515</p>
@@ -3490,12 +3694,11 @@
         <button type="button" class="seg-btn" data-guide-tab="murid">Murid</button>
         <button type="button" class="seg-btn" data-guide-tab="guru">Guru</button>
         <button type="button" class="seg-btn" data-guide-tab="nilai">Aturan Nilai</button>
-        <button type="button" class="seg-btn" data-guide-tab="umum">Perangkat &amp; Data</button>
       </div>
 
       <div class="guide-panel active" data-guide-panel="masyarakat">
         <h3>Untuk Masyarakat dan Warga Sekolah</h3>
-        <p>Orang tua, warga sekolah, petugas kantin, maupun masyarakat sekitar dapat langsung melaporkan temuan sisa makanan MBG dan memberi tanggapan atas karya murid tanpa perlu <em>login</em>.</p>
+        <p>Murid, guru, staf sekolah, petugas kantin, petugas kebersihan, dan lain-lain sebagai masyarakat sekolah dapat langsung melaporkan temuan sisa makanan MBG dan memberi tanggapan atas karya murid tanpa perlu <em>login</em>.</p>
         <h3>Cara Mengirim Laporan</h3>
         <ol>
           <li>Dari halaman Beranda, tekan tombol Pilih Peran ▾ lalu pilih Masyarakat.</li>
@@ -3509,7 +3712,7 @@
         <ol>
           <li>Dari Beranda, buka halaman Aktivitas Murid.</li>
           <li>Cari kelompok yang ingin dilihat menggunakan kotak pencarian atau penyaring status.</li>
-          <li>Lihat persentase pengerjaan, <em>poster</em> Tahap 5, bahan presentasi Tahap 6, evaluasi Tahap 7, dan daftar nilai kelompok.</li>
+          <li>Lihat persentase pengerjaan, poster Tahap 5, bahan presentasi Tahap 6, evaluasi Tahap 7, dan daftar nilai kelompok.</li>
           <li>Jika ingin memberi masukan, tekan Beri Penilaian Masyarakat, pilih bagian proyek, tentukan bintang 1–5, isi nama serta komentar yang sopan, lalu tekan Kirim Penilaian.</li>
         </ol>
         <div class="guide-note">Apabila ada hal yang ingin ditanyakan kepada pendamping, silakan buka menu Chat dengan Ahli di bagian atas untuk melihat kontak dosen pendamping.</div>
@@ -3534,7 +3737,7 @@
         <h3>Langkah 3 — Mengisi 7 Tahap CSP dalam 4 Bagian</h3>
         <ul>
           <li>Bagian 1 (Tahap 1–4 digabung): berisi orientasi masalah, rencana proyek, linimasa, dan catatan pembuatan proyek. Cukup diisi satu kali dan dinilai satu kali, dengan kewajiban mengunggah minimal 1 foto pembuatan.</li>
-          <li>Bagian 2 (Tahap 5 — <em>Monitoring</em> Proyek): berisi rangkuman pengamatan warna, bau, dan suhu dalam bentuk <em>poster</em> sesuai produk kelompok. Wajib mengunggah gambar <em>poster</em>.</li>
+          <li>Bagian 2 (Tahap 5 — <em>Monitoring</em> Proyek): berisi rangkuman pengamatan warna, bau, dan suhu dalam bentuk poster sesuai produk kelompok. Wajib mengunggah gambar poster.</li>
           <li>Bagian 3 (Tahap 6 — Penilaian dan Presentasi): berisi ringkasan hasil produk, manfaat, kesesuaian rencana, tautan <em>slide</em> atau <em>video</em> bila ada, dan foto dokumentasi presentasi. Wajib foto.</li>
           <li>Bagian 4 (Tahap 7 — Evaluasi Proyek): berisi refleksi keberhasilan, kekurangan yang perlu diperbaiki, dan pelajaran penting selama proyek. Wajib foto.</li>
         </ul>
@@ -3548,7 +3751,7 @@
         <ol>
           <li>Dari Beranda, tekan Pilih Peran ▾ lalu pilih Guru, kemudian masuk menggunakan akun Google guru/peneliti yang terdaftar (<strong>ecocitizen2023@gmail.com</strong>).</li>
           <li>Pada <em>tab</em> Semua Kelompok, periksa laporan yang dipilih dan usulan produk setiap kelompok. Tambahkan catatan bila perlu, lalu tekan Setujui Solusi atau Minta Revisi.</li>
-          <li>Buka rincian tiap bagian untuk memeriksa tulisan, gambar <em>poster</em> Tahap 5, tautan atau foto presentasi Tahap 6, dan dokumentasi evaluasi Tahap 7.</li>
+          <li>Buka rincian tiap bagian untuk memeriksa tulisan, gambar poster Tahap 5, tautan atau foto presentasi Tahap 6, dan dokumentasi evaluasi Tahap 7.</li>
           <li>Masukkan nilai 0–100 serta umpan balik pada masing-masing bagian (Tahap 1–4, Tahap 5, Tahap 6, dan Tahap 7), lalu tekan Simpan Nilai.</li>
           <li>Periksa ringkasan Nilai Akhir dan Predikat yang langsung muncul pada tabel anggota. Nilai tersebut otomatis sama untuk semua anggota dalam satu kelompok.</li>
         </ol>
@@ -3585,24 +3788,6 @@
         <ul>
           <li>Nilai resmi guru (skala 0–100) digunakan sebagai nilai akhir proyek dan berlaku sama untuk seluruh anggota dalam satu kelompok.</li>
           <li><em>Rating</em> bintang masyarakat (skala 1–5) pada halaman Aktivitas Murid merupakan apresiasi serta masukan publik, sehingga tidak dicampur ke dalam perhitungan rata-rata nilai guru.</li>
-        </ul>
-      </div>
-
-      <div class="guide-panel" data-guide-panel="umum">
-        <h3>Akses di Laptop dan HP</h3>
-        <p>Tampilan OlahMBG menyesuaikan ukuran layar laptop maupun HP secara otomatis, jadi pengguna HP tidak perlu mengaktifkan mode situs <em>desktop</em>. Pada layar kecil, menu atas diringkas ke tombol garis tiga.</p>
-        <h3>Penyimpanan Data</h3>
-        <ul>
-          <li>Seluruh data laporan masyarakat, kelompok murid, progres tahap, foto, nilai guru, dan ulasan publik tersinkron otomatis lintas perangkat melalui <em>database cloud</em> (Firebase Firestore).</li>
-          <li>Penyimpanan lokal <em>browser</em> (<em>localStorage</em>) hanya digunakan sebagai <em>cache</em> cepat saat halaman dibuka, lengkap dengan fitur Cadangan JSON, Pulihkan JSON, dan CSV Rekap.</li>
-          <li>Tombol Unduh <em>File</em> HTML Tunggal di bagian bawah halaman menghasilkan satu <em>file</em> OlahMBG lengkap.</li>
-        </ul>
-        <h3>Kontak Ahli Pendamping</h3>
-        <p>Melalui menu Chat dengan Ahli di bagian atas, pengguna dapat menghubungi dosen pendamping lewat WhatsApp atau menyalin nomor telepon:</p>
-        <ul>
-          <li>Dr. Sitti Saenab, S.Pd., M.Pd. — 085255626679</li>
-          <li>Dr. Salma Samputri, M.Pd. — 081283100538</li>
-          <li>St. Mutia Alfiyanti Muhiddin, S.Pd., M.Pd. — 085242787515</li>
         </ul>
       </div>
     </div>
@@ -4203,7 +4388,7 @@
               '<thead><tr>' +
                 '<th>Nama Anggota</th>' +
                 '<th>Tahap 1–4</th>' +
-                '<th>Tahap 5 (<em>Poster</em>)</th>' +
+                '<th>Tahap 5 (Poster)</th>' +
                 '<th>Tahap 6 (Presentasi)</th>' +
                 '<th>Tahap 7 (Evaluasi)</th>' +
                 '<th>Nilai ' + (gs.isComplete ? 'Akhir' : 'Sementara') + '</th>' +
@@ -4410,6 +4595,7 @@
       publicReviewOpen: {},
       draftRatings: {},
       pendingReportPhoto: "",
+      helpFiles: [],
       history: []
     };
 
@@ -4419,7 +4605,7 @@
     }
 
     /* ================= NAVIGATION ================= */
-    const VALID_VIEWS = ["beranda", "tentang", "lapor", "laporan", "aktivitas", "kelompok", "guru"];
+    const VALID_VIEWS = ["beranda", "tentang", "bantuan", "lapor", "laporan", "aktivitas", "kelompok", "guru"];
 
     function navigate(viewName, options) {
       const target = VALID_VIEWS.includes(viewName) ? viewName : "beranda";
@@ -4476,9 +4662,76 @@
     function renderCurrentView() {
       if (state.view === "beranda") renderBeranda();
       else if (state.view === "laporan") renderDaftarLaporan();
+      else if (state.view === "bantuan") renderHelpFiles();
       else if (state.view === "aktivitas") renderAktivitasMurid();
       else if (state.view === "kelompok") renderRuangKelompok();
       else if (state.view === "guru") renderHalamanGuru();
+    }
+
+    function formatFileSize(bytes) {
+      const b = Number(bytes) || 0;
+      if (b < 1024) return b + " B";
+      if (b < 1024 * 1024) return (b / 1024).toFixed(1).replace(/\.0$/, "") + " KB";
+      return (b / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    function detectHelpFileKind(file) {
+      const mime = String(file.type || "").toLowerCase();
+      const name = String(file.name || "").toLowerCase();
+      if (mime === "application/pdf" || name.endsWith(".pdf")) return { kind: "pdf", mimeType: "application/pdf", label: "PDF" };
+      if (mime.startsWith("image/")) {
+        const safeImg = ["image/jpeg", "image/png", "image/webp", "image/gif"].includes(mime) ? mime : "image/jpeg";
+        return { kind: "image", mimeType: safeImg, label: "Foto" };
+      }
+      if (mime === "application/vnd.openxmlformats-officedocument.presentationml.presentation" || name.endsWith(".pptx")) {
+        return { kind: "ppt", mimeType: "application/vnd.openxmlformats-officedocument.presentationml.presentation", label: "PPTX" };
+      }
+      if (mime === "application/vnd.ms-powerpoint" || name.endsWith(".ppt")) {
+        return { kind: "ppt", mimeType: "application/vnd.ms-powerpoint", label: "PPT" };
+      }
+      if (mime === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || name.endsWith(".docx")) {
+        return { kind: "doc", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", label: "DOCX" };
+      }
+      if (mime === "application/msword" || name.endsWith(".doc")) {
+        return { kind: "doc", mimeType: "application/msword", label: "DOC" };
+      }
+      if (mime === "text/plain" || name.endsWith(".txt")) {
+        return { kind: "other", mimeType: "text/plain", label: "TXT" };
+      }
+      return null;
+    }
+
+    function renderHelpFiles() {
+      const listEl = document.getElementById("helpFilesList");
+      if (!listEl) return;
+      const files = Array.isArray(state.helpFiles) ? state.helpFiles : [];
+      const canManage = isTeacherUnlocked();
+
+      if (!files.length) {
+        listEl.innerHTML = '<p class="help-file-empty">Belum ada file materi tambahan yang diunggah.</p>';
+        return;
+      }
+
+      listEl.innerHTML = files.map(function (f) {
+        const badge = f.kind === "pdf" ? "PDF" : f.kind === "ppt" ? "PPT" : f.kind === "doc" ? "DOC" : f.kind === "image" ? "IMG" : "FILE";
+        const dateLabel = f.createdAt ? formatIndoDate(String(f.createdAt).slice(0, 10)) : "";
+        const safeHref = (typeof f.dataUrl === "string" && f.dataUrl.indexOf("data:") === 0) ? f.dataUrl : "#";
+        return (
+          '<div class="help-file-row">' +
+            '<div class="help-file-meta">' +
+              '<span class="help-file-badge">' + esc(badge) + '</span>' +
+              '<div class="help-file-text">' +
+                '<div class="help-file-name">' + esc(f.name || "Materi") + '</div>' +
+                '<div class="help-file-sub">' + esc(formatFileSize(f.size)) + (dateLabel ? ' · ' + esc(dateLabel) : '') + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="help-file-actions">' +
+              '<a class="btn btn-light btn-sm" href="' + esc(safeHref) + '" download="' + esc(f.name || "materi") + '">Unduh</a>' +
+              (canManage ? '<button type="button" class="btn btn-danger-outline btn-sm" data-delete-help-file="' + esc(f.id) + '">Hapus</button>' : '') +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
     }
 
     function getCommunityRatingStats(group) {
@@ -5626,7 +5879,7 @@
             '<span class="status-label neutral">Bobot sama · 4 bagian CSP</span>' +
           '</div>' +
           '<div class="grade-rubric-formula">' +
-            'Rumus nilai akhir kelompok: (Tahap 1–4 + Tahap 5 <em>Poster</em> + Tahap 6 Presentasi + Tahap 7 Evaluasi) ÷ 4. Apabila belum semua bagian diisi, sistem menampilkan rata-rata sementara sesuai jumlah bagian yang sudah dinilai. Nilai yang disimpan otomatis berlaku sama untuk seluruh anggota kelompok.' +
+            'Rumus nilai akhir kelompok: (Tahap 1–4 + Tahap 5 Poster + Tahap 6 Presentasi + Tahap 7 Evaluasi) ÷ 4. Apabila belum semua bagian diisi, sistem menampilkan rata-rata sementara sesuai jumlah bagian yang sudah dinilai. Nilai yang disimpan otomatis berlaku sama untuk seluruh anggota kelompok.' +
           '</div>' +
           '<div class="grade-rubric-grid">' +
             '<div class="grade-rubric-item"><span class="grade-rubric-letter">A</span><span class="grade-rubric-range">90–100</span><span class="grade-rubric-label">Sangat Baik</span></div>' +
@@ -6114,7 +6367,6 @@
       document.getElementById("publicStatsGrid").innerHTML =
         '<div class="stat-tile"><div class="stat-tile-num">' + totalRep + '</div><div class="stat-tile-label">laporan masyarakat</div></div>' +
         '<div class="stat-tile"><div class="stat-tile-num">' + chosenRep + '</div><div class="stat-tile-label">sudah dipilih murid</div></div>' +
-        '<div class="stat-tile"><div class="stat-tile-num">' + totalGroups + '</div><div class="stat-tile-label">kelompok aktif</div></div>' +
         '<div class="stat-tile"><div class="stat-tile-num">' + totalCommunityReviews + '</div><div class="stat-tile-label">penilaian masyarakat</div></div>' +
         '<div class="stat-tile"><div class="stat-tile-num">' + gradedByTeacher + '</div><div class="stat-tile-label">sudah dinilai guru</div></div>';
 
@@ -6191,23 +6443,25 @@
               '<div class="kv-item"><strong>Solusi kelompok: </strong><span>' + (sol.title ? esc(sol.title) + (sol.microorganism ? ' — ' + esc(sol.microorganism) : '') : '<em>Belum diajukan</em>') + '</span></div>' +
             '</div>' +
 
-            '<div class="assessment-strip">' +
-              '<div class="assessment-box teacher">' +
-                '<div class="assessment-head">' +
-                  '<span class="assessment-title">Nilai Resmi Guru (Semua Anggota Sama)</span>' +
-                  '<span class="assessment-score">' + (avg !== null ? esc(avg) + ' / 100' : 'Belum ada') + '</span>' +
-                '</div>' +
-                (function () {
-                  const gs = getGroupGradingSummary(g);
-                  return (
-                    '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">' +
-                      '<span class="status-label neutral tabular">' + gs.countGraded + '/' + gs.totalParts + ' bagian dinilai</span>' +
-                      (gs.avg !== null ? '<span class="grade-predicate-badge ' + gs.predicate.cls + '">' + gs.predicate.letter + ' · ' + esc(gs.predicate.label) + '</span>' : '') +
+            '<div class="assessment-strip"' + (isTeacherUnlocked() ? '' : ' style="grid-template-columns:1fr;"') + '>' +
+              (isTeacherUnlocked()
+                ? '<div class="assessment-box teacher">' +
+                    '<div class="assessment-head">' +
+                      '<span class="assessment-title">Nilai Resmi Guru (Semua Anggota Sama)</span>' +
+                      '<span class="assessment-score">' + (avg !== null ? esc(avg) + ' / 100' : 'Belum ada') + '</span>' +
                     '</div>' +
-                    '<p style="margin:0; font-size:0.85rem; color:var(--ink-muted); text-align:justify;">' + (gs.isComplete ? 'Nilai akhir lengkap dari rata-rata Tahap 1–4, Poster Tahap 5, Presentasi Tahap 6, dan Evaluasi Tahap 7.' : 'Dihitung dari rata-rata Tahap 1–4, Poster Tahap 5, Presentasi Tahap 6, dan Evaluasi Tahap 7 (dibagi 4 saat lengkap).') + '</p>'
-                  );
-                })() +
-              '</div>' +
+                    (function () {
+                      const gs = getGroupGradingSummary(g);
+                      return (
+                        '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">' +
+                          '<span class="status-label neutral tabular">' + gs.countGraded + '/' + gs.totalParts + ' bagian dinilai</span>' +
+                          (gs.avg !== null ? '<span class="grade-predicate-badge ' + gs.predicate.cls + '">' + gs.predicate.letter + ' · ' + esc(gs.predicate.label) + '</span>' : '') +
+                        '</div>' +
+                        '<p style="margin:0; font-size:0.85rem; color:var(--ink-muted); text-align:justify;">' + (gs.isComplete ? 'Nilai akhir lengkap dari rata-rata Tahap 1–4, Poster Tahap 5, Presentasi Tahap 6, dan Evaluasi Tahap 7.' : 'Dihitung dari rata-rata Tahap 1–4, Poster Tahap 5, Presentasi Tahap 6, dan Evaluasi Tahap 7 (dibagi 4 saat lengkap).') + '</p>'
+                      );
+                    })() +
+                  '</div>'
+                : '') +
 
               '<div class="assessment-box">' +
                 '<div class="assessment-head">' +
@@ -6223,7 +6477,7 @@
               '</div>' +
             '</div>' +
 
-            buildMemberGradesTableHtml(g) +
+            (isTeacherUnlocked() ? buildMemberGradesTableHtml(g) : '') +
 
             (reviewOpen
               ? '<form class="review-panel" data-public-review-form="' + esc(g.id) + '">' +
@@ -6453,12 +6707,12 @@
           htmlDoc = "<!doctype html>\n" + document.documentElement.outerHTML;
         }
         const assetPaths = [
-          "/assets/hero-mbg.jpg",
+          "/assets/aistudio/image_c178270b.png",
           "/assets/olahmbg-logo.png",
           "/assets/olahmbg-favicon.png",
-          "/assets/ahli-sitti.jpg",
-          "/assets/ahli-salma.jpg",
-          "/assets/ahli-mutia.jpg"
+          "/assets/aistudio/image_33fa99a1.png",
+          "/assets/aistudio/image_d6750a77.png",
+          "/assets/aistudio/image_2f45b568.png"
         ];
         for (let i = 0; i < assetPaths.length; i++) {
           const ap = assetPaths[i];
@@ -6506,7 +6760,8 @@
       }
 
       /* Default date on report form */
-      document.getElementById("repTanggal").value = todayISO();
+      const repTanggalInit = document.getElementById("repTanggal");
+      if (repTanggalInit) repTanggalInit.value = todayISO();
 
       /* Global delegated clicks for nav, claim, lightbox, modals */
       document.addEventListener("click", function (ev) {
@@ -6675,22 +6930,26 @@
         menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
       };
 
-      /* Report Form Upload */
+      /* Report Form Upload (guarded) */
       const repFile = document.getElementById("repFotoInput");
-      document.getElementById("repFotoPickBtn").onclick = function () { repFile.click(); };
-      repFile.onchange = async function () {
-        const file = repFile.files && repFile.files[0];
-        if (!file) return;
-        try {
-          state.pendingReportPhoto = await compressImageFile(file);
-          renderPendingReportPhoto();
-        } catch (e) {
-          showToast(e.message || "Foto gagal diproses.", true);
-        }
-      };
+      const repPickBtn = document.getElementById("repFotoPickBtn");
+      if (repFile && repPickBtn) {
+        repPickBtn.onclick = function () { repFile.click(); };
+        repFile.onchange = async function () {
+          const file = repFile.files && repFile.files[0];
+          if (!file) return;
+          try {
+            state.pendingReportPhoto = await compressImageFile(file);
+            renderPendingReportPhoto();
+          } catch (e) {
+            showToast(e.message || "Foto gagal diproses.", true);
+          }
+        };
+      }
 
       function renderPendingReportPhoto() {
         const host = document.getElementById("repFotoPreview");
+        if (!host) return;
         if (!state.pendingReportPhoto) {
           host.innerHTML = "";
           return;
@@ -6700,32 +6959,40 @@
             '<img src="' + esc(state.pendingReportPhoto) + '" alt="Pratinjau foto laporan" />' +
             '<button type="button" class="photo-remove-btn" id="removeRepPhotoBtn" aria-label="Hapus foto">&times;</button>' +
           '</div>';
-        document.getElementById("removeRepPhotoBtn").onclick = function () {
-          state.pendingReportPhoto = "";
-          repFile.value = "";
-          renderPendingReportPhoto();
-        };
+        const remBtn = document.getElementById("removeRepPhotoBtn");
+        if (remBtn) {
+          remBtn.onclick = function () {
+            state.pendingReportPhoto = "";
+            if (repFile) repFile.value = "";
+            renderPendingReportPhoto();
+          };
+        }
       }
 
-      document.getElementById("repResetBtn").onclick = function () {
-        document.getElementById("reportForm").reset();
-        document.getElementById("repTanggal").value = todayISO();
-        state.pendingReportPhoto = "";
-        renderPendingReportPhoto();
-        document.getElementById("repFormError").style.display = "none";
-      };
+      const repResetBtn = document.getElementById("repResetBtn");
+      if (repResetBtn) {
+        repResetBtn.onclick = function () {
+          document.getElementById("reportForm").reset();
+          const rtEl = document.getElementById("repTanggal");
+          if (rtEl) rtEl.value = todayISO();
+          state.pendingReportPhoto = "";
+          renderPendingReportPhoto();
+          document.getElementById("repFormError").style.display = "none";
+        };
+      }
 
       document.getElementById("reportForm").onsubmit = function (ev) {
         ev.preventDefault();
         const nama = document.getElementById("repNama").value.trim();
-        const tanggal = document.getElementById("repTanggal").value;
+        const rtEl = document.getElementById("repTanggal");
+        const tanggal = (rtEl && rtEl.value) ? rtEl.value : todayISO();
         const lokasi = document.getElementById("repLokasi").value.trim();
         const jenis = document.getElementById("repJenis").value;
         const keterangan = document.getElementById("repKeterangan").value.trim();
         const err = document.getElementById("repFormError");
         const okBox = document.getElementById("reportFormSuccess");
 
-        if (!nama || !tanggal || !lokasi || !jenis || !keterangan) {
+        if (!nama || !lokasi || !jenis || !keterangan) {
           err.textContent = "Mohon lengkapi semua kolom yang bertanda bintang (*).";
           err.style.display = "block";
           okBox.style.display = "none";
@@ -6756,7 +7023,8 @@
 
         err.style.display = "none";
         document.getElementById("reportForm").reset();
-        document.getElementById("repTanggal").value = todayISO();
+        const rtResetEl = document.getElementById("repTanggal");
+        if (rtResetEl) rtResetEl.value = todayISO();
         state.pendingReportPhoto = "";
         renderPendingReportPhoto();
 
@@ -6767,6 +7035,139 @@
         showToast("Laporan masyarakat berhasil disimpan.");
       };
 
+      /* Pusat Bantuan tabs & file upload */
+      document.querySelectorAll("[data-help-tab]").forEach(function (btn) {
+        btn.onclick = function () {
+          const target = btn.getAttribute("data-help-tab");
+          document.querySelectorAll("[data-help-tab]").forEach(function (b) {
+            const isActive = b.getAttribute("data-help-tab") === target;
+            b.classList.toggle("active", isActive);
+            b.setAttribute("aria-selected", isActive ? "true" : "false");
+          });
+          document.querySelectorAll("[data-help-panel]").forEach(function (p) {
+            p.classList.toggle("active", p.getAttribute("data-help-panel") === target);
+          });
+          if (target === "materi") renderHelpFiles();
+        };
+      });
+
+      const helpFilePickBtn = document.getElementById("helpFilePickBtn");
+      const helpFileInput = document.getElementById("helpFileInput");
+      const helpFileStatus = document.getElementById("helpFileStatus");
+      if (helpFilePickBtn && helpFileInput) {
+        helpFilePickBtn.onclick = function () {
+          if (!isTeacherUnlocked()) {
+            openTeacherLockModal();
+            showToast("Masuk dengan akun Google guru untuk mengunggah file materi.", true);
+            return;
+          }
+          helpFileInput.click();
+        };
+        helpFileInput.onchange = async function (ev) {
+          const file = ev.target.files && ev.target.files[0];
+          helpFileInput.value = "";
+          if (!file) return;
+          if (helpFileStatus) helpFileStatus.style.display = "none";
+
+          const detected = detectHelpFileKind(file);
+          if (!detected) {
+            if (helpFileStatus) {
+              helpFileStatus.textContent = "Format file belum didukung. Gunakan PDF, PPT/PPTX, DOC/DOCX, TXT, atau gambar (JPG/PNG/WEBP/GIF).";
+              helpFileStatus.style.display = "block";
+            }
+            return;
+          }
+
+          if (!window.OlahMBGCloud || typeof window.OlahMBGCloud.addHelpFile !== "function") {
+            showToast("Koneksi server cloud belum siap. Coba beberapa saat lagi.", true);
+            return;
+          }
+
+          helpFilePickBtn.disabled = true;
+          const prevLabel = helpFilePickBtn.textContent;
+          helpFilePickBtn.textContent = "Mengunggah...";
+          try {
+            let dataUrl = "";
+            let finalSize = file.size;
+            let finalMime = detected.mimeType;
+
+            if (detected.kind === "image" && file.size > 680 * 1024) {
+              dataUrl = await compressImageFile(file);
+              finalMime = "image/jpeg";
+              finalSize = Math.round((dataUrl.length - dataUrl.indexOf(",") - 1) * 0.75);
+            } else {
+              if (file.size > 700 * 1024) {
+                if (helpFileStatus) {
+                  helpFileStatus.textContent = "Ukuran file melebihi 700 KB. Kompres file terlebih dahulu agar dapat disimpan di server cloud.";
+                  helpFileStatus.style.display = "block";
+                }
+                return;
+              }
+              dataUrl = await new Promise(function (resolve, reject) {
+                const reader = new FileReader();
+                reader.onload = function () { resolve(String(reader.result || "")); };
+                reader.onerror = function () { reject(new Error("Gagal membaca file.")); };
+                reader.readAsDataURL(file);
+              });
+              const prefix = "data:" + finalMime + ";base64,";
+              const commaIdx = dataUrl.indexOf(",");
+              if (commaIdx > 0 && !dataUrl.startsWith(prefix)) {
+                dataUrl = prefix + dataUrl.slice(commaIdx + 1);
+              }
+            }
+
+            if (dataUrl.length > 955000) {
+              if (helpFileStatus) {
+                helpFileStatus.textContent = "Ukuran file setelah pengkodean terlalu besar untuk server cloud (maksimal 700 KB).";
+                helpFileStatus.style.display = "block";
+              }
+              return;
+            }
+
+            const ok = await window.OlahMBGCloud.addHelpFile({
+              id: uid("hf"),
+              name: String(file.name || "Materi").slice(0, 180),
+              mimeType: finalMime,
+              kind: detected.kind,
+              size: Math.max(1, Math.min(716800, finalSize)),
+              dataUrl: dataUrl,
+              createdAt: new Date().toISOString()
+            });
+            if (ok) showToast("File materi berhasil diunggah.");
+          } catch (_) {
+            if (helpFileStatus) {
+              helpFileStatus.textContent = "Gagal membaca atau mengunggah file. Silakan coba lagi.";
+              helpFileStatus.style.display = "block";
+            }
+          } finally {
+            helpFilePickBtn.disabled = false;
+            helpFilePickBtn.textContent = prevLabel;
+          }
+        };
+      }
+
+      const helpFilesListEl = document.getElementById("helpFilesList");
+      if (helpFilesListEl) {
+        helpFilesListEl.addEventListener("click", function (ev) {
+          const delBtn = ev.target.closest("[data-delete-help-file]");
+          if (!delBtn) return;
+          if (!isTeacherUnlocked()) {
+            openTeacherLockModal();
+            return;
+          }
+          const fid = delBtn.getAttribute("data-delete-help-file");
+          const targetFile = (state.helpFiles || []).find(function (f) { return f.id === fid; });
+          const fname = targetFile ? targetFile.name : "file materi ini";
+          askConfirm("Hapus File Materi", "Hapus \"" + fname + "\" dari Pusat Bantuan? Tindakan ini tidak dapat dibatalkan.", function () {
+            if (window.OlahMBGCloud && typeof window.OlahMBGCloud.deleteHelpFile === "function") {
+              void window.OlahMBGCloud.deleteHelpFile(fid).then(function (ok) {
+                if (ok) showToast("File materi berhasil dihapus.");
+              });
+            }
+          });
+        });
+      }
+
       /* Daftar Laporan filters */
       document.querySelectorAll("[data-report-filter]").forEach(function (btn) {
         btn.onclick = function () {
@@ -6775,10 +7176,13 @@
         };
       });
 
-      document.getElementById("reportSearchInput").oninput = function (ev) {
-        state.reportSearch = ev.target.value;
-        renderDaftarLaporan();
-      };
+      const reportSearchInputEl = document.getElementById("reportSearchInput");
+      if (reportSearchInputEl) {
+        reportSearchInputEl.oninput = function (ev) {
+          state.reportSearch = ev.target.value;
+          renderDaftarLaporan();
+        };
+      }
 
       /* Teacher filters & tabs */
       document.querySelectorAll("[data-teacher-tab]").forEach(function (btn) {
@@ -6818,7 +7222,8 @@
       if (exportAboutBtn) exportAboutBtn.onclick = exportJsonBackup;
       const downloadAboutBtn = document.getElementById("downloadHtmlBtn");
       if (downloadAboutBtn) downloadAboutBtn.onclick = downloadSingleHtmlFile;
-      document.getElementById("footerDownloadHtmlBtn").onclick = downloadSingleHtmlFile;
+      const footerDlBtn = document.getElementById("footerDownloadHtmlBtn");
+      if (footerDlBtn) footerDlBtn.onclick = downloadSingleHtmlFile;
 
       function buildCompleteGuideDocument(asWordDoc) {
         const title = "Panduan Penggunaan OlahMBG — SMPN 8 Makassar";
@@ -6846,7 +7251,7 @@
           '<ol>' +
             '<li>Buka halaman Aktivitas Murid dari Beranda tanpa perlu <em>login</em>.</li>' +
             '<li>Gunakan penyaring atau kolom pencarian untuk menemukan kelompok yang ingin dilihat.</li>' +
-            '<li>Cek persentase pengerjaan, <em>poster</em> Tahap 5, presentasi Tahap 6, evaluasi Tahap 7, dan daftar nilai kelompok.</li>' +
+            '<li>Cek persentase pengerjaan, poster Tahap 5, presentasi Tahap 6, evaluasi Tahap 7, dan daftar nilai kelompok.</li>' +
             '<li>Tekan Beri Penilaian Masyarakat, pilih bagian proyek, pilih bintang 1–5, isi nama serta masukan yang sopan, lalu tekan Kirim Penilaian.</li>' +
           '</ol>' +
           '<h2>3. Panduan untuk Murid (Kelompok)</h2>' +
@@ -6867,7 +7272,7 @@
           '<table>' +
             '<tr><th>Bagian</th><th>Cakupan Tahap CSP</th><th>Kewajiban Unggah</th><th>Skala Penilaian</th></tr>' +
             '<tr><td>Tahap 1–4<br>(digabung)</td><td>Orientasi masalah, rencana proyek, linimasa, dan pembuatan proyek</td><td>Wajib minimal 1 foto bukti pembuatan</td><td>1x isi &amp; 1x nilai (Guru 0–100; Publik ★1–5)</td></tr>' +
-            '<tr><td>Tahap 5<br>(<em>Poster</em>)</td><td><em>Monitoring</em> proyek berbentuk <em>poster</em> (warna, bau, suhu)</td><td>Wajib gambar <em>poster</em></td><td>Guru 0–100; Publik ★1–5</td></tr>' +
+            '<tr><td>Tahap 5<br>(Poster)</td><td><em>Monitoring</em> proyek berbentuk poster (warna, bau, suhu)</td><td>Wajib gambar poster</td><td>Guru 0–100; Publik ★1–5</td></tr>' +
             '<tr><td>Tahap 6<br>(Presentasi)</td><td>Hasil produk, manfaat, kesesuaian rencana, tautan <em>slide</em>/<em>video</em> (opsional)</td><td>Wajib foto presentasi</td><td>Guru 0–100; Publik ★1–5</td></tr>' +
             '<tr><td>Tahap 7<br>(Evaluasi)</td><td>Keberhasilan, hal yang diperbaiki, dan pelajaran penting</td><td>Wajib foto evaluasi</td><td>Guru 0–100; Publik ★1–5</td></tr>' +
           '</table>' +
@@ -6875,7 +7280,7 @@
           '<ol>' +
             '<li>Dari Beranda, tekan Pilih Peran lalu pilih Guru, kemudian masukkan kode akses guru untuk membuka halaman.</li>' +
             '<li>Pada <em>tab</em> Semua Kelompok, periksa masalah yang dipilih dan rancangan produk tiap kelompok, lalu tekan Setujui Solusi atau Minta Revisi disertai catatan.</li>' +
-            '<li>Buka rincian tiap bagian untuk melihat tulisan, gambar <em>poster</em> Tahap 5, tautan atau foto presentasi Tahap 6, dan dokumentasi evaluasi Tahap 7.</li>' +
+            '<li>Buka rincian tiap bagian untuk melihat tulisan, gambar poster Tahap 5, tautan atau foto presentasi Tahap 6, dan dokumentasi evaluasi Tahap 7.</li>' +
             '<li>Isi nilai 0–100 beserta umpan balik untuk masing-masing bagian, lalu tekan Simpan Nilai.</li>' +
             '<li>Gunakan tombol Hapus bila ada ulasan masyarakat atau laporan yang tidak sesuai.</li>' +
             '<li>Manfaatkan Unduh CSV Rekap untuk membuka daftar nilai di Excel atau Sheets, Cadangan JSON untuk menyimpan seluruh data beserta foto, dan Pulihkan JSON untuk membuka kembali cadangan.</li>' +
@@ -7054,12 +7459,19 @@
           state.pendingCloudRender = false;
           renderCurrentView();
         },
+        onHelpFiles: function (files) {
+          state.helpFiles = Array.isArray(files) ? files : [];
+          renderHelpFiles();
+        },
         onTeacherAuthChange: function (info) {
           updateTeacherBadgeUI();
+          renderHelpFiles();
           if (info && !info.signedIn && info.authReady && state.view === "guru") {
             navigate("beranda", { isBack: true });
           } else if (info && info.signedIn && state.view === "guru") {
             renderHalamanGuru();
+          } else if (state.view === "aktivitas") {
+            renderAktivitasMurid();
           }
         },
         onSyncError: function (message) {
