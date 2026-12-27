@@ -434,11 +434,14 @@
     .page-lead {
       font-size: 1rem;
       color: var(--ink-muted);
-      max-width: 68ch;
+      max-width: none;
       margin: 0;
+      line-height: 1.68;
       text-align: justify;
       text-justify: inter-word;
+      -webkit-hyphens: auto;
       hyphens: auto;
+      overflow-wrap: break-word;
     }
 
     .page-header-row {
@@ -448,6 +451,15 @@
       gap: 20px;
       margin-bottom: 28px;
       flex-wrap: wrap;
+    }
+
+    .page-header-row > div:first-child {
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+
+    .page-header-row > .btn {
+      flex-shrink: 0;
     }
 
     .card {
@@ -524,7 +536,7 @@
       gap: 10px;
       font-size: 0.85rem;
       font-weight: 600;
-      color: var(--ink-muted);
+      color: var(--amber);
       margin-bottom: 14px;
     }
 
@@ -552,11 +564,13 @@
       font-size: 1rem;
       color: var(--ink-muted);
       line-height: 1.7;
-      max-width: 54ch;
+      max-width: none;
       margin: 0 0 28px;
       text-align: justify;
       text-justify: inter-word;
+      -webkit-hyphens: auto;
       hyphens: auto;
+      overflow-wrap: break-word;
     }
 
     .hero-actions {
@@ -748,11 +762,29 @@
     .prose p {
       color: var(--ink-muted);
       margin: 0 0 14px;
-      max-width: 68ch;
+      max-width: none;
       line-height: 1.7;
       text-align: justify;
       text-justify: inter-word;
+      -webkit-hyphens: auto;
       hyphens: auto;
+      overflow-wrap: break-word;
+    }
+
+    .prose ul,
+    .prose ol {
+      color: var(--ink-muted);
+      padding-left: 20px;
+      margin: 0 0 14px;
+      line-height: 1.7;
+    }
+
+    .prose li {
+      text-align: justify;
+      text-justify: inter-word;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+      overflow-wrap: break-word;
     }
 
     .prose strong {
@@ -780,7 +812,9 @@
       flex: 1;
       text-align: justify;
       text-justify: inter-word;
+      -webkit-hyphens: auto;
       hyphens: auto;
+      overflow-wrap: break-word;
       line-height: 1.65;
       color: var(--ink-muted);
     }
@@ -841,7 +875,9 @@
       line-height: 1.65;
       text-align: justify;
       text-justify: inter-word;
+      -webkit-hyphens: auto;
       hyphens: auto;
+      overflow-wrap: break-word;
     }
 
     .utility-box {
@@ -1017,7 +1053,9 @@
       line-height: 1.62;
       text-align: justify;
       text-justify: inter-word;
+      -webkit-hyphens: auto;
       hyphens: auto;
+      overflow-wrap: break-word;
     }
 
     .notice-box.amber {
@@ -1164,7 +1202,9 @@
       flex: 1;
       text-align: justify;
       text-justify: inter-word;
+      -webkit-hyphens: auto;
       hyphens: auto;
+      overflow-wrap: break-word;
     }
 
     .report-footer {
@@ -2004,7 +2044,9 @@
       line-height: 1.6;
       text-align: justify;
       text-justify: inter-word;
+      -webkit-hyphens: auto;
       hyphens: auto;
+      overflow-wrap: break-word;
     }
 
     .teacher-grade-panel {
@@ -2418,7 +2460,9 @@
       line-height: 1.68;
       text-align: justify;
       text-justify: inter-word;
+      -webkit-hyphens: auto;
       hyphens: auto;
+      overflow-wrap: break-word;
     }
 
     .guide-panel ol,
@@ -2435,7 +2479,9 @@
       line-height: 1.65;
       text-align: justify;
       text-justify: inter-word;
+      -webkit-hyphens: auto;
       hyphens: auto;
+      overflow-wrap: break-word;
     }
 
     .guide-panel strong {
@@ -2454,7 +2500,9 @@
       line-height: 1.62;
       text-align: justify;
       text-justify: inter-word;
+      -webkit-hyphens: auto;
       hyphens: auto;
+      overflow-wrap: break-word;
     }
 
     .guide-table-wrap {
@@ -2494,7 +2542,9 @@
     .aside-justified li {
       text-align: justify;
       text-justify: inter-word;
+      -webkit-hyphens: auto;
       hyphens: auto;
+      overflow-wrap: break-word;
       line-height: 1.62;
     }
 
@@ -2533,6 +2583,9 @@
       line-height: 1.55;
       text-align: justify;
       text-justify: inter-word;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+      overflow-wrap: break-word;
     }
 
     .grade-rubric-grid {
@@ -2577,6 +2630,9 @@
       line-height: 1.58;
       text-align: justify;
       text-justify: inter-word;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+      overflow-wrap: break-word;
     }
 
     .grade-predicate-badge {
@@ -2623,6 +2679,9 @@
       line-height: 1.55;
       text-align: justify;
       text-justify: inter-word;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+      overflow-wrap: break-word;
     }
 
     @media (max-width: 720px) {
@@ -3036,6 +3095,9 @@
       max-width: none;
       text-align: justify;
       text-justify: inter-word;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+      overflow-wrap: break-word;
     }
 
     #view-bantuan .help-panel ul {
@@ -3104,7 +3166,8 @@
       display: block;
       font-size: 0.82rem;
       color: var(--ink-muted);
-      line-height: 1.45;
+      line-height: 1.5;
+      text-align: left;
     }
 
     .help-file-list {
@@ -3179,6 +3242,549 @@
       color: var(--ink-muted);
       padding: 10px 2px 0;
       margin: 0;
+    }
+
+    /* ================= 7-TAHAP CSP RUANG KERJA (MATCHING REFERENCE) ================= */
+    .csp7-layout {
+      display: grid;
+      grid-template-columns: 238px minmax(0, 1fr);
+      gap: 26px;
+      align-items: start;
+    }
+
+    .csp7-sidebar {
+      position: sticky;
+      top: 86px;
+      background: #f5eee1;
+      border: 1px solid #eadcc2;
+      border-radius: 16px;
+      padding: 18px 14px;
+      box-shadow: 0 8px 24px rgba(34, 48, 39, 0.06);
+    }
+
+    .csp7-sidebar-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #6b6355;
+      margin: 0 0 12px 10px;
+      text-transform: uppercase;
+    }
+
+    .csp7-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .csp7-nav-btn {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: #2f3a33;
+      text-align: left;
+      font-size: 0.83rem;
+      font-weight: 500;
+      line-height: 1.38;
+      padding: 9px 11px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    .csp7-nav-btn:hover:not(:disabled) {
+      background: rgba(235, 217, 183, 0.55);
+    }
+
+    .csp7-nav-btn.active {
+      background: #eddcb9;
+      color: #163022;
+      font-weight: 700;
+    }
+
+    .csp7-nav-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .csp7-nav-check {
+      color: var(--forest);
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .csp7-main {
+      min-width: 0;
+    }
+
+    .csp7-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .csp7-kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #e9efe6;
+      color: var(--forest);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .csp7-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.7vw, 2.2rem);
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.2;
+      margin: 0 0 8px;
+    }
+
+    .csp7-lead {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      text-align: justify;
+      text-justify: inter-word;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+      overflow-wrap: break-word;
+    }
+
+    .csp7-lock-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: #f5ebd7;
+      border: 1px solid #e6d3ae;
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+    }
+
+    .csp7-lock-text strong {
+      display: block;
+      font-size: 0.87rem;
+      color: #2b352f;
+      margin-bottom: 2px;
+    }
+
+    .csp7-lock-text span {
+      display: block;
+      font-size: 0.81rem;
+      color: #5b594f;
+      line-height: 1.45;
+    }
+
+    .csp7-lock-btn {
+      background: #ffffff;
+      border: 1px solid #dfd3be;
+      color: #223027;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+
+    .csp7-lock-btn:hover {
+      background: #faf7f1;
+      border-color: #c8b694;
+    }
+
+    .csp7-materi-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .csp7-materi-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin: 0 0 10px;
+    }
+
+    .csp7-materi-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fbfcfa;
+      color: #223027;
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 150ms var(--ease), background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    .csp7-materi-link:hover {
+      border-color: var(--forest);
+      background: #f2f6f0;
+      color: var(--forest);
+    }
+
+    .csp7-step-bar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .csp7-step-num {
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #2b3a30;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+
+    .csp7-step-num:hover:not(:disabled) {
+      border-color: var(--forest);
+      color: var(--forest);
+    }
+
+    .csp7-step-num.done:not(.active) {
+      background: #e9f2ea;
+      border-color: #b7d2bc;
+      color: var(--forest);
+    }
+
+    .csp7-step-num.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    .csp7-step-num:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .csp7-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .csp7-card-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #6b766e;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+    }
+
+    .csp7-card-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2vw, 1.65rem);
+      color: var(--forest);
+      font-weight: 700;
+      margin: 0 0 8px;
+      line-height: 1.25;
+    }
+
+    .csp7-card-desc {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      text-align: justify;
+      text-justify: inter-word;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+      overflow-wrap: break-word;
+    }
+
+    .csp7-sub-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #1f2d24;
+      margin: 0 0 8px;
+    }
+
+    .csp7-problem-box {
+      background: #eef0ec;
+      border: 1px solid #e0e5dc;
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin-bottom: 18px;
+    }
+
+    .csp7-problem-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #1b2820;
+      margin: 0 0 4px;
+    }
+
+    .csp7-problem-desc {
+      font-size: 0.84rem;
+      color: #46534b;
+      margin: 0 0 5px;
+      line-height: 1.5;
+      text-align: justify;
+      text-justify: inter-word;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+      overflow-wrap: break-word;
+    }
+
+    .csp7-problem-meta {
+      font-size: 0.78rem;
+      color: #616e66;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .csp7-card-divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 18px 0;
+    }
+
+    .csp7-input-readonly {
+      background: #f8faf7;
+      color: #36453c;
+    }
+
+    .csp7-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 860px) {
+      .csp7-layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .csp7-sidebar {
+        position: static;
+        padding: 14px 12px;
+      }
+
+      .csp7-sidebar-title {
+        margin: 0 0 8px 6px;
+      }
+
+      .csp7-nav-list {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 6px;
+        padding-bottom: 4px;
+        scrollbar-width: thin;
+      }
+
+      .csp7-nav-btn {
+        flex: 0 0 auto;
+        width: auto;
+        white-space: nowrap;
+        padding: 8px 12px;
+        font-size: 0.8rem;
+        border: 1px solid #e5d5b7;
+        background: rgba(255, 255, 255, 0.55);
+      }
+
+      .csp7-nav-btn.active {
+        background: #eddcb9;
+        border-color: #d6be90;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .csp7-heading {
+        font-size: 1.5rem;
+      }
+
+      .csp7-lead {
+        font-size: 0.9rem;
+        margin-bottom: 14px;
+      }
+
+      .csp7-lock-banner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 13px 14px;
+      }
+
+      .csp7-lock-btn {
+        width: 100%;
+        text-align: center;
+        min-height: 42px;
+      }
+
+      .csp7-materi-card {
+        padding: 13px 14px;
+      }
+
+      .csp7-materi-link {
+        width: 100%;
+        justify-content: space-between;
+        white-space: normal;
+        word-break: break-word;
+        line-height: 1.45;
+        padding: 10px 12px;
+      }
+
+      .csp7-step-bar {
+        gap: 5px;
+      }
+
+      .csp7-step-num {
+        height: 40px;
+        font-size: 0.82rem;
+        border-radius: 9px;
+      }
+
+      .csp7-card {
+        padding: 18px 15px;
+        border-radius: 14px;
+      }
+
+      .csp7-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .csp7-actions > div {
+        display: flex;
+        flex-direction: column-reverse;
+        width: 100%;
+        gap: 8px;
+      }
+
+      .csp7-actions .btn {
+        width: 100%;
+        justify-content: center;
+        min-height: 44px;
+      }
+
+      .timeline-row {
+        background: #f8faf6;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px;
+        gap: 8px;
+      }
+
+      .help-upload-box {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px;
+      }
+
+      .help-upload-box .btn {
+        width: 100%;
+        justify-content: center;
+        min-height: 44px;
+      }
+
+      .guide-modal-dialog {
+        padding: 18px 14px;
+      }
+
+      .guide-download-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .guide-download-btns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+      }
+
+      .guide-download-btns .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .photo-preview-grid {
+        grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+        gap: 8px;
+      }
+
+      .csp7-kicker-pill {
+        font-size: 0.68rem;
+        padding: 4px 10px;
+      }
+
+      .room-nav-bar .btn {
+        min-height: 40px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .csp7-layout {
+        grid-template-columns: 256px minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      .csp7-card {
+        padding: 28px 30px;
+      }
+
+      .csp7-sidebar {
+        padding: 20px 16px;
+      }
+
+      .hero-panel {
+        padding: 44px 46px;
+        gap: 44px;
+      }
+
+      .hero-media-inner {
+        min-height: 360px;
+      }
+
+      .guide-modal-dialog {
+        padding: 32px;
+      }
     }
   </style>
 </head>
@@ -3257,7 +3863,7 @@
               referrerpolicy="no-referrer"
             />
             <div class="hero-media-scrim">
-              <a class="btn btn-amber btn-sm" href="https://share.google/b2vLj98oLTZXqtwFc" target="_blank" rel="noopener noreferrer">Mulai Proyek →</a>
+              <button type="button" class="btn btn-amber btn-sm" data-nav="kelompok">Mulai Proyek →</button>
             </div>
           </div>
         </div>
@@ -3271,7 +3877,6 @@
           <button type="button" class="btn btn-light btn-sm" data-room-back>← Kembali</button>
           <span class="room-nav-location">Tentang OlahMBG</span>
         </div>
-        <button type="button" class="btn btn-danger-outline btn-sm" data-room-exit="tentang">Keluar</button>
       </div>
       <div class="page-header-row">
         <div>
@@ -3300,11 +3905,11 @@
           <ul class="stage-guide-list">
             <li>
               <span class="stage-guide-num">1.</span>
-              <div><strong>Tahap 1–4 (digabung, 1x nilai):</strong> orientasi masalah proyek, pembuatan rencana proyek, pembuatan linimasa, dan pelaksanaan proyek. Kelompok wajib mengunggah foto bukti pembuatan.</div>
+              <div><strong>Tahap 1–4 (digabung, 1x nilai):</strong> orientasi masalah proyek, pembuatan rencana proyek, pembuatan linimasa, dan pelaksanaan proyek. Kelompok wajib mengunggah foto bukti pelaksanaan.</div>
             </li>
             <li>
               <span class="stage-guide-num">2.</span>
-              <div><strong>Tahap 5 — <em>Monitoring</em> Proyek:</strong> dibuat dalam bentuk poster, video proses pembuatan proyek, ataupun PowerPoint (PPT), dan sebagainya sesuai pilihan kelompok. Kelompok wajib mengunggah gambar poster.</div>
+              <div><strong>Tahap 5 — <em>Monitoring</em> Proyek:</strong> dibuat dalam bentuk poster, <em>video</em> proses pembuatan proyek, ataupun PowerPoint (PPT), dan sebagainya sesuai pilihan kelompok. Kelompok wajib mengunggah gambar poster.</div>
             </li>
             <li>
               <span class="stage-guide-num">3.</span>
@@ -3331,7 +3936,7 @@
             <div class="faq-list">
               <details open>
                 <summary>Siapa yang bisa mengirim laporan?</summary>
-                <p>Siapa saja di lingkungan sekolah maupun warga sekitar (murid, guru, staf sekolah, petugas kantin, petugas kebersihan, dan lain-lain sebagai masyarakat sekolah) dapat mengisi formulir laporan.</p>
+                <p>Siapa saja di lingkungan sekolah (murid, guru, staf sekolah, petugas kantin, petugas kebersihan, dan lain-lain sebagai masyarakat sekolah) dapat mengisi formulir laporan.</p>
               </details>
               <details>
                 <summary>Apakah satu laporan bisa dipilih lebih dari satu kelompok?</summary>
@@ -3350,7 +3955,6 @@
           <button type="button" class="btn btn-light btn-sm" data-room-back>← Kembali</button>
           <span class="room-nav-location">Form Laporan Masyarakat</span>
         </div>
-        <button type="button" class="btn btn-danger-outline btn-sm" data-room-exit="lapor">Keluar</button>
       </div>
       <div class="page-header-row">
         <div>
@@ -3404,7 +4008,6 @@
           <button type="button" class="btn btn-light btn-sm" data-room-back>← Kembali</button>
           <span class="room-nav-location">Daftar Laporan</span>
         </div>
-        <button type="button" class="btn btn-danger-outline btn-sm" data-room-exit="laporan">Keluar</button>
       </div>
       <div class="page-header-row">
         <div>
@@ -3469,38 +4072,19 @@
           <div class="help-files-head">
             <h3>File Materi Tambahan</h3>
           </div>
-          <div class="help-upload-box">
+          <div class="help-upload-box" style="border-style:solid; border-color:var(--border); margin-bottom:0;">
             <div class="help-upload-info">
-              <strong>Unggah File Materi (PDF, PPT, DOC, Gambar)</strong>
-              <span>File tersimpan di <em>cloud</em> agar dapat dibaca dan diunduh semua murid. Khusus guru (ecocitizen2023@gmail.com), maksimal 700 KB per file; gambar otomatis dikompres.</span>
+              <strong>Folder Materi Bioteknologi Konvensional (Google Drive)</strong>
+              <span>Klik tombol di samping untuk membuka dan mengunduh seluruh <em>file</em> materi tambahan.</span>
             </div>
-            <input type="file" id="helpFileInput" accept=".pdf,.ppt,.pptx,.doc,.docx,.txt,image/jpeg,image/png,image/webp,image/gif" style="display:none;" />
-            <button type="button" class="btn btn-primary btn-sm" id="helpFilePickBtn">+ Unggah File Materi</button>
+            <a class="btn btn-primary btn-sm" href="https://drive.google.com/drive/folders/1IeXBkad6p5IP5g2fCMN5dqNvlqLXXAe4?usp=sharing" target="_blank" rel="noopener noreferrer">Buka Google Drive →</a>
           </div>
-          <div id="helpFileStatus" class="field-error" style="display:none; margin-bottom:10px;"></div>
-          <div class="help-file-list" id="helpFilesList"></div>
         </div>
       </div>
     </section>
 
     <!-- ===== 5. RUANG KELOMPOK ===== -->
     <section id="view-kelompok" class="view" aria-labelledby="kelompokHeading">
-      <div class="room-nav-bar">
-        <div class="room-nav-left">
-          <button type="button" class="btn btn-light btn-sm" data-room-back>← Kembali</button>
-          <span class="room-nav-location">Ruang Kelompok</span>
-        </div>
-        <button type="button" class="btn btn-danger-outline btn-sm" data-room-exit="kelompok">Keluar</button>
-      </div>
-      <div class="page-header-row">
-        <div>
-          <p class="section-kicker">Alur 3 &amp; 4 · Kelas IX <em>Citizen Science Project</em></p>
-          <h1 id="kelompokHeading" class="page-heading">Ruang Kerja Proyek OlahMBG</h1>
-          <p class="page-lead">Ikuti setiap bagian untuk mengubah temuan lingkungan menjadi solusi nyata bersama kelompokmu.</p>
-        </div>
-        <a class="btn btn-amber" href="https://share.google/b2vLj98oLTZXqtwFc" target="_blank" rel="noopener noreferrer">Isi 7 Sintaks (Google Form) →</a>
-      </div>
-
       <div id="groupWorkspaceRoot"></div>
     </section>
 
@@ -3511,7 +4095,6 @@
           <button type="button" class="btn btn-light btn-sm" data-room-back>← Kembali</button>
           <span class="room-nav-location">Halaman Guru</span>
         </div>
-        <button type="button" class="btn btn-danger-outline btn-sm" data-room-exit="guru">Keluar</button>
       </div>
       <div class="page-header-row">
         <div>
@@ -3558,7 +4141,6 @@
           <button type="button" class="btn btn-light btn-sm" data-room-back>← Kembali</button>
           <span class="room-nav-location">Aktivitas Murid</span>
         </div>
-        <button type="button" class="btn btn-danger-outline btn-sm" data-room-exit="aktivitas">Keluar</button>
       </div>
       <div class="page-header-row">
         <div>
@@ -3662,7 +4244,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
           <span>Guru</span>
         </button>
-        <a class="btn btn-primary" style="width:100%;" href="https://share.google/b2vLj98oLTZXqtwFc" target="_blank" rel="noopener noreferrer" data-close-modal="roleModal">Murid</a>
+        <button type="button" class="btn btn-primary" style="width:100%;" data-role-nav="kelompok">Murid</button>
       </div>
     </div>
   </div>
@@ -3702,9 +4284,8 @@
         <h3>Cara Mengirim Laporan</h3>
         <ol>
           <li>Dari halaman Beranda, tekan tombol Pilih Peran ▾ lalu pilih Masyarakat.</li>
-          <li>Isi nama pelapor, tanggal pengamatan, dan lokasi yang jelas (misalnya kantin atau belakang ruang kelas IX.1).</li>
-          <li>Pilih jenis sisa makanan sesuai temuan di lapangan.</li>
-          <li>Unggah foto kondisi sisa makanan berformat JPG, PNG, atau WEBP. Ukuran foto diperkecil otomatis agar penyimpanan tetap ringan.</li>
+          <li>Isi nama pelapor dan lokasi di sekolah yang jelas (misalnya kantin atau belakang ruang kelas IX.1).</li>
+          <li>Pilih jenis sisa makanan sesuai temuan di lapangan (Sisa makanan MBG atau Sampah organik lingkungan).</li>
           <li>Tuliskan keterangan singkat mengenai kondisi bau, wadah, atau apakah sampah masih bercampur plastik.</li>
           <li>Tekan Kirim Laporan. Data laporan langsung muncul pada halaman Laporan Masyarakat.</li>
         </ol>
@@ -3712,7 +4293,7 @@
         <ol>
           <li>Dari Beranda, buka halaman Aktivitas Murid.</li>
           <li>Cari kelompok yang ingin dilihat menggunakan kotak pencarian atau penyaring status.</li>
-          <li>Lihat persentase pengerjaan, poster Tahap 5, bahan presentasi Tahap 6, evaluasi Tahap 7, dan daftar nilai kelompok.</li>
+          <li>Lihat persentase pengerjaan, poster Tahap 5, presentasi Tahap 6, evaluasi Tahap 7, dan tanggapan masyarakat.</li>
           <li>Jika ingin memberi masukan, tekan Beri Penilaian Masyarakat, pilih bagian proyek, tentukan bintang 1–5, isi nama serta komentar yang sopan, lalu tekan Kirim Penilaian.</li>
         </ol>
         <div class="guide-note">Apabila ada hal yang ingin ditanyakan kepada pendamping, silakan buka menu Chat dengan Ahli di bagian atas untuk melihat kontak dosen pendamping.</div>
@@ -3720,28 +4301,28 @@
 
       <div class="guide-panel" data-guide-panel="murid">
         <h3>Untuk Murid (Kelompok Kelas IX)</h3>
-        <p>Kelompok murid mengerjakan proyek bioteknologi konvensional dari masalah nyata yang dilaporkan masyarakat. Setiap kelompok bebas memilih masalah dan merancang sendiri produk olahannya.</p>
+        <p>Kelompok murid mengerjakan proyek bioteknologi konvensional dari masalah nyata yang dilaporkan masyarakat sekolah. Setiap kelompok bebas memilih masalah dan merancang sendiri produk olahannya.</p>
         <h3>Langkah 1 — Memilih Laporan</h3>
         <ol>
           <li>Buka halaman Laporan Masyarakat dari Beranda dan baca masalah yang tersedia.</li>
-          <li>Tekan tombol Pilih laporan ini pada masalah yang ingin diangkat. Apabila laporan tersebut sudah dipilih kelompok lain, kamu tetap boleh memilihnya kembali; nama semua kelompok pemilih akan tampil pada kartu laporan.</li>
+          <li>Tekan tombol Pilih laporan ini pada masalah yang ingin diangkat. Apabila laporan tersebut sudah dipilih kelompok lain, kamu tetap boleh memilihnya kembali; nama semua kelompok pemilih akan tampil pada laporan.</li>
           <li>Masukkan nama kelompok, kelas, dan nama seluruh anggota (pisahkan dengan koma). Pastikan ejaan nama benar karena akan dipakai pada daftar nilai bersama.</li>
         </ol>
-        <h3>Langkah 2 — Mengajukan Rancangan Solusi</h3>
+        <h3>Langkah 2 — Mengisi Ruang Kerja Proyek OlahMBG</h3>
         <ol>
-          <li>Tekan tombol Mulai Proyek → di Beranda atau Pilih Peran ▾ lalu pilih Murid untuk membuka formulir pengisian 7 sintaks pada Google Form di tab baru (<a href="https://share.google/b2vLj98oLTZXqtwFc" target="_blank" rel="noopener noreferrer">buka Google Form</a>).</li>
-          <li>Tentukan produk bioteknologi konvensional yang ingin dibuat beserta mikroorganisme atau agen pengurai yang berperan.</li>
-          <li>Tulis penjelasan singkat cara kerja dan alasan pemilihan produk, lalu tekan Ajukan Solusi ke Guru.</li>
-          <li>Jika guru memberi catatan revisi, perbaiki rancangan sesuai saran tersebut lalu kirim ulang. Setelah disetujui, rancangan dikunci supaya pelaksanaan sesuai rencana.</li>
+          <li>Tekan tombol Mulai Proyek → di Beranda atau Pilih Peran ▾ lalu pilih Murid untuk membuka <strong>Ruang Kerja Proyek OlahMBG</strong> (7 tahap CSP) langsung di dalam laman ini.</li>
+          <li>Pastikan masalah yang dipilih sudah sesuai, isi nama kelompok, lalu tentukan sendiri produk atau solusi bioteknologi konvensional yang diterapkan kelompok.</li>
+          <li>Tekan Simpan Tahap atau Simpan &amp; Lanjut → untuk menyimpan progres dan berpindah antar tahap.</li>
+          <li>Jika guru memberi catatan revisi, perbaiki rancangan sesuai saran tersebut. Setelah disetujui, rancangan dikunci supaya pelaksanaan sesuai rencana.</li>
         </ol>
-        <h3>Langkah 3 — Mengisi 7 Tahap CSP dalam 4 Bagian</h3>
+        <h3>Langkah 3 — Mengisi 7 Tahap CSP dalam 4 Bagian Penilaian</h3>
         <ul>
-          <li>Bagian 1 (Tahap 1–4 digabung): berisi orientasi masalah, rencana proyek, linimasa, dan catatan pembuatan proyek. Cukup diisi satu kali dan dinilai satu kali, dengan kewajiban mengunggah minimal 1 foto pembuatan.</li>
-          <li>Bagian 2 (Tahap 5 — <em>Monitoring</em> Proyek): berisi rangkuman pengamatan warna, bau, dan suhu dalam bentuk poster sesuai produk kelompok. Wajib mengunggah gambar poster.</li>
-          <li>Bagian 3 (Tahap 6 — Penilaian dan Presentasi): berisi ringkasan hasil produk, manfaat, kesesuaian rencana, tautan <em>slide</em> atau <em>video</em> bila ada, dan foto dokumentasi presentasi. Wajib foto.</li>
-          <li>Bagian 4 (Tahap 7 — Evaluasi Proyek): berisi refleksi keberhasilan, kekurangan yang perlu diperbaiki, dan pelajaran penting selama proyek. Wajib foto.</li>
+          <li>Bagian 1 (Tahap 1–4 digabung): berisi orientasi masalah, rencana proyek, linimasa, dan pelaksanaan proyek. Dinilai satu kali, disertai dokumentasi foto pelaksanaan.</li>
+          <li>Bagian 2 (Tahap 5 — <em>Monitoring</em> Proyek): dibuat dalam bentuk poster, <em>video</em> proses pembuatan proyek, ataupun PowerPoint (PPT), dan sebagainya sesuai pilihan kelompok. Kelompok wajib mengunggah gambar poster.</li>
+          <li>Bagian 3 (Tahap 6 — Penilaian dan Presentasi Proyek): memuat ringkasan hasil produk, presentasi.</li>
+          <li>Bagian 4 (Tahap 7 — Evaluasi Proyek): berisi refleksi keberhasilan, hal yang perlu diperbaiki, dan pelajaran penting selama proyek berlangsung.</li>
         </ul>
-        <div class="guide-note">Setelah selesai mengisi, jangan lupa menekan Simpan Progres. Gunakan tombol ← Kembali atau Keluar di bagian atas jika ingin menutup ruang kelompok.</div>
+        <div class="guide-note">Setelah selesai mengisi, jangan lupa menekan Simpan Tahap atau Simpan &amp; Lanjut →. Gunakan tombol ← Kembali di bagian atas jika ingin menutup ruang kerja proyek.</div>
       </div>
 
       <div class="guide-panel" data-guide-panel="guru">
@@ -3761,7 +4342,7 @@
           <li>Buka <em>tab</em> Kelola Laporan Masyarakat untuk meninjau atau menghapus laporan yang tidak relevan.</li>
           <li>Gunakan Unduh CSV Rekap untuk membuka daftar nilai di Excel atau Google Sheets.</li>
           <li>Gunakan Cadangan JSON untuk menyimpan seluruh data dan foto sebagai cadangan, serta Pulihkan JSON bila ingin membukanya kembali di perangkat lain.</li>
-          <li>Fitur hapus data, penilaian guru, persetujuan solusi, dan pemulihan JSON dikunci langsung di server sehingga hanya akun Google guru/peneliti yang terdaftar yang dapat menjalankannya. Saat menekan tombol Keluar, sesi Google guru otomatis ditutup.</li>
+          <li>Fitur hapus data, penilaian guru, persetujuan solusi, dan pemulihan JSON dikunci langsung di server sehingga hanya akun Google guru/peneliti yang terdaftar yang dapat menjalankannya.</li>
         </ul>
       </div>
 
@@ -3818,7 +4399,7 @@
         </div>
         <button type="button" class="expert-close-btn" data-close-modal="teacherLockModal" aria-label="Tutup">&times;</button>
       </div>
-      <p style="margin:0 0 18px; font-size:0.9rem; color:var(--ink-muted); line-height:1.65; text-align:justify;">
+      <p style="margin:0 0 18px; font-size:0.9rem; color:var(--ink-muted); line-height:1.65; text-align:justify; text-justify:inter-word; -webkit-hyphens:auto; hyphens:auto; overflow-wrap:break-word;">
         Penilaian guru, persetujuan solusi, penghapusan laporan/kelompok/ulasan, serta pemulihan JSON dilindungi di server. Silakan masuk menggunakan <strong>akun Google guru/peneliti</strong> yang terdaftar untuk melanjutkan.
       </p>
       <div class="notice-box" style="margin-bottom:14px; font-size:0.84rem; text-align:left;">
@@ -3847,7 +4428,7 @@
         <h2 id="teacherPassTitle" style="margin:0;">Ganti Kode Akses Guru</h2>
         <button type="button" class="expert-close-btn" data-close-modal="teacherPassModal" aria-label="Tutup">&times;</button>
       </div>
-      <p style="margin:0 0 16px; font-size:0.89rem; color:var(--ink-muted); line-height:1.6; text-align:justify;">
+      <p style="margin:0 0 16px; font-size:0.89rem; color:var(--ink-muted); line-height:1.6; text-align:justify; text-justify:inter-word; -webkit-hyphens:auto; hyphens:auto; overflow-wrap:break-word;">
         Perubahan kode akses hanya disimpan di penyimpanan lokal <em>browser</em> perangkat ini (<em>localStorage</em>). Pastikan kode baru dicatat agar tidak lupa.
       </p>
       <form id="teacherPassForm" novalidate>
@@ -4001,8 +4582,8 @@
     }
 
     /* 7 Tahapan CSP dirangkum menjadi 4 bagian pengisian & penilaian di web:
-       1 = Tahap 1–4 (Orientasi Masalah, Rencana Proyek, Linimasa, Pembuatan Proyek) -> 1x isi & 1x nilai
-       2 = Tahap 5   (Monitoring Proyek berbentuk Poster sesuai pilihan murid)
+       1 = Tahap 1–4 (Orientasi Masalah, Rencana Proyek, Linimasa, Pelaksanaan Proyek) -> 1x nilai
+       2 = Tahap 5   (Monitoring Proyek sesuai pilihan murid)
        3 = Tahap 6   (Penilaian & Presentasi Proyek)
        4 = Tahap 7   (Evaluasi Proyek)
     */
@@ -4010,21 +4591,21 @@
       {
         id: 1,
         code: "Tahap 1–4",
-        title: "Orientasi, Rencana, Linimasa & Pembuatan Proyek",
+        title: "Orientasi, Rencana, Linimasa & Pelaksanaan Proyek",
         short: "Tahap 1–4",
-        subtitle: "Digabung · 1 kali pengisian & 1 kali penilaian",
-        description: "Isi dalam satu bagian: (1) Orientasi masalah proyek, (2) Pembuatan rencana proyek, (3) Pembuatan linimasa, dan (4) Pembuatan proyek beserta dokumentasi foto pelaksanaan.",
+        subtitle: "Digabung · 1 kali penilaian",
+        description: "Isi dalam satu bagian: (1) Orientasi masalah proyek, (2) Pembuatan rencana proyek, (3) Pembuatan linimasa, dan (4) Pelaksanaan proyek beserta dokumentasi foto.",
         photoRequired: true,
-        photoLabel: "Foto bukti pembuatan proyek",
+        photoLabel: "Foto bukti pelaksanaan proyek",
         requiresApproval: false
       },
       {
         id: 2,
         code: "Tahap 5",
-        title: "Monitoring Proyek (Poster)",
-        short: "Tahap 5 · Poster",
-        subtitle: "Berbentuk poster sesuai solusi pilihan murid",
-        description: "Unggah poster monitoring proyek sesuai solusi yang dipilih kelompok beserta ringkasan perubahan produk (misalnya warna, bau, dan suhu). Poster tampil langsung di web untuk dinilai guru dan masyarakat.",
+        title: "Monitoring Proyek",
+        short: "Tahap 5 · Monitoring",
+        subtitle: "Dibuat dalam bentuk poster, video, PPT, dan sebagainya",
+        description: "Hasil monitoring dibuat dalam bentuk poster, video proses pembuatan proyek, ataupun PowerPoint (PPT), dan sebagainya sesuai pilihan kelompok. Kelompok wajib mengunggah gambar poster.",
         photoRequired: true,
         photoLabel: "Gambar poster monitoring proyek",
         requiresApproval: true
@@ -4035,7 +4616,7 @@
         title: "Penilaian & Presentasi Proyek",
         short: "Tahap 6 · Presentasi",
         subtitle: "Presentasi proyek dinilai langsung di web",
-        description: "Sajikan hasil produk dan bahan presentasi proyek (bentuk, bau, manfaat, kesesuaian rencana, tautan slide/video bila ada) serta foto presentasi untuk dinilai guru dan masyarakat.",
+        description: "Memuat ringkasan hasil produk, presentasi (tautan slide/video bila ada), serta foto dokumentasi untuk dinilai guru dan masyarakat.",
         photoRequired: true,
         photoLabel: "Foto dokumentasi presentasi proyek",
         requiresApproval: true
@@ -4388,7 +4969,7 @@
               '<thead><tr>' +
                 '<th>Nama Anggota</th>' +
                 '<th>Tahap 1–4</th>' +
-                '<th>Tahap 5 (Poster)</th>' +
+                '<th>Tahap 5</th>' +
                 '<th>Tahap 6 (Presentasi)</th>' +
                 '<th>Tahap 7 (Evaluasi)</th>' +
                 '<th>Nilai ' + (gs.isComplete ? 'Akhir' : 'Sementara') + '</th>' +
@@ -4585,6 +5166,14 @@
       reportSearch: "",
       activeGroupId: localStorage.getItem(SESSION_GROUP_KEY) || "",
       activeStageId: 1,
+      cspStep: 1,
+      cspUnlockAll: localStorage.getItem("olahmbg_csp7_unlock_all_v1") !== "0",
+      cspDraftGroupName: "",
+      cspDraftKelas: "",
+      cspDraftMembers: "",
+      cspDraftSolution: "",
+      cspDraftReportId: "",
+      cspChangeReportOpen: false,
       teacherTab: "kelompok",
       teacherStatusFilter: "semua",
       teacherSearch: "",
@@ -4766,7 +5355,7 @@
           '<div class="summary-cell"><div class="summary-num">' + totalReports + '</div><div class="summary-label">laporan masyarakat</div></div>' +
           '<div class="summary-cell"><div class="summary-num">' + inProgress + '</div><div class="summary-label">sedang dikerjakan</div></div>' +
           '<div class="summary-cell"><div class="summary-num">' + completed + '</div><div class="summary-label">proyek selesai</div></div>' +
-          '<div class="summary-cell"><div class="summary-num">' + activeGroups + '</div><div class="summary-label">kelompok aktif</div></div>';
+          '<div class="summary-cell"><div class="summary-num">' + activeGroups + '</div><div class="summary-label">kelompok terdaftar</div></div>';
       }
 
       if (container) {
@@ -5038,242 +5627,952 @@
       state.activeStageId = 1;
     }
 
-    /* ================= 5. RENDER RUANG KELOMPOK ================= */
-    function renderRuangKelompok() {
-      const root = document.getElementById("groupWorkspaceRoot");
-      const activeGroup = state.activeGroupId ? getGroupById(state.activeGroupId) : null;
+    /* ================= 5. RENDER RUANG KELOMPOK (7 TAHAP CSP) ================= */
+    const CSP7_DONE_KEY = "olahmbg_csp7_done_v1";
+    const CSP7_UNLOCK_KEY = "olahmbg_csp7_unlock_all_v1";
+    const CSP7_MATERI_URL = "https://drive.google.com/drive/folders/1IeXBkad6p5IP5g2fCMN5dqNvlqLXXAe4?usp=sharing";
 
-      if (!activeGroup) {
-        renderGroupLogin(root);
-        return;
+    const CSP7_STEPS = [
+      {
+        id: 1,
+        parentId: 1,
+        label: "1. Orientasi Masalah Proyek",
+        shortTitle: "Orientasi Masalah Proyek",
+        desc: "Baca laporan masyarakat. Apa yang terjadi, di mana lokasinya, dan bukti apa yang perlu dicari?"
+      },
+      {
+        id: 2,
+        parentId: 1,
+        label: "2. Pembuatan Rencana Proyek",
+        shortTitle: "Pembuatan Rencana Proyek",
+        desc: "Rancang alat, bahan, langkah kerja, dan tujuan proyek pengolahan sisa makanan MBG kelompokmu."
+      },
+      {
+        id: 3,
+        parentId: 1,
+        label: "3. Pembuatan Linimasa",
+        shortTitle: "Pembuatan Linimasa",
+        desc: "Susun jadwal kegiatan dan pembagian tugas anggota agar pelaksanaan proyek berjalan tepat waktu."
+      },
+      {
+        id: 4,
+        parentId: 1,
+        label: "4. Pelaksanaan Proyek",
+        shortTitle: "Pelaksanaan Proyek",
+        desc: "Catat proses pelaksanaan proyek kelompokmu beserta dokumentasi kegiatan di lapangan."
+      },
+      {
+        id: 5,
+        parentId: 2,
+        label: "5. Monitoring Proyek",
+        labelHtml: "5. <em>Monitoring</em> Proyek",
+        shortTitle: "Monitoring Proyek",
+        shortTitleHtml: "<em>Monitoring</em> Proyek",
+        desc: "Hasil monitoring dibuat dalam bentuk poster, video proses pembuatan proyek, ataupun PowerPoint (PPT), dan sebagainya sesuai pilihan kelompok. Kelompok wajib mengunggah gambar poster.",
+        descHtml: "Hasil <em>monitoring</em> dibuat dalam bentuk poster, <em>video</em> proses pembuatan proyek, ataupun PowerPoint (PPT), dan sebagainya sesuai pilihan kelompok. Kelompok wajib mengunggah gambar poster."
+      },
+      {
+        id: 6,
+        parentId: 3,
+        label: "6. Penilaian Proyek",
+        shortTitle: "Penilaian Proyek",
+        desc: "Memuat ringkasan hasil produk, presentasi."
+      },
+      {
+        id: 7,
+        parentId: 4,
+        label: "7. Evaluasi Proyek",
+        shortTitle: "Evaluasi Proyek",
+        desc: "Evaluasi keberhasilan proyek, bagian yang perlu diperbaiki, dan pelajaran yang didapat bersama kelompok."
       }
+    ];
 
-      const rep = activeGroup.reportId ? getReportById(activeGroup.reportId) : null;
-      const overallPct = getGroupOverallProgress(activeGroup);
-      const sol = activeGroup.solution;
-      const activeStage = STAGES.find(function (s) { return s.id === state.activeStageId; }) || STAGES[0];
-      const stageData = activeGroup.stages[activeStage.id];
-      const stagePct = getStageProgress(activeGroup, activeStage.id);
-      const approvalNeededAndMissing = activeStage.requiresApproval && sol.status !== "Disetujui";
-
-      let html = '';
-
-      /* Group Identity Banner */
-      html +=
-        '<div class="workspace-banner">' +
-          '<div style="flex:1; min-width:240px;">' +
-            '<div class="workspace-meta" style="margin-bottom:4px;">Kelas ' + esc(activeGroup.kelas) + ' · Proyek Aktif</div>' +
-            '<h2 class="workspace-group-title">' + esc(activeGroup.name) + '</h2>' +
-            '<p class="workspace-meta"><strong>Anggota:</strong> ' + esc(activeGroup.members) + '</p>' +
-            '<div style="margin-top:14px; max-width:380px;">' +
-              '<div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:600; margin-bottom:5px;">' +
-                '<span>Total progres 7 tahap CSP</span><span class="tabular">' + overallPct + '%</span>' +
-              '</div>' +
-              '<div class="progress-bar-track"><div class="progress-bar-fill" style="width:' + overallPct + '%;"></div></div>' +
-            '</div>' +
-            buildMemberGradesTableHtml(activeGroup) +
-          '</div>' +
-          '<div style="display:flex; flex-direction:column; gap:10px; align-items:flex-end;">' +
-            solutionStatusBadge(sol.status) +
-            '<button type="button" class="btn btn-light btn-sm" id="switchGroupBtn">Ganti / Keluar Kelompok</button>' +
-          '</div>' +
-        '</div>';
-
-      /* Report & Solution Section */
-      html += '<div class="card card-pad" style="margin-bottom:24px;">';
-      html += '<h3 class="section-title" style="font-size:1.25rem; margin-bottom:12px;">Laporan Masalah yang Dipilih</h3>';
-      if (rep) {
-        html +=
-          '<div class="notice-box" style="margin-bottom:20px;">' +
-            '<div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:4px;">' +
-              '<strong>' + esc(rep.jenis) + ' · ' + esc(rep.lokasi) + '</strong>' +
-              reportStatusBadge(rep.status) +
-            '</div>' +
-            '<div style="font-size:0.88rem; color:var(--ink-muted); margin-bottom:6px;">' +
-              esc(rep.keterangan) +
-            '</div>' +
-            '<div style="font-size:0.82rem; color:var(--ink-subtle);">' +
-              'Tanggal: ' + esc(formatIndoDate(rep.tanggal)) + ' · Pelapor: ' + esc(rep.namaPelapor) +
-            '</div>' +
-          '</div>';
-      } else {
-        html +=
-          '<div class="notice-box amber" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:20px;">' +
-            '<span>Kelompokmu belum memilih laporan masyarakat sebagai masalah proyek.</span>' +
-            '<button type="button" class="btn btn-amber btn-sm" data-nav="laporan">Pilih Laporan →</button>' +
-          '</div>';
+    function loadCsp7DoneMap(groupId) {
+      if (!groupId) return {};
+      try {
+        const all = JSON.parse(localStorage.getItem(CSP7_DONE_KEY) || "{}");
+        const map = all && typeof all === "object" && all[groupId] ? Object.assign({}, all[groupId]) : {};
+        const grp = getGroupById(groupId);
+        if (grp && grp.stages) {
+          if (grp.stages[1] && grp.stages[1].completed) {
+            map["1"] = true;
+            map["2"] = true;
+            map["3"] = true;
+            map["4"] = true;
+          }
+          if (grp.stages[2] && grp.stages[2].completed) map["5"] = true;
+          if (grp.stages[3] && grp.stages[3].completed) map["6"] = true;
+          if (grp.stages[4] && grp.stages[4].completed) map["7"] = true;
+        }
+        return map;
+      } catch (_err) {
+        return {};
       }
+    }
 
-      /* Form Pengajuan Solusi Mandiri */
-      html +=
-        '<hr class="divider">' +
-        '<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:8px;">' +
-          '<h3 class="section-title" style="font-size:1.25rem;">Pengajuan Solusi Bioteknologi Konvensional</h3>' +
-          solutionStatusBadge(sol.status) +
-        '</div>' +
-        '<p style="font-size:0.9rem; color:var(--ink-muted); margin:0 0 16px;">' +
-          'Tentukan sendiri produk olahan bioteknologi konvensional dari sisa makanan pada laporan pilihanmu, lalu ajukan ke guru untuk disetujui. Guru tidak menyediakan pilihan proyek.' +
-        '</p>';
-
-      if (sol.status === "Perlu revisi" && sol.teacherNote) {
-        html += '<div class="notice-box danger"><strong>Catatan Revisi dari Guru:</strong><br>' + esc(sol.teacherNote) + '</div>';
-      } else if (sol.status === "Disetujui") {
-        html += '<div class="notice-box success"><strong>Solusi Disetujui Guru!</strong>' + (sol.teacherNote ? ' Catatan guru: ' + esc(sol.teacherNote) : ' Kelompokmu dapat menyelesaikan seluruh bagian termasuk Poster Tahap 5, Presentasi Tahap 6, dan Evaluasi Tahap 7.') + '</div>';
-      } else if (sol.status === "Menunggu") {
-        html += '<div class="notice-box amber">Pengajuan sedang menunggu tinjauan guru. Kelompokmu tetap dapat mengisi draf Tahap 1–4 sambil menunggu persetujuan.</div>';
+    function saveCsp7DoneMap(groupId, map) {
+      if (!groupId) return;
+      try {
+        const all = JSON.parse(localStorage.getItem(CSP7_DONE_KEY) || "{}");
+        const safe = all && typeof all === "object" ? all : {};
+        safe[groupId] = map;
+        localStorage.setItem(CSP7_DONE_KEY, JSON.stringify(safe));
+      } catch (_err) {
+        /* Abaikan jika storage penuh */
       }
+    }
 
-      const solDisabled = sol.status === "Disetujui" ? "disabled" : "";
-      html +=
-        '<form id="solutionForm">' +
-          '<div class="form-grid-2">' +
-            '<div class="field">' +
-              '<label for="solTitle">Produk / solusi bioteknologi konvensional yang diajukan *</label>' +
-              '<input class="input" id="solTitle" type="text" placeholder="Tuliskan nama produk olahan rancangan kelompokmu..." value="' + esc(sol.title) + '" ' + solDisabled + ' required />' +
-            '</div>' +
-            '<div class="field">' +
-              '<label for="solMicro">Mikroorganisme / agen biologis yang berperan *</label>' +
-              '<input class="input" id="solMicro" type="text" placeholder="Contoh: bakteri pengurai / jamur fermentasi..." value="' + esc(sol.microorganism) + '" ' + solDisabled + ' required />' +
-            '</div>' +
-          '</div>' +
-          '<div class="field">' +
-            '<label for="solDesc">Penjelasan singkat cara kerja &amp; alasan memilih solusi ini *</label>' +
-            '<textarea class="textarea" id="solDesc" placeholder="Jelaskan bagaimana proses bioteknologi konvensional mengolah sisa makanan MBG pada laporan tersebut..." ' + solDisabled + ' required>' + esc(sol.description) + '</textarea>' +
-          '</div>' +
-          (sol.status !== "Disetujui"
-            ? '<div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">' +
-                '<button type="submit" class="btn btn-primary">' + (sol.status === "Perlu revisi" ? "Kirim Ulang Pengajuan Solusi" : (sol.status === "Menunggu" ? "Perbarui Pengajuan" : "Ajukan Solusi ke Guru")) + '</button>' +
-                (rep ? '' : '<span style="font-size:0.84rem; color:var(--amber-text);">Disarankan memilih laporan terlebih dahulu sebelum mengajukan solusi.</span>') +
-              '</div>'
-            : '<div style="font-size:0.84rem; color:var(--ink-subtle);">Disetujui pada ' + esc(sol.reviewedAt ? formatIndoDate(sol.reviewedAt.slice(0, 10)) : "-") + '. Form pengajuan dikunci agar sesuai persetujuan guru.</div>'
-          ) +
-        '</form>' +
-      '</div>';
+    function isCsp7StepDone(groupId, stepId) {
+      const doneMap = loadCsp7DoneMap(groupId);
+      return Boolean(doneMap[String(stepId)]);
+    }
 
-      /* 4 Bagian CSP (7 Tahapan) Shell */
-      const activeAssess = (activeGroup.stageAssessments && activeGroup.stageAssessments[activeStage.id]) || { score: null, comment: "", gradedAt: "" };
-      const activePubStats = getStageCommunityStats(activeGroup, activeStage.id);
-      html +=
-        '<div class="workspace-shell">' +
-          '<aside class="stage-sidebar" aria-label="Daftar 4 bagian CSP (7 tahapan)">' +
-            '<div class="stage-sidebar-title">7 TAHAPAN CSP (4 BAGIAN)</div>' +
-            '<div class="stage-nav-list">' +
-              STAGES.map(function (st) {
-                const pct = getStageProgress(activeGroup, st.id);
-                const isAct = st.id === activeStage.id;
-                const isDone = Boolean(activeGroup.stages[st.id].completed);
-                const sa = (activeGroup.stageAssessments && activeGroup.stageAssessments[st.id]) || {};
-                const graded = sa.score !== null && sa.score !== "";
-                return (
-                  '<button type="button" class="stage-nav-item ' + (isAct ? "active" : "") + '" data-stage-nav="' + st.id + '">' +
-                    '<div class="stage-nav-top">' +
-                      '<span><strong>' + esc(st.short) + '</strong></span>' +
-                      '<span class="tabular" style="font-size:0.78rem; color:' + (isDone ? "var(--forest)" : "var(--ink-muted)") + ';">' + (isDone ? "✓ 100%" : pct + "%") + '</span>' +
-                    '</div>' +
-                    '<div style="font-size:0.75rem; color:var(--ink-subtle);">' + (graded ? ('Nilai guru: ' + esc(sa.score) + '/100') : 'Belum dinilai guru') + '</div>' +
-                    '<div class="progress-bar-track sm"><div class="progress-bar-fill ' + (isDone ? "" : "amber") + '" style="width:' + pct + '%;"></div></div>' +
-                  '</button>'
-                );
-              }).join("") +
-            '</div>' +
-          '</aside>' +
-          '<div>' +
-            '<div class="materi-bar">' +
-              '<div><strong>Materi Bioteknologi</strong><span>Bioteknologi Konvensional (Peran Makhluk Hidup Pengurai dan Pengolahan Sisa MBG)</span></div>' +
-              '<span class="status-label neutral tabular">' + activeStage.id + ' / 4 bagian CSP</span>' +
-            '</div>' +
+    function isCsp7StepUnlocked(_groupId, _stepId) {
+      /* Kunci berurutan dinonaktifkan sementara agar semua tahap bisa ditinjau & diedit */
+      return true;
+    }
 
-            '<div class="stage-step-strip" role="tablist" aria-label="Pilih bagian CSP">' +
-              STAGES.map(function (st) {
-                const isAct = st.id === activeStage.id;
-                const isDone = Boolean(activeGroup.stages[st.id].completed);
-                return '<button type="button" class="step-chip ' + (isAct ? "active" : (isDone ? "done" : "")) + '" data-stage-nav="' + st.id + '">' + esc(st.code) + '</button>';
-              }).join("") +
-            '</div>' +
-
-            '<div class="card card-pad" id="activeStageCard">' +
-              '<div class="stage-card-head">' +
-                '<div>' +
-                  '<div class="section-kicker" style="margin:0;">' + esc(activeStage.code) + ' · ' + esc(activeStage.subtitle) + '</div>' +
-                  '<h3 class="stage-card-title">' + esc(activeStage.title) + '</h3>' +
-                  '<p style="margin:0; font-size:0.93rem; color:var(--ink-muted); max-width:62ch;">' + esc(activeStage.description) + '</p>' +
-                '</div>' +
-                '<div style="min-width:130px; text-align:right;">' +
-                  '<div class="tabular" style="font-weight:700; color:var(--forest); font-size:0.92rem; margin-bottom:4px;">Progres: ' + stagePct + '%</div>' +
-                  '<div class="progress-bar-track sm"><div class="progress-bar-fill ' + (stageData.completed ? "" : "amber") + '" style="width:' + stagePct + '%;"></div></div>' +
-                '</div>' +
-              '</div>' +
-
-              '<div class="assessment-strip" style="margin-bottom:18px;">' +
-                '<div class="assessment-box teacher" style="padding:12px 14px;">' +
-                  '<div class="assessment-head">' +
-                    '<span class="assessment-title">Nilai Resmi Guru (' + esc(activeStage.code) + ')</span>' +
-                    '<span class="assessment-score" style="font-size:1.15rem;">' + (activeAssess.score !== null && activeAssess.score !== "" ? esc(activeAssess.score) + ' / 100' : 'Belum dinilai') + '</span>' +
-                  '</div>' +
-                  (activeAssess.score !== null && activeAssess.score !== "" ? '<div style="margin-bottom:4px;"><span class="grade-predicate-badge ' + getGradePredicate(activeAssess.score).cls + '">' + getGradePredicate(activeAssess.score).letter + ' · ' + esc(getGradePredicate(activeAssess.score).label) + '</span></div>' : '') +
-                  (activeAssess.comment ? '<p style="margin:0; font-size:0.84rem; color:var(--ink-muted); text-align:justify;">' + esc(activeAssess.comment) + '</p>' : '') +
-                '</div>' +
-                '<div class="assessment-box" style="padding:12px 14px;">' +
-                  '<div class="assessment-head">' +
-                    '<span class="assessment-title">Masukan Masyarakat (Terpisah)</span>' +
-                    '<span class="assessment-score amber" style="font-size:1.15rem;">' + (activePubStats.count ? ('★ ' + activePubStats.avg + ' / 5 (' + activePubStats.count + ')') : 'Belum ada') + '</span>' +
-                  '</div>' +
-                  '<span style="font-size:0.82rem; color:var(--ink-subtle);">Nilai resmi guru berlaku sama untuk seluruh anggota dan tidak dicampur dengan bintang publik.</span>' +
-                '</div>' +
-              '</div>';
-
-      if (approvalNeededAndMissing) {
-        html +=
-          '<div class="notice-box amber" style="margin-bottom:18px;">' +
-            '<strong>Menunggu Persetujuan Solusi:</strong> ' + esc(activeStage.code) + ' dapat ditandai selesai setelah usulan solusi kelompok berstatus <strong>Disetujui</strong> oleh guru. Kamu tetap bisa menyiapkan draf dan mengunggah foto/poster sekarang.' +
-          '</div>';
-      }
-
-      html += buildStageFormFieldsHtml(activeStage, stageData, activeGroup, rep);
-
-      /* Upload Foto / Poster Tahap */
-      html +=
-        '<hr class="divider">' +
+    function buildCsp7PhotoUploaderHtml(photos, labelText, hintText, buttonText, stepId) {
+      const safePhotos = Array.isArray(photos) ? photos : [];
+      return (
         '<div class="field">' +
-          '<label>' + esc(activeStage.photoLabel) + ' * (WAJIB minimal 1 gambar)</label>' +
+          '<label>' + esc(labelText) + '</label>' +
           '<div class="upload-zone">' +
-            '<input type="file" id="stagePhotoInput" accept="image/*" multiple />' +
-            '<p style="margin:0 0 8px; font-size:0.89rem; color:var(--ink-muted);">' +
-              (activeStage.id === 2
-                ? 'Unggah gambar poster monitoring proyek buatan kelompokmu (maksimal 3 gambar).'
-                : 'Unggah hingga 3 foto dokumentasi untuk ' + esc(activeStage.code) + '.') +
-            '</p>' +
-            '<button type="button" class="btn btn-light btn-sm" id="stagePhotoPickBtn">' + (activeStage.id === 2 ? '+ Unggah Gambar Poster' : '+ Unggah Foto') + '</button>' +
+            '<input type="file" id="csp7PhotoInput" accept="image/*" multiple />' +
+            '<p style="margin:0 0 8px; font-size:0.86rem; color:var(--ink-muted); text-align:center;">' + esc(hintText) + '</p>' +
+            '<button type="button" class="btn btn-light btn-sm" id="csp7PhotoPickBtn">' + esc(buttonText) + '</button>' +
           '</div>' +
-          '<div class="photo-preview-grid" id="stagePhotoPreview">' +
-            stageData.photos.map(function (src, idx) {
+          '<div class="photo-preview-grid" id="csp7PhotoPreview">' +
+            safePhotos.map(function (src, idx) {
               return (
                 '<div class="photo-thumb-card">' +
-                  '<img src="' + esc(src) + '" alt="Foto ' + esc(activeStage.code) + ' ke-' + (idx + 1) + '" data-stage-lightbox="' + idx + '" />' +
-                  '<button type="button" class="photo-remove-btn" data-remove-stage-photo="' + idx + '" aria-label="Hapus foto">&times;</button>' +
+                  '<img src="' + esc(src) + '" alt="Dokumentasi tahap ' + stepId + ' ke-' + (idx + 1) + '" data-csp7-lightbox="' + idx + '" />' +
+                  '<button type="button" class="photo-remove-btn" data-csp7-remove-photo="' + idx + '" aria-label="Hapus gambar">&times;</button>' +
                 '</div>'
               );
             }).join("") +
           '</div>' +
+        '</div>'
+      );
+    }
+
+    function getCsp7ActiveReport(activeGroup) {
+      if (state.cspDraftReportId && state.cspDraftReportId !== "__none__") {
+        const picked = getReportById(state.cspDraftReportId);
+        if (picked) return picked;
+      }
+      if (activeGroup && activeGroup.reportId) {
+        const linked = getReportById(activeGroup.reportId);
+        if (linked) return linked;
+      }
+      if (state.cspDraftReportId === "__none__") return null;
+      return state.data.reports.length ? state.data.reports[0] : null;
+    }
+
+    function renderRuangKelompok() {
+      const root = document.getElementById("groupWorkspaceRoot");
+      if (!root) return;
+
+      const activeGroup = state.activeGroupId ? getGroupById(state.activeGroupId) : null;
+      const stepNum = Math.max(1, Math.min(7, Number(state.cspStep) || 1));
+      const activeStep = CSP7_STEPS[stepNum - 1] || CSP7_STEPS[0];
+      const activeGroupId = activeGroup ? activeGroup.id : "";
+
+      if (!isCsp7StepUnlocked(activeGroupId, activeStep.id)) {
+        state.cspStep = 1;
+      }
+      const step = CSP7_STEPS[(Number(state.cspStep) || 1) - 1] || CSP7_STEPS[0];
+      const stageData = activeGroup && activeGroup.stages && activeGroup.stages[step.parentId]
+        ? activeGroup.stages[step.parentId]
+        : createEmptyStages()[step.parentId];
+      const doneMap = loadCsp7DoneMap(activeGroupId);
+      const selectedRep = getCsp7ActiveReport(activeGroup);
+
+      const groupNameVal = state.cspDraftGroupName || (activeGroup ? activeGroup.name : "");
+      const kelasVal = state.cspDraftKelas !== "" ? state.cspDraftKelas : (activeGroup ? (activeGroup.kelas || "") : "");
+      const membersVal = state.cspDraftMembers !== ""
+        ? state.cspDraftMembers
+        : (activeGroup && activeGroup.members && activeGroup.members !== "-" ? activeGroup.members : "");
+      const membersFieldHtml =
+        '<div class="field">' +
+          '<label for="csp7Members">Nama Anggota Kelompok dan perannya *</label>' +
+          '<div style="font-size:0.84rem; color:var(--ink-muted); font-style:italic; line-height:1.65; margin:2px 0 8px;">' +
+            'Contoh:<br>Andi – Ketua<br>Sari – Pencatat data<br>Budi – Dokumentator' +
+          '</div>' +
+          '<textarea class="textarea" id="csp7Members" maxlength="600" style="min-height:96px;" placeholder="Tuliskan nama anggota kelompok dan perannya (satu per baris)..." required>' + esc(membersVal) + '</textarea>' +
+        '</div>';
+      const solutionVal = state.cspDraftSolution !== ""
+        ? state.cspDraftSolution
+        : (activeGroup && activeGroup.solution ? (activeGroup.solution.title || activeGroup.solution.description || "") : "");
+      const solApproved = Boolean(activeGroup && activeGroup.solution && activeGroup.solution.status === "Disetujui");
+
+      const claimingNames = selectedRep
+        ? getGroupsForReport(selectedRep.id, state.data).map(function (g) { return g.name; }).filter(Boolean)
+        : [];
+      const chosenByText = claimingNames.length
+        ? ("Dipilih oleh " + claimingNames.join(", "))
+        : (groupNameVal ? ("Dipilih oleh " + groupNameVal) : "Belum dipilih kelompok");
+
+      let html = '<div class="csp7-layout">';
+
+      /* Left Sticky Sidebar: 7 Tahap CSP */
+      html +=
+        '<aside class="csp7-sidebar" aria-label="Daftar 7 tahap CSP">' +
+          '<div class="csp7-sidebar-title">7 TAHAP CSP</div>' +
+          '<nav class="csp7-nav-list">' +
+            CSP7_STEPS.map(function (st) {
+              const isAct = st.id === step.id;
+              const isDone = Boolean(doneMap[String(st.id)]);
+              const unlocked = isCsp7StepUnlocked(activeGroupId, st.id);
+              return (
+                '<button type="button" class="csp7-nav-btn' + (isAct ? ' active' : '') + '" data-csp7-step="' + st.id + '"' + (unlocked ? '' : ' disabled title="Selesaikan tahap sebelumnya terlebih dahulu"') + '>' +
+                  '<span>' + (st.labelHtml || esc(st.label)) + '</span>' +
+                  (isDone ? '<span class="csp7-nav-check" aria-label="Selesai">✓</span>' : '') +
+                '</button>'
+              );
+            }).join("") +
+          '</nav>' +
+        '</aside>';
+
+      /* Right Main Column */
+      html += '<div class="csp7-main">';
+
+      /* Top Kembali Button (no Keluar, no KELAS IX pill) */
+      html +=
+        '<div class="csp7-top-row" style="justify-content:flex-end;">' +
+          '<button type="button" class="btn btn-light btn-sm" data-room-back>← Kembali</button>' +
         '</div>' +
-        '<div id="stageValidationMsg" class="field-error" style="display:none; margin-top:10px;"></div>';
+        '<h2 class="csp7-heading" id="kelompokHeading">Ruang Kerja Proyek OlahMBG</h2>' +
+        '<p class="csp7-lead">Ikuti tahap-tahap untuk mengubah temuan lingkungan menjadi solusi nyata bersama kelompokmu.</p>';
+
+      /* Horizontal 7-Step Bar */
+      html +=
+        '<div class="csp7-step-bar" role="tablist" aria-label="Pilih tahap CSP">' +
+          CSP7_STEPS.map(function (st) {
+            const isAct = st.id === step.id;
+            const isDone = Boolean(doneMap[String(st.id)]);
+            const unlocked = isCsp7StepUnlocked(activeGroupId, st.id);
+            return (
+              '<button type="button" class="csp7-step-num' + (isAct ? ' active' : (isDone ? ' done' : '')) + '" data-csp7-step="' + st.id + '" role="tab" aria-selected="' + (isAct ? 'true' : 'false') + '"' + (unlocked ? '' : ' disabled title="Selesaikan tahap sebelumnya terlebih dahulu"') + '>' +
+                st.id +
+              '</button>'
+            );
+          }).join("") +
+        '</div>';
+
+      /* Active Stage Card */
+      html +=
+        '<div class="csp7-card">' +
+          '<div class="csp7-card-kicker">TAHAP ' + step.id + '</div>' +
+          '<h3 class="csp7-card-title">' + (step.shortTitleHtml || esc(step.shortTitle)) + '</h3>' +
+          '<p class="csp7-card-desc">' + (step.descHtml || esc(step.desc)) + '</p>';
+
+      /* Problem Box (Full on Step 1, compact selector if changing) */
+      if (step.id === 1) {
+        html += '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:8px;">';
+        html += '<span class="csp7-sub-label" style="margin:0;">Masalah yang dipilih</span>';
+        if (state.data.reports.length > 0) {
+          html += '<button type="button" class="btn btn-light btn-sm" id="csp7ToggleChangeReportBtn" style="padding:4px 10px; font-size:0.76rem;">' + (state.cspChangeReportOpen ? 'Tutup Pilihan' : 'Ganti Laporan') + '</button>';
+        }
+        html += '</div>';
+
+        if (state.cspChangeReportOpen && state.data.reports.length > 0) {
+          html +=
+            '<div class="field" style="margin-bottom:12px;">' +
+              '<select class="select" id="csp7ReportSelect">' +
+                state.data.reports.map(function (r) {
+                  const sel = selectedRep && selectedRep.id === r.id ? ' selected' : '';
+                  return '<option value="' + esc(r.id) + '"' + sel + '>' + esc(r.jenis + ' · ' + r.lokasi + ' (' + r.namaPelapor + ')') + '</option>';
+                }).join("") +
+              '</select>' +
+            '</div>';
+        }
+
+        if (selectedRep) {
+          html +=
+            '<div class="csp7-problem-box">' +
+              '<div class="csp7-problem-title">' + esc(selectedRep.jenis) + ' · <span aria-hidden="true">📍</span> ' + esc(selectedRep.lokasi) + '</div>' +
+              '<p class="csp7-problem-desc">' + esc(selectedRep.keterangan) + '</p>' +
+              '<div class="csp7-problem-meta">' +
+                esc(chosenByText) + ' · Pelapor: ' + esc(selectedRep.namaPelapor) + ' · ' + esc(formatIndoDate(selectedRep.tanggal)) +
+              '</div>' +
+            '</div>';
+        } else {
+          html +=
+            '<div class="csp7-problem-box" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">' +
+              '<span style="font-size:0.84rem; color:#46534b;">Belum ada laporan masyarakat yang dipilih.</span>' +
+              '<button type="button" class="btn btn-amber btn-sm" data-nav="laporan">Pilih Laporan →</button>' +
+            '</div>';
+        }
+
+        html += '<hr class="csp7-card-divider" />';
+        html +=
+          '<div class="form-grid-2">' +
+            '<div class="field">' +
+              '<label for="csp7GroupName">Nama kelompok *</label>' +
+              '<input class="input" id="csp7GroupName" type="text" placeholder="Contoh: Kelompok 1" value="' + esc(groupNameVal) + '" required />' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="csp7Kelas">Kelas *</label>' +
+              '<input class="input" id="csp7Kelas" type="text" placeholder="Contoh: Kelas IX.4" value="' + esc(kelasVal) + '" required />' +
+            '</div>' +
+          '</div>' +
+          membersFieldHtml +
+          '<div class="field">' +
+            '<label for="csp7Solution">Solusi yang diterapkan kelompok *</label>' +
+            '<textarea class="textarea" id="csp7Solution" style="min-height:92px;" placeholder="Tuliskan produk atau solusi bioteknologi konvensional yang diterapkan kelompokmu..."' + (solApproved ? ' readonly' : '') + ' required>' + esc(solutionVal) + '</textarea>' +
+            (solApproved ? '<div style="font-size:0.78rem; color:var(--forest); margin-top:4px;">Solusi ini sudah disetujui guru.</div>' : '') +
+          '</div>';
+      } else {
+        /* Stages 2–7 */
+        if (selectedRep) {
+          html +=
+            '<div class="csp7-problem-box" style="padding:10px 14px; margin-bottom:16px;">' +
+              '<div class="csp7-problem-title" style="margin:0;">' + esc(selectedRep.jenis) + ' · <span aria-hidden="true">📍</span> ' + esc(selectedRep.lokasi) + (groupNameVal ? (' · ' + esc(groupNameVal)) : '') + (kelasVal ? (' · ' + esc(kelasVal)) : '') + '</div>' +
+            '</div>';
+        }
+        if (!activeGroup) {
+          html +=
+            '<div class="form-grid-2">' +
+              '<div class="field">' +
+                '<label for="csp7GroupName">Nama kelompok *</label>' +
+                '<input class="input" id="csp7GroupName" type="text" placeholder="Contoh: Kelompok 1" value="' + esc(groupNameVal) + '" required />' +
+              '</div>' +
+              '<div class="field">' +
+                '<label for="csp7Kelas">Kelas *</label>' +
+                '<input class="input" id="csp7Kelas" type="text" placeholder="Contoh: Kelas IX.4" value="' + esc(kelasVal) + '" required />' +
+              '</div>' +
+            '</div>' +
+            membersFieldHtml;
+        } else {
+          html +=
+            '<div class="field">' +
+              '<label for="csp7Kelas">Kelas *</label>' +
+              '<input class="input" id="csp7Kelas" type="text" placeholder="Contoh: Kelas IX.4" value="' + esc(kelasVal) + '" required />' +
+            '</div>' +
+            membersFieldHtml;
+        }
+        html +=
+          '<div class="field">' +
+            '<label for="csp7StageLabel">Tahap *</label>' +
+            '<input class="input csp7-input-readonly" id="csp7StageLabel" type="text" value="' + esc('Tahap ' + step.id + ': ' + step.shortTitle) + '" readonly />' +
+          '</div>';
+
+        if (step.id === 2) {
+          html +=
+            '<div class="field">' +
+              '<label for="csp7Tools">Alat dan bahan</label>' +
+              '<textarea class="textarea" id="csp7Tools" style="min-height:82px;" placeholder="Tuliskan alat dan bahan yang dibutuhkan kelompok...">' + esc(stageData.tools || "") + '</textarea>' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="csp7Steps">Langkah kerja</label>' +
+              '<textarea class="textarea" id="csp7Steps" style="min-height:90px;" placeholder="Uraikan langkah pengolahan sisa makanan MBG dengan prinsip bioteknologi konvensional...">' + esc(stageData.steps || "") + '</textarea>' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="csp7Notes">Tujuan &amp; prinsip bioteknologi konvensional</label>' +
+              '<textarea class="textarea" id="csp7Notes" style="min-height:78px;" placeholder="Jelaskan tujuan proyek dan peran makhluk hidup pengurai...">' + esc(stageData.notes || "") + '</textarea>' +
+            '</div>';
+        } else if (step.id === 3) {
+          const rows = Array.isArray(stageData.timeline) && stageData.timeline.length
+            ? stageData.timeline
+            : [{ waktu: "", kegiatan: "", pj: "" }];
+          html +=
+            '<div class="field">' +
+              '<label>Jadwal kegiatan &amp; pembagian tugas anggota</label>' +
+              '<div class="dynamic-rows" id="csp7TimelineHost">' +
+                rows.map(function (row, idx) {
+                  return (
+                    '<div class="timeline-row" data-csp7-tl-row="' + idx + '">' +
+                      '<input class="input" type="text" data-csp7-tl-field="waktu" placeholder="Hari / tanggal" value="' + esc(row.waktu || "") + '" />' +
+                      '<input class="input" type="text" data-csp7-tl-field="kegiatan" placeholder="Uraian kegiatan" value="' + esc(row.kegiatan || "") + '" />' +
+                      '<input class="input" type="text" data-csp7-tl-field="pj" placeholder="Penanggung jawab" value="' + esc(row.pj || "") + '" />' +
+                      '<button type="button" class="row-remove" data-csp7-remove-tl="' + idx + '" aria-label="Hapus baris">&times;</button>' +
+                    '</div>'
+                  );
+                }).join("") +
+              '</div>' +
+              '<div style="margin-top:8px;"><button type="button" class="btn btn-light btn-sm" id="csp7AddTlBtn">+ Tambah Baris Jadwal</button></div>' +
+            '</div>';
+        } else if (step.id === 4) {
+          html +=
+            '<div class="field">' +
+              '<label for="csp7Execution">Catatan pelaksanaan proyek *</label>' +
+              '<textarea class="textarea" id="csp7Execution" style="min-height:100px;" placeholder="Ceritakan proses pelaksanaan proyek oleh kelompokmu, kendala yang dihadapi, dan kerja sama anggota...">' + esc(stageData.execution || "") + '</textarea>' +
+            '</div>' +
+            buildCsp7PhotoUploaderHtml(
+              stageData.photos,
+              "Dokumentasi pelaksanaan proyek (opsional hingga 3 foto)",
+              "Unggah hingga 3 foto dokumentasi kegiatan pelaksanaan proyek kelompokmu.",
+              "+ Unggah Foto Dokumentasi",
+              4
+            );
+        } else if (step.id === 5) {
+          html +=
+            '<div class="field">' +
+              '<label for="csp7PosterTitle">Judul poster / media <em>monitoring</em> proyek *</label>' +
+              '<input class="input" id="csp7PosterTitle" type="text" placeholder="Contoh: Poster Monitoring Fermentasi Sisa MBG" value="' + esc(stageData.posterTitle || "") + '" />' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="csp7PosterSummary">Ringkasan hasil <em>monitoring</em> (warna, bau, suhu, atau tautan <em>video</em>/PPT)</label>' +
+              '<textarea class="textarea" id="csp7PosterSummary" style="min-height:92px;" placeholder="Tuliskan rangkuman hasil monitoring atau cantumkan tautan video/PowerPoint kelompokmu...">' + esc(stageData.posterSummary || "") + '</textarea>' +
+            '</div>' +
+            buildCsp7PhotoUploaderHtml(
+              stageData.photos,
+              "Unggah gambar poster * (wajib minimal 1 gambar)",
+              "Kelompok wajib mengunggah gambar poster monitoring proyek (maksimal 3 gambar).",
+              "+ Unggah Gambar Poster",
+              5
+            );
+        } else if (step.id === 6) {
+          html +=
+            '<div class="form-grid-2">' +
+              '<div class="field">' +
+                '<label for="csp7PresTitle">Judul presentasi proyek *</label>' +
+                '<input class="input" id="csp7PresTitle" type="text" placeholder="Contoh: Presentasi Olahan Sisa MBG Kelompok..." value="' + esc(stageData.presentationTitle || "") + '" />' +
+              '</div>' +
+              '<div class="field">' +
+                '<label for="csp7PresLink">Tautan <em>slide</em> / <em>video</em> presentasi (opsional)</label>' +
+                '<input class="input" id="csp7PresLink" type="url" placeholder="https://..." value="' + esc(stageData.presentationLink || "") + '" />' +
+              '</div>' +
+            '</div>' +
+            '<div class="form-grid-2">' +
+              '<div class="field">' +
+                '<label for="csp7Bentuk">Bentuk / tekstur produk</label>' +
+                '<input class="input" id="csp7Bentuk" type="text" placeholder="Contoh: cair kecokelatan / remah gembur..." value="' + esc(stageData.bentuk || "") + '" />' +
+              '</div>' +
+              '<div class="field">' +
+                '<label for="csp7Bau">Aroma / bau produk</label>' +
+                '<input class="input" id="csp7Bau" type="text" placeholder="Contoh: bau asam segar fermentasi..." value="' + esc(stageData.bau || "") + '" />' +
+              '</div>' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="csp7Manfaat">Ringkasan hasil produk &amp; manfaat</label>' +
+              '<textarea class="textarea" id="csp7Manfaat" style="min-height:84px;" placeholder="Jelaskan ringkasan hasil produk dan manfaatnya bagi lingkungan sekolah...">' + esc(stageData.manfaat || "") + '</textarea>' +
+            '</div>' +
+            buildCsp7PhotoUploaderHtml(
+              stageData.photos,
+              "Dokumentasi hasil produk / presentasi (maksimal 3 foto)",
+              "Unggah foto hasil produk atau kegiatan presentasi kelompokmu.",
+              "+ Unggah Foto Presentasi",
+              6
+            );
+        } else if (step.id === 7) {
+          html +=
+            '<div class="field">' +
+              '<label for="csp7Berhasil">Hal yang berhasil dilakukan</label>' +
+              '<textarea class="textarea" id="csp7Berhasil" style="min-height:80px;" placeholder="Tuliskan hal-hal yang berjalan baik selama proyek...">' + esc(stageData.berhasil || "") + '</textarea>' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="csp7Perbaiki">Hal yang perlu diperbaiki</label>' +
+              '<textarea class="textarea" id="csp7Perbaiki" style="min-height:80px;" placeholder="Tuliskan kendala dan hal yang perlu ditingkatkan...">' + esc(stageData.perbaiki || "") + '</textarea>' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="csp7Pelajaran">Pelajaran yang didapat</label>' +
+              '<textarea class="textarea" id="csp7Pelajaran" style="min-height:80px;" placeholder="Tuliskan kesimpulan dan pembelajaran utama kelompokmu...">' + esc(stageData.pelajaran || "") + '</textarea>' +
+            '</div>' +
+            buildCsp7PhotoUploaderHtml(
+              stageData.photos,
+              "Dokumentasi evaluasi proyek (maksimal 3 foto)",
+              "Unggah foto penutupan atau hasil akhir proyek kelompokmu.",
+              "+ Unggah Foto Evaluasi",
+              7
+            );
+        }
+      }
 
       html +=
-        '<div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-top:18px;">' +
-          '<label class="checkbox-line">' +
-            '<input type="checkbox" id="stageCompleteCheckbox" ' + (stageData.completed ? "checked" : "") + ' />' +
-            '<span>Tandai ' + esc(activeStage.code) + ' sudah selesai</span>' +
-          '</label>' +
-          '<button type="button" class="btn btn-primary" id="saveStageBtn">Simpan Progres ' + esc(activeStage.code) + '</button>' +
+          '<div id="csp7ErrorMsg" class="field-error" style="display:none; margin-top:10px;"></div>' +
+          '<div class="csp7-actions">' +
+            '<button type="button" class="btn btn-light" id="csp7PrevBtn"' + (step.id === 1 ? ' disabled' : '') + '>← Sebelumnya</button>' +
+            '<div style="display:flex; gap:10px; flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-light" id="csp7SaveBtn">Simpan Tahap ' + step.id + '</button>' +
+              '<button type="button" class="btn btn-primary" id="csp7SaveNextBtn">' + (step.id === 7 ? 'Selesai &amp; Simpan' : 'Simpan &amp; Lanjut →') + '</button>' +
+            '</div>' +
+          '</div>' +
         '</div>' +
-        '<div class="stage-nav-footer">' +
-          '<button type="button" class="btn btn-light" id="prevStageBtn" ' + (activeStage.id === 1 ? "disabled" : "") + '>← Sebelumnya</button>' +
-          '<button type="button" class="btn btn-primary" id="nextStageBtn" ' + (activeStage.id === 4 ? "disabled" : "") + '>Selanjutnya →</button>' +
-        '</div>' +
-      '</div></div></div>';
+      '</div>' +
+      '</div>';
 
       root.innerHTML = html;
-      bindWorkspaceEvents(activeGroup, activeStage);
+      bindCsp7Events(activeGroup, step, selectedRep);
+    }
+
+    function readCsp7TimelineRows() {
+      const host = document.getElementById("csp7TimelineHost");
+      if (!host) return null;
+      const rows = [];
+      host.querySelectorAll("[data-csp7-tl-row]").forEach(function (el) {
+        const waktu = (el.querySelector('[data-csp7-tl-field="waktu"]') || {}).value || "";
+        const kegiatan = (el.querySelector('[data-csp7-tl-field="kegiatan"]') || {}).value || "";
+        const pj = (el.querySelector('[data-csp7-tl-field="pj"]') || {}).value || "";
+        rows.push({ waktu: waktu.trim(), kegiatan: kegiatan.trim(), pj: pj.trim() });
+      });
+      return rows;
+    }
+
+    function bindCsp7Events(activeGroup, step, selectedRep) {
+      const errEl = document.getElementById("csp7ErrorMsg");
+      function showErr(msg) {
+        if (!errEl) return;
+        errEl.textContent = msg;
+        errEl.style.display = "block";
+      }
+      function clearErr() {
+        if (!errEl) return;
+        errEl.textContent = "";
+        errEl.style.display = "none";
+      }
+
+      const nameInput = document.getElementById("csp7GroupName");
+      const kelasInput = document.getElementById("csp7Kelas");
+      const membersInput = document.getElementById("csp7Members");
+      const solInput = document.getElementById("csp7Solution");
+      if (nameInput) {
+        nameInput.addEventListener("input", function () {
+          state.cspDraftGroupName = nameInput.value;
+          clearErr();
+        });
+      }
+      if (kelasInput) {
+        kelasInput.addEventListener("input", function () {
+          state.cspDraftKelas = kelasInput.value;
+          clearErr();
+        });
+      }
+      if (membersInput) {
+        membersInput.addEventListener("input", function () {
+          state.cspDraftMembers = membersInput.value;
+          clearErr();
+        });
+      }
+      if (solInput) {
+        solInput.addEventListener("input", function () {
+          state.cspDraftSolution = solInput.value;
+          clearErr();
+        });
+      }
+
+      /* Toggle change report */
+      const changeRepBtn = document.getElementById("csp7ToggleChangeReportBtn");
+      if (changeRepBtn) {
+        changeRepBtn.addEventListener("click", function () {
+          state.cspChangeReportOpen = !state.cspChangeReportOpen;
+          renderRuangKelompok();
+        });
+      }
+      const repSelect = document.getElementById("csp7ReportSelect");
+      if (repSelect) {
+        repSelect.addEventListener("change", function () {
+          state.cspDraftReportId = repSelect.value;
+          if (activeGroup && repSelect.value !== activeGroup.reportId) {
+            activeGroup.reportId = repSelect.value;
+            syncReportStatuses(state.data);
+            saveData();
+            if (window.OlahMBGCloud) {
+              window.OlahMBGCloud.updateGroupFields(activeGroup.id, { reportId: activeGroup.reportId });
+              window.OlahMBGCloud.updateReportStatuses(state.data.reports);
+            }
+          }
+          renderRuangKelompok();
+        });
+      }
+
+      /* Step Navigation (Sidebar + Step Bar) */
+      document.querySelectorAll("[data-csp7-step]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = Number(btn.getAttribute("data-csp7-step")) || 1;
+          const gid = activeGroup ? activeGroup.id : "";
+          if (!isCsp7StepUnlocked(gid, target)) return;
+          state.cspStep = target;
+          renderRuangKelompok();
+        });
+      });
+
+      const prevBtn = document.getElementById("csp7PrevBtn");
+      if (prevBtn) {
+        prevBtn.addEventListener("click", function () {
+          if (step.id > 1) {
+            state.cspStep = step.id - 1;
+            renderRuangKelompok();
+          }
+        });
+      }
+
+      /* Capture stage form values into a stage object */
+      function applyStageFields(targetStage) {
+        const nowIso = new Date().toISOString();
+        targetStage.updatedAt = nowIso;
+        if (step.id === 1) {
+          /* Step 1 fields stored on group (name, reportId, solution) */
+        } else if (step.id === 2) {
+          const toolsEl = document.getElementById("csp7Tools");
+          const stepsEl = document.getElementById("csp7Steps");
+          const notesEl = document.getElementById("csp7Notes");
+          if (toolsEl) targetStage.tools = toolsEl.value.trim();
+          if (stepsEl) targetStage.steps = stepsEl.value.trim();
+          if (notesEl) targetStage.notes = notesEl.value.trim();
+        } else if (step.id === 3) {
+          const rows = readCsp7TimelineRows();
+          if (rows) targetStage.timeline = rows.length ? rows : [{ waktu: "", kegiatan: "", pj: "" }];
+        } else if (step.id === 4) {
+          const execEl = document.getElementById("csp7Execution");
+          if (execEl) targetStage.execution = execEl.value.trim();
+        } else if (step.id === 5) {
+          const ptEl = document.getElementById("csp7PosterTitle");
+          const psEl = document.getElementById("csp7PosterSummary");
+          if (ptEl) targetStage.posterTitle = ptEl.value.trim();
+          if (psEl) targetStage.posterSummary = psEl.value.trim();
+        } else if (step.id === 6) {
+          const pTitle = document.getElementById("csp7PresTitle");
+          const pLink = document.getElementById("csp7PresLink");
+          const bentuk = document.getElementById("csp7Bentuk");
+          const bau = document.getElementById("csp7Bau");
+          const manfaat = document.getElementById("csp7Manfaat");
+          if (pTitle) targetStage.presentationTitle = pTitle.value.trim();
+          if (pLink) targetStage.presentationLink = pLink.value.trim();
+          if (bentuk) targetStage.bentuk = bentuk.value.trim();
+          if (bau) targetStage.bau = bau.value.trim();
+          if (manfaat) targetStage.manfaat = manfaat.value.trim();
+        } else if (step.id === 7) {
+          const ber = document.getElementById("csp7Berhasil");
+          const per = document.getElementById("csp7Perbaiki");
+          const pel = document.getElementById("csp7Pelajaran");
+          if (ber) targetStage.berhasil = ber.value.trim();
+          if (per) targetStage.perbaiki = per.value.trim();
+          if (pel) targetStage.pelajaran = pel.value.trim();
+        }
+      }
+
+      /* Ensure group exists and persist stage */
+      function ensureAndSave(markDone, goNext) {
+        clearErr();
+        const trimmedName = (nameInput ? nameInput.value : (state.cspDraftGroupName || (activeGroup ? activeGroup.name : ""))).trim();
+        const trimmedKelas = (kelasInput ? kelasInput.value : (state.cspDraftKelas || (activeGroup ? (activeGroup.kelas || "") : ""))).trim();
+        const trimmedMembers = (membersInput ? membersInput.value : (state.cspDraftMembers || (activeGroup && activeGroup.members !== "-" ? activeGroup.members : ""))).trim();
+        const trimmedSol = (solInput ? solInput.value : (state.cspDraftSolution || (activeGroup && activeGroup.solution ? activeGroup.solution.title : ""))).trim();
+
+        if (!activeGroup && !trimmedName) {
+          showErr("Nama kelompok wajib diisi terlebih dahulu.");
+          if (nameInput) nameInput.focus();
+          return;
+        }
+        if (step.id === 1 && !trimmedName) {
+          showErr("Nama kelompok wajib diisi.");
+          if (nameInput) nameInput.focus();
+          return;
+        }
+        if ((step.id === 1 || !activeGroup) && !trimmedKelas) {
+          showErr("Kelas wajib diisi (contoh: Kelas IX.4).");
+          if (kelasInput) kelasInput.focus();
+          return;
+        }
+        if (!trimmedMembers) {
+          showErr("Nama Anggota Kelompok dan perannya wajib diisi.");
+          if (membersInput) membersInput.focus();
+          return;
+        }
+        if (step.id === 1 && !trimmedSol) {
+          showErr("Solusi yang diterapkan kelompok wajib diisi.");
+          if (solInput) solInput.focus();
+          return;
+        }
+        if (step.id === 2) {
+          const toolsVal = ((document.getElementById("csp7Tools") || {}).value || "").trim();
+          const stepsVal = ((document.getElementById("csp7Steps") || {}).value || "").trim();
+          if (!toolsVal || !stepsVal) {
+            showErr("Isi alat dan bahan serta langkah kerja sebelum melanjutkan ke tahap berikutnya.");
+            return;
+          }
+        }
+        if (step.id === 3) {
+          const rowsCheck = readCsp7TimelineRows() || [];
+          const hasFilledRow = rowsCheck.some(function (r) { return Boolean(r.waktu || r.kegiatan || r.pj); });
+          if (!hasFilledRow) {
+            showErr("Isi minimal 1 baris jadwal kegiatan linimasa sebelum melanjutkan ke tahap berikutnya.");
+            return;
+          }
+        }
+        if (step.id === 4) {
+          const execVal = ((document.getElementById("csp7Execution") || {}).value || "").trim();
+          if (!execVal) {
+            showErr("Isi catatan pelaksanaan proyek sebelum melanjutkan ke tahap berikutnya.");
+            const execEl = document.getElementById("csp7Execution");
+            if (execEl) execEl.focus();
+            return;
+          }
+        }
+        if (step.id === 5) {
+          const ptVal = ((document.getElementById("csp7PosterTitle") || {}).value || "").trim();
+          if (!ptVal) {
+            showErr("Isi judul poster / media monitoring proyek sebelum melanjutkan ke tahap berikutnya.");
+            const ptEl = document.getElementById("csp7PosterTitle");
+            if (ptEl) ptEl.focus();
+            return;
+          }
+        }
+        if (step.id === 6) {
+          const presVal = ((document.getElementById("csp7PresTitle") || {}).value || "").trim();
+          if (!presVal) {
+            showErr("Isi judul presentasi proyek sebelum melanjutkan ke tahap berikutnya.");
+            const presEl = document.getElementById("csp7PresTitle");
+            if (presEl) presEl.focus();
+            return;
+          }
+        }
+        if (step.id === 7) {
+          const bVal = ((document.getElementById("csp7Berhasil") || {}).value || "").trim();
+          const pVal = ((document.getElementById("csp7Perbaiki") || {}).value || "").trim();
+          const lVal = ((document.getElementById("csp7Pelajaran") || {}).value || "").trim();
+          if (!bVal && !pVal && !lVal) {
+            showErr("Isi minimal satu kolom evaluasi proyek sebelum menyimpan.");
+            return;
+          }
+        }
+
+        const existingPhotos = activeGroup && activeGroup.stages && activeGroup.stages[step.parentId] && Array.isArray(activeGroup.stages[step.parentId].photos)
+          ? activeGroup.stages[step.parentId].photos
+          : [];
+        if (markDone && step.id === 5 && existingPhotos.length === 0) {
+          showErr("Kelompok wajib mengunggah minimal 1 gambar poster pada Tahap 5.");
+          return;
+        }
+
+        const nowIso = new Date().toISOString();
+        let targetGroup = activeGroup;
+        let isNew = false;
+
+        if (!targetGroup) {
+          isNew = true;
+          const newId = uid("grp");
+          targetGroup = {
+            id: newId,
+            name: trimmedName.slice(0, 120),
+            kelas: (trimmedKelas || "IX").slice(0, 60),
+            members: (trimmedMembers || trimmedName).slice(0, 600),
+            reportId: selectedRep ? selectedRep.id : "",
+            solution: {
+              title: trimmedSol.slice(0, 160),
+              microorganism: "",
+              description: trimmedSol.slice(0, 3000),
+              status: trimmedSol ? "Menunggu" : "Belum diajukan",
+              teacherNote: "",
+              submittedAt: trimmedSol ? nowIso : "",
+              reviewedAt: ""
+            },
+            stageAssessments: createEmptyStageAssessments(),
+            teacherAssessment: { score: null, comment: "", gradedAt: "" },
+            stages: createEmptyStages(),
+            communityReviews: [],
+            createdAt: nowIso
+          };
+          state.data.groups.push(targetGroup);
+          state.activeGroupId = newId;
+          localStorage.setItem(SESSION_GROUP_KEY, newId);
+        }
+
+        const stageObj = targetGroup.stages[step.parentId];
+        applyStageFields(stageObj);
+
+        const doneMap = loadCsp7DoneMap(targetGroup.id);
+        if (markDone) {
+          doneMap[String(step.id)] = true;
+          saveCsp7DoneMap(targetGroup.id, doneMap);
+        }
+        targetGroup.stages[1].completed = Boolean(doneMap["1"] && doneMap["2"] && doneMap["3"] && doneMap["4"]);
+        targetGroup.stages[2].completed = Boolean(doneMap["5"]);
+        targetGroup.stages[3].completed = Boolean(doneMap["6"]);
+        targetGroup.stages[4].completed = Boolean(doneMap["7"]);
+
+        if (!isNew && trimmedKelas) {
+          targetGroup.kelas = trimmedKelas.slice(0, 60);
+        }
+        if (!isNew && trimmedMembers) {
+          targetGroup.members = trimmedMembers.slice(0, 600);
+        }
+        if (!isNew && step.id === 1) {
+          if (trimmedName) {
+            targetGroup.name = trimmedName.slice(0, 120);
+          }
+          if (selectedRep && selectedRep.id !== targetGroup.reportId) {
+            targetGroup.reportId = selectedRep.id;
+          }
+          if (targetGroup.solution.status !== "Disetujui" && trimmedSol) {
+            const prevTitle = targetGroup.solution.title;
+            targetGroup.solution.title = trimmedSol.slice(0, 160);
+            if (!targetGroup.solution.description || targetGroup.solution.description === prevTitle) {
+              targetGroup.solution.description = trimmedSol.slice(0, 3000);
+            }
+            targetGroup.solution.status = "Menunggu";
+            targetGroup.solution.submittedAt = nowIso;
+          }
+        }
+
+        state.cspDraftGroupName = "";
+        state.cspDraftKelas = "";
+        state.cspDraftMembers = "";
+        state.cspDraftSolution = "";
+        state.cspDraftReportId = "";
+        syncReportStatuses(state.data);
+        saveData();
+
+        if (window.OlahMBGCloud) {
+          if (isNew) {
+            window.OlahMBGCloud.upsertGroup(targetGroup, true).then(function () {
+              if (targetGroup.reportId) {
+                window.OlahMBGCloud.updateReportStatuses(state.data.reports);
+              }
+            });
+          } else {
+            window.OlahMBGCloud.upsertStage(targetGroup.id, step.parentId, stageObj);
+            if (step.id === 1) {
+              if (targetGroup.solution.status !== "Disetujui" && trimmedSol) {
+                window.OlahMBGCloud.updateGroupFields(targetGroup.id, { solution: targetGroup.solution });
+              }
+              if (selectedRep) {
+                window.OlahMBGCloud.updateGroupFields(targetGroup.id, { reportId: targetGroup.reportId });
+                window.OlahMBGCloud.updateReportStatuses(state.data.reports);
+              }
+            }
+          }
+        }
+
+        if (goNext && step.id < 7) {
+          state.cspStep = step.id + 1;
+          showToast("Tahap " + step.id + " tersimpan. Melanjutkan ke Tahap " + (step.id + 1) + ".");
+        } else if (step.id === 7 && markDone) {
+          showToast("Seluruh progres Tahap 7 berhasil disimpan.");
+        } else {
+          showToast("Progres Tahap " + step.id + " berhasil disimpan.");
+        }
+        renderRuangKelompok();
+      }
+
+      const saveBtn = document.getElementById("csp7SaveBtn");
+      if (saveBtn) {
+        saveBtn.addEventListener("click", function () { ensureAndSave(true, false); });
+      }
+      const saveNextBtn = document.getElementById("csp7SaveNextBtn");
+      if (saveNextBtn) {
+        saveNextBtn.addEventListener("click", function () { ensureAndSave(true, step.id < 7); });
+      }
+
+      /* Linimasa add/remove on Step 3 */
+      const addTlBtn = document.getElementById("csp7AddTlBtn");
+      if (addTlBtn) {
+        addTlBtn.addEventListener("click", function () {
+          const rows = readCsp7TimelineRows() || [];
+          rows.push({ waktu: "", kegiatan: "", pj: "" });
+          if (activeGroup) {
+            activeGroup.stages[1].timeline = rows;
+            saveData();
+            renderRuangKelompok();
+          } else {
+            const host = document.getElementById("csp7TimelineHost");
+            if (host) {
+              const idx = rows.length - 1;
+              const div = document.createElement("div");
+              div.className = "timeline-row";
+              div.setAttribute("data-csp7-tl-row", String(idx));
+              div.innerHTML =
+                '<input class="input" type="text" data-csp7-tl-field="waktu" placeholder="Hari / tanggal" value="" />' +
+                '<input class="input" type="text" data-csp7-tl-field="kegiatan" placeholder="Uraian kegiatan" value="" />' +
+                '<input class="input" type="text" data-csp7-tl-field="pj" placeholder="Penanggung jawab" value="" />' +
+                '<button type="button" class="row-remove" data-csp7-remove-tl="' + idx + '" aria-label="Hapus baris">&times;</button>';
+              host.appendChild(div);
+              div.querySelector("[data-csp7-remove-tl]").addEventListener("click", function () {
+                if (host.querySelectorAll("[data-csp7-tl-row]").length > 1) {
+                  div.remove();
+                } else {
+                  div.querySelectorAll("input").forEach(function (inp) { inp.value = ""; });
+                }
+              });
+            }
+          }
+        });
+      }
+      document.querySelectorAll("[data-csp7-remove-tl]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const idx = Number(btn.getAttribute("data-csp7-remove-tl"));
+          const rows = readCsp7TimelineRows() || [];
+          if (activeGroup) {
+            rows.splice(idx, 1);
+            if (!rows.length) rows.push({ waktu: "", kegiatan: "", pj: "" });
+            activeGroup.stages[1].timeline = rows;
+            saveData();
+            renderRuangKelompok();
+          } else {
+            const rowEl = btn.closest("[data-csp7-tl-row]");
+            const host = document.getElementById("csp7TimelineHost");
+            if (rowEl && host && host.querySelectorAll("[data-csp7-tl-row]").length > 1) {
+              rowEl.remove();
+            } else if (rowEl) {
+              rowEl.querySelectorAll("input").forEach(function (inp) { inp.value = ""; });
+            }
+          }
+        });
+      });
+
+      /* Photo uploader on Steps 4–7 */
+      const pickBtn = document.getElementById("csp7PhotoPickBtn");
+      const fileInput = document.getElementById("csp7PhotoInput");
+      if (pickBtn && fileInput) {
+        pickBtn.addEventListener("click", function () { fileInput.click(); });
+        fileInput.addEventListener("change", async function () {
+          const files = Array.from(fileInput.files || []);
+          if (!files.length) return;
+          if (!activeGroup) {
+            showErr("Isi nama kelompok dan tekan Simpan Tahap terlebih dahulu sebelum mengunggah gambar.");
+            fileInput.value = "";
+            return;
+          }
+          const stageObj = activeGroup.stages[step.parentId];
+          applyStageFields(stageObj);
+          const remaining = Math.max(0, 3 - (stageObj.photos ? stageObj.photos.length : 0));
+          if (remaining <= 0) {
+            showToast("Maksimal 3 gambar per bagian tahap.", true);
+            fileInput.value = "";
+            return;
+          }
+          for (const file of files.slice(0, remaining)) {
+            try {
+              const dataUrl = await compressImageFile(file);
+              stageObj.photos.push(dataUrl);
+            } catch (err) {
+              showToast(err && err.message ? err.message : "Gagal memproses gambar.", true);
+            }
+          }
+          stageObj.updatedAt = new Date().toISOString();
+          saveData();
+          if (window.OlahMBGCloud) {
+            window.OlahMBGCloud.upsertStage(activeGroup.id, step.parentId, stageObj);
+          }
+          fileInput.value = "";
+          showToast("Gambar berhasil ditambahkan.");
+          renderRuangKelompok();
+        });
+      }
+
+      document.querySelectorAll("[data-csp7-remove-photo]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (!activeGroup) return;
+          const idx = Number(btn.getAttribute("data-csp7-remove-photo"));
+          const stageObj = activeGroup.stages[step.parentId];
+          applyStageFields(stageObj);
+          stageObj.photos.splice(idx, 1);
+          stageObj.updatedAt = new Date().toISOString();
+          saveData();
+          if (window.OlahMBGCloud) {
+            window.OlahMBGCloud.upsertStage(activeGroup.id, step.parentId, stageObj);
+          }
+          renderRuangKelompok();
+        });
+      });
+
+      document.querySelectorAll("[data-csp7-lightbox]").forEach(function (img) {
+        img.addEventListener("click", function () {
+          openLightbox(img.getAttribute("src"), img.getAttribute("alt") || "Dokumentasi Proyek");
+        });
+      });
     }
 
     function buildPosterPreviewHtml(group, stageData, rep) {
@@ -5347,11 +6646,12 @@
             '<div><button type="button" class="btn btn-light btn-sm" id="addTimelineRowBtn">+ Tambah Baris Jadwal</button></div>' +
           '</div>' +
 
-          '<div class="substage-divider"><h4 class="substage-title">4. Pembuatan Proyek</h4></div>' +
+          '<div class="substage-divider"><h4 class="substage-title">4. Pelaksanaan Proyek</h4></div>' +
           '<div class="field">' +
-            '<label for="stgExecution">Catatan pelaksanaan / pembuatan proyek *</label>' +
-            '<textarea class="textarea" style="min-height:92px;" id="stgExecution" placeholder="Ceritakan proses pembuatan produk oleh kelompokmu, kendala yang dihadapi, dan kerja sama anggota...">' + esc(data.execution) + '</textarea>' +
-          '</div>'
+            '<label for="stgExecution">Catatan pelaksanaan proyek *</label>' +
+            '<textarea class="textarea" style="min-height:92px;" id="stgExecution" placeholder="Ceritakan proses pelaksanaan proyek oleh kelompokmu, kendala yang dihadapi, dan kerja sama anggota...">' + esc(data.execution) + '</textarea>' +
+          '</div>' +
+          ''
         );
       }
 
@@ -5359,11 +6659,11 @@
         const obs = data.observations.length ? data.observations : [{ hari: "", perubahan: "", catatan: "" }];
         return (
           '<div class="field">' +
-            '<label for="stgPosterTitle">Judul poster monitoring / produk proyek *</label>' +
+            '<label for="stgPosterTitle">Judul poster <em>monitoring</em> / produk proyek *</label>' +
             '<input class="input" id="stgPosterTitle" type="text" placeholder="Contoh: Poster Fermentasi Pupuk Cair Sisa MBG" value="' + esc(data.posterTitle) + '" />' +
           '</div>' +
           '<div class="field">' +
-            '<label for="stgPosterSummary">Ringkasan isi poster &amp; hasil monitoring (warna, bau, suhu)</label>' +
+            '<label for="stgPosterSummary">Ringkasan isi poster &amp; hasil <em>monitoring</em> (warna, bau, suhu)</label>' +
             '<textarea class="textarea" style="min-height:84px;" id="stgPosterSummary" placeholder="Tuliskan rangkuman singkat hasil monitoring yang ditampilkan pada postermu...">' + esc(data.posterSummary) + '</textarea>' +
           '</div>' +
           '<div class="field">' +
@@ -5394,7 +6694,7 @@
               '<input class="input" id="stgPresTitle" type="text" placeholder="Contoh: Presentasi Olahan Sisa MBG Kelompok..." value="' + esc(data.presentationTitle) + '" />' +
             '</div>' +
             '<div class="field">' +
-              '<label for="stgPresLink">Tautan slide / video presentasi (opsional)</label>' +
+              '<label for="stgPresLink">Tautan <em>slide</em> / <em>video</em> presentasi (opsional)</label>' +
               '<input class="input" id="stgPresLink" type="url" placeholder="https://..." value="' + esc(data.presentationLink) + '" />' +
             '</div>' +
           '</div>' +
@@ -5850,7 +7150,6 @@
         '<div class="stat-tile"><div class="stat-tile-num">' + totalRep + '</div><div class="stat-tile-label">laporan masyarakat</div></div>' +
         '<div class="stat-tile"><div class="stat-tile-num">' + chosenRep + '</div><div class="stat-tile-label">sudah dipilih murid</div></div>' +
         '<div class="stat-tile"><div class="stat-tile-num">' + openRep + '</div><div class="stat-tile-label">belum dipilih</div></div>' +
-        '<div class="stat-tile"><div class="stat-tile-num">' + totalGroups + '</div><div class="stat-tile-label">kelompok aktif</div></div>' +
         '<div class="stat-tile"><div class="stat-tile-num">' + waitingSol + '</div><div class="stat-tile-label">solusi menunggu</div></div>';
 
       document.querySelectorAll("[data-teacher-tab]").forEach(function (btn) {
@@ -5879,7 +7178,7 @@
             '<span class="status-label neutral">Bobot sama · 4 bagian CSP</span>' +
           '</div>' +
           '<div class="grade-rubric-formula">' +
-            'Rumus nilai akhir kelompok: (Tahap 1–4 + Tahap 5 Poster + Tahap 6 Presentasi + Tahap 7 Evaluasi) ÷ 4. Apabila belum semua bagian diisi, sistem menampilkan rata-rata sementara sesuai jumlah bagian yang sudah dinilai. Nilai yang disimpan otomatis berlaku sama untuk seluruh anggota kelompok.' +
+            'Rumus nilai akhir kelompok: (Tahap 1–4 + Tahap 5 + Tahap 6 Presentasi + Tahap 7 Evaluasi) ÷ 4. Apabila belum semua bagian diisi, sistem menampilkan rata-rata sementara sesuai jumlah bagian yang sudah dinilai. Nilai yang disimpan otomatis berlaku sama untuk seluruh anggota kelompok.' +
           '</div>' +
           '<div class="grade-rubric-grid">' +
             '<div class="grade-rubric-item"><span class="grade-rubric-letter">A</span><span class="grade-rubric-range">90–100</span><span class="grade-rubric-label">Sangat Baik</span></div>' +
@@ -6213,19 +7512,19 @@
                     return '<li><strong>' + esc(r.waktu || "-") + ':</strong> ' + esc(r.kegiatan || "-") + ' <em>(' + esc(r.pj || "-") + ')</em></li>';
                   }).join("") + '</ul></div>';
               }
-              if (s.execution) content += '<p style="margin:4px 0; font-size:0.88rem;"><strong>4. Pembuatan Proyek:</strong> ' + esc(s.execution) + '</p>';
+              if (s.execution) content += '<p style="margin:4px 0; font-size:0.88rem;"><strong>4. Pelaksanaan Proyek:</strong> ' + esc(s.execution) + '</p>';
             } else if (st.id === 2) {
               content += buildPosterPreviewHtml(g, s, rep);
               const obs = s.observations.filter(function (r) { return r.hari || r.perubahan || r.catatan; });
               if (obs.length) {
-                content += '<div style="margin:6px 0; font-size:0.86rem;"><strong>Catatan Monitoring:</strong><ul style="margin:4px 0 0; padding-left:18px;">' +
+                content += '<div style="margin:6px 0; font-size:0.86rem;"><strong>Catatan <em>Monitoring</em>:</strong><ul style="margin:4px 0 0; padding-left:18px;">' +
                   obs.map(function (r) {
                     return '<li><strong>' + esc(r.hari || "-") + ':</strong> ' + esc(r.perubahan || "-") + (r.catatan ? ' — ' + esc(r.catatan) : '') + '</li>';
                   }).join("") + '</ul></div>';
               }
             } else if (st.id === 3) {
               if (s.presentationTitle) content += '<p style="margin:4px 0; font-size:0.88rem;"><strong>Judul Presentasi:</strong> ' + esc(s.presentationTitle) + '</p>';
-              if (s.presentationLink) content += '<p style="margin:4px 0; font-size:0.88rem;"><strong>Tautan Slide/Video:</strong> <a href="' + esc(s.presentationLink) + '" target="_blank" rel="noopener noreferrer">' + esc(s.presentationLink) + '</a></p>';
+              if (s.presentationLink) content += '<p style="margin:4px 0; font-size:0.88rem;"><strong>Tautan <em>Slide</em>/<em>Video</em>:</strong> <a href="' + esc(s.presentationLink) + '" target="_blank" rel="noopener noreferrer">' + esc(s.presentationLink) + '</a></p>';
               if (s.bentuk) content += '<p style="margin:4px 0; font-size:0.88rem;"><strong>Bentuk:</strong> ' + esc(s.bentuk) + '</p>';
               if (s.bau) content += '<p style="margin:4px 0; font-size:0.88rem;"><strong>Bau:</strong> ' + esc(s.bau) + '</p>';
               if (s.manfaat) content += '<p style="margin:4px 0; font-size:0.88rem;"><strong>Manfaat:</strong> ' + esc(s.manfaat) + '</p>';
@@ -6457,7 +7756,7 @@
                           '<span class="status-label neutral tabular">' + gs.countGraded + '/' + gs.totalParts + ' bagian dinilai</span>' +
                           (gs.avg !== null ? '<span class="grade-predicate-badge ' + gs.predicate.cls + '">' + gs.predicate.letter + ' · ' + esc(gs.predicate.label) + '</span>' : '') +
                         '</div>' +
-                        '<p style="margin:0; font-size:0.85rem; color:var(--ink-muted); text-align:justify;">' + (gs.isComplete ? 'Nilai akhir lengkap dari rata-rata Tahap 1–4, Poster Tahap 5, Presentasi Tahap 6, dan Evaluasi Tahap 7.' : 'Dihitung dari rata-rata Tahap 1–4, Poster Tahap 5, Presentasi Tahap 6, dan Evaluasi Tahap 7 (dibagi 4 saat lengkap).') + '</p>'
+                        '<p style="margin:0; font-size:0.85rem; color:var(--ink-muted); line-height:1.58; text-align:justify; text-justify:inter-word; -webkit-hyphens:auto; hyphens:auto; overflow-wrap:break-word;">' + (gs.isComplete ? 'Nilai akhir lengkap dari rata-rata Tahap 1–4, Poster Tahap 5, Presentasi Tahap 6, dan Evaluasi Tahap 7.' : 'Dihitung dari rata-rata Tahap 1–4, Poster Tahap 5, Presentasi Tahap 6, dan Evaluasi Tahap 7 (dibagi 4 saat lengkap).') + '</p>'
                       );
                     })() +
                   '</div>'
@@ -6468,7 +7767,7 @@
                   '<span class="assessment-title">Masukan Masyarakat (Terpisah)</span>' +
                   '<span class="assessment-score amber">' + (cr.count ? ('★ ' + cr.avg + ' / 5') : 'Belum ada') + '</span>' +
                 '</div>' +
-                '<p style="margin:0; font-size:0.85rem; color:var(--ink-muted); text-align:justify;">' +
+                '<p style="margin:0; font-size:0.85rem; color:var(--ink-muted); line-height:1.58; text-align:justify; text-justify:inter-word; -webkit-hyphens:auto; hyphens:auto; overflow-wrap:break-word;">' +
                   (cr.count ? ('Berdasarkan ' + cr.count + ' tanggapan publik. Tidak dicampur ke dalam nilai resmi guru.') : 'Beri apresiasi dan masukan per bagian proyek. Tidak dicampur ke nilai resmi guru.') +
                 '</p>' +
                 '<div style="margin-top:4px;">' +
@@ -6507,11 +7806,13 @@
                     '<div class="field">' +
                       '<label for="prv_role_' + esc(g.id) + '">Peran (opsional)</label>' +
                       '<select class="select" id="prv_role_' + esc(g.id) + '">' +
-                        '<option value="Masyarakat / Umum">Masyarakat / Umum</option>' +
-                        '<option value="Orang Tua Murid">Orang Tua Murid</option>' +
-                        '<option value="Warga Sekolah">Warga Sekolah</option>' +
-                        '<option value="Pelapor">Pelapor</option>' +
+                        '<option value="Masyarakat Sekolah">Masyarakat Sekolah</option>' +
                         '<option value="Murid">Murid</option>' +
+                        '<option value="Guru">Guru</option>' +
+                        '<option value="Staf Sekolah">Staf Sekolah</option>' +
+                        '<option value="Petugas Kantin">Petugas Kantin</option>' +
+                        '<option value="Petugas Kebersihan">Petugas Kebersihan</option>' +
+                        '<option value="Lainnya">Lainnya</option>' +
                       '</select>' +
                     '</div>' +
                   '</div>' +
@@ -6648,7 +7949,7 @@
     }
 
     function exportCsvRekap() {
-      const header = ["Kelompok", "Kelas", "Anggota (Nilai Sama Semua)", "Laporan Dipilih", "Usulan Produk", "Status Solusi", "Progres Total (%)", "Progres Tahap 1-4", "Progres Tahap 5 (Poster)", "Progres Tahap 6 (Presentasi)", "Progres Tahap 7 (Evaluasi)", "Nilai Guru Tahap 1-4", "Nilai Guru Tahap 5", "Nilai Guru Tahap 6", "Nilai Guru Tahap 7", "Bagian Dinilai", "Status Nilai Akhir", "Nilai Akhir Guru (0-100)", "Predikat", "Rata-rata Bintang Masyarakat (Terpisah)", "Jumlah Tanggapan Masyarakat"];
+      const header = ["Kelompok", "Kelas", "Anggota (Nilai Sama Semua)", "Laporan Dipilih", "Usulan Produk", "Status Solusi", "Progres Total (%)", "Progres Tahap 1–4", "Progres Tahap 5", "Progres Tahap 6 (Presentasi)", "Progres Tahap 7 (Evaluasi)", "Nilai Guru Tahap 1–4", "Nilai Guru Tahap 5", "Nilai Guru Tahap 6", "Nilai Guru Tahap 7", "Bagian Dinilai", "Status Nilai Akhir", "Nilai Akhir Guru (0-100)", "Predikat", "Rata-rata Bintang Masyarakat (Terpisah)", "Jumlah Tanggapan Masyarakat"];
       const rows = [header.map(csvCell).join(",")];
       state.data.groups.forEach(function (g) {
         const rep = g.reportId ? getReportById(g.reportId) : null;
@@ -7236,14 +8537,13 @@
           '</div>' +
           '<h2>1. Tentang OlahMBG</h2>' +
           '<p>OlahMBG adalah laman proyek terbuka (<em>open access</em>) bagi murid kelas IX SMPN 8 Makassar pada materi Bioteknologi Konvensional, khususnya peran makhluk hidup pengurai dan pengolahan sisa makanan Program Makan Bergizi Gratis (MBG).</p>' +
-          '<p>Alurnya sederhana: masyarakat melaporkan temuan sisa makanan di sekitar sekolah, lalu kelompok murid memilih masalah yang ingin diangkat dan merancang sendiri produk olahan bioteknologi konvensionalnya. Setelah rancangan disetujui guru, kelompok mengisi tujuh tahap CSP yang dikelompokkan menjadi empat bagian pengerjaan. Di akhir, guru memberikan nilai resmi skala 0–100 dan masyarakat dapat memberi tanggapan bintang 1–5.</p>' +
-          '<h2>2. Panduan untuk Masyarakat</h2>' +
+          '<p>Alurnya sederhana: masyarakat sekolah melaporkan temuan sisa makanan di sekitar sekolah, lalu kelompok murid memilih masalah yang ingin diangkat dan merancang sendiri produk olahan bioteknologi konvensionalnya. Setelah rancangan disetujui guru, kelompok mengisi tujuh tahap CSP yang dikelompokkan menjadi empat bagian penilaian. Di akhir, guru memberikan nilai resmi skala 0–100 dan masyarakat sekolah dapat memberi tanggapan bintang 1–5.</p>' +
+          '<h2>2. Panduan untuk Masyarakat Sekolah</h2>' +
           '<h3>A. Mengirim Laporan Sisa Makanan</h3>' +
           '<ol>' +
             '<li>Dari halaman Beranda, tekan Pilih Peran lalu pilih Masyarakat.</li>' +
-            '<li>Isi nama pelapor, tanggal pengamatan, dan lokasi yang jelas (misalnya kantin atau belakang ruang kelas IX.1).</li>' +
-            '<li>Pilih jenis sisa makanan sesuai kondisi di lapangan.</li>' +
-            '<li>Unggah foto kondisi sisa makanan (JPG, PNG, atau WEBP) agar kelompok murid lebih mudah mengenali masalahnya.</li>' +
+            '<li>Isi nama pelapor dan lokasi di sekolah yang jelas (misalnya kantin atau belakang ruang kelas IX.1).</li>' +
+            '<li>Pilih jenis sisa makanan sesuai kondisi di lapangan (Sisa makanan MBG atau Sampah organik lingkungan).</li>' +
             '<li>Tuliskan keterangan singkat mengenai bau, kondisi wadah, atau adanya campuran sampah plastik.</li>' +
             '<li>Tekan Kirim Laporan. Laporan langsung tampil pada halaman Laporan Masyarakat.</li>' +
           '</ol>' +
@@ -7251,43 +8551,43 @@
           '<ol>' +
             '<li>Buka halaman Aktivitas Murid dari Beranda tanpa perlu <em>login</em>.</li>' +
             '<li>Gunakan penyaring atau kolom pencarian untuk menemukan kelompok yang ingin dilihat.</li>' +
-            '<li>Cek persentase pengerjaan, poster Tahap 5, presentasi Tahap 6, evaluasi Tahap 7, dan daftar nilai kelompok.</li>' +
+            '<li>Cek persentase pengerjaan, poster Tahap 5, presentasi Tahap 6, evaluasi Tahap 7, dan tanggapan masyarakat.</li>' +
             '<li>Tekan Beri Penilaian Masyarakat, pilih bagian proyek, pilih bintang 1–5, isi nama serta masukan yang sopan, lalu tekan Kirim Penilaian.</li>' +
           '</ol>' +
           '<h2>3. Panduan untuk Murid (Kelompok)</h2>' +
           '<h3>A. Memilih Laporan</h3>' +
           '<ol>' +
             '<li>Buka halaman Laporan Masyarakat dari Beranda dan baca laporan yang masuk.</li>' +
-            '<li>Tekan Pilih laporan ini pada masalah yang ingin diselesaikan. Jika laporan sudah dipilih kelompok lain, kelompokmu tetap boleh memilihnya; nama semua kelompok pemilih akan tampil pada kartu laporan tersebut.</li>' +
+            '<li>Tekan Pilih laporan ini pada masalah yang ingin diselesaikan. Jika laporan sudah dipilih kelompok lain, kelompokmu tetap boleh memilihnya; nama semua kelompok pemilih akan tampil pada laporan tersebut.</li>' +
             '<li>Masukkan nama kelompok, kelas, dan seluruh nama anggota (pisahkan dengan koma). Pastikan ejaan nama benar karena akan tampil di tabel nilai bersama.</li>' +
           '</ol>' +
-          '<h3>B. Mengajukan Rancangan Solusi</h3>' +
+          '<h3>B. Mengisi Ruang Kerja Proyek OlahMBG</h3>' +
           '<ol>' +
-            '<li>Tekan tombol Mulai Proyek → di Beranda atau Pilih Peran lalu pilih Murid untuk membuka formulir pengisian 7 sintaks di Google Form pada tab baru (<a href="https://share.google/b2vLj98oLTZXqtwFc" target="_blank" rel="noopener noreferrer">buka Google Form</a>).</li>' +
-            '<li>Tentukan sendiri produk bioteknologi konvensional yang akan dibuat beserta mikroorganisme atau agen pengurainya.</li>' +
-            '<li>Isi penjelasan singkat cara kerja dan alasan pemilihan produk, lalu tekan Ajukan Solusi ke Guru.</li>' +
-            '<li>Jika guru memberi catatan revisi, perbaiki sesuai saran lalu kirim ulang. Setelah disetujui, rancangan dikunci supaya pelaksanaan selaras dengan rencana.</li>' +
+            '<li>Tekan tombol Mulai Proyek → di Beranda atau Pilih Peran lalu pilih Murid untuk membuka <strong>Ruang Kerja Proyek OlahMBG</strong> (7 tahap CSP) langsung di dalam laman ini.</li>' +
+            '<li>Pastikan masalah yang dipilih sudah sesuai, isi nama kelompok, lalu tentukan sendiri produk atau solusi bioteknologi konvensional yang diterapkan kelompok.</li>' +
+            '<li>Tekan Simpan Tahap atau Simpan &amp; Lanjut → untuk menyimpan progres dan berpindah antar tahap.</li>' +
+            '<li>Jika guru memberi catatan revisi, perbaiki sesuai saran. Setelah disetujui, rancangan dikunci supaya pelaksanaan selaras dengan rencana.</li>' +
           '</ol>' +
-          '<h3>C. Struktur 7 Tahapan CSP (4 Bagian Pengerjaan)</h3>' +
+          '<h3>C. Struktur 7 Tahapan CSP (4 Bagian Penilaian)</h3>' +
           '<table>' +
             '<tr><th>Bagian</th><th>Cakupan Tahap CSP</th><th>Kewajiban Unggah</th><th>Skala Penilaian</th></tr>' +
-            '<tr><td>Tahap 1–4<br>(digabung)</td><td>Orientasi masalah, rencana proyek, linimasa, dan pembuatan proyek</td><td>Wajib minimal 1 foto bukti pembuatan</td><td>1x isi &amp; 1x nilai (Guru 0–100; Publik ★1–5)</td></tr>' +
-            '<tr><td>Tahap 5<br>(Poster)</td><td><em>Monitoring</em> proyek berbentuk poster (warna, bau, suhu)</td><td>Wajib gambar poster</td><td>Guru 0–100; Publik ★1–5</td></tr>' +
-            '<tr><td>Tahap 6<br>(Presentasi)</td><td>Hasil produk, manfaat, kesesuaian rencana, tautan <em>slide</em>/<em>video</em> (opsional)</td><td>Wajib foto presentasi</td><td>Guru 0–100; Publik ★1–5</td></tr>' +
-            '<tr><td>Tahap 7<br>(Evaluasi)</td><td>Keberhasilan, hal yang diperbaiki, dan pelajaran penting</td><td>Wajib foto evaluasi</td><td>Guru 0–100; Publik ★1–5</td></tr>' +
+            '<tr><td>Tahap 1–4<br>(digabung)</td><td>Orientasi masalah, rencana proyek, linimasa, dan pelaksanaan proyek</td><td>Dokumentasi foto pelaksanaan</td><td>1x nilai (Guru 0–100; Publik ★1–5)</td></tr>' +
+            '<tr><td>Tahap 5</td><td><em>Monitoring</em> proyek dibuat dalam bentuk poster, <em>video</em> proses pembuatan proyek, ataupun PowerPoint (PPT), dan sebagainya</td><td>Wajib gambar poster</td><td>Guru 0–100; Publik ★1–5</td></tr>' +
+            '<tr><td>Tahap 6<br>(Presentasi)</td><td>Memuat ringkasan hasil produk, presentasi</td><td>Tautan/foto presentasi (opsional)</td><td>Guru 0–100; Publik ★1–5</td></tr>' +
+            '<tr><td>Tahap 7<br>(Evaluasi)</td><td>Keberhasilan, hal yang diperbaiki, dan pelajaran penting</td><td>Foto evaluasi (opsional)</td><td>Guru 0–100; Publik ★1–5</td></tr>' +
           '</table>' +
           '<h2>4. Panduan untuk Guru</h2>' +
           '<ol>' +
-            '<li>Dari Beranda, tekan Pilih Peran lalu pilih Guru, kemudian masukkan kode akses guru untuk membuka halaman.</li>' +
+            '<li>Dari Beranda, tekan Pilih Peran lalu pilih Guru, kemudian masuk menggunakan akun Google guru/peneliti yang terdaftar (<strong>ecocitizen2023@gmail.com</strong>).</li>' +
             '<li>Pada <em>tab</em> Semua Kelompok, periksa masalah yang dipilih dan rancangan produk tiap kelompok, lalu tekan Setujui Solusi atau Minta Revisi disertai catatan.</li>' +
             '<li>Buka rincian tiap bagian untuk melihat tulisan, gambar poster Tahap 5, tautan atau foto presentasi Tahap 6, dan dokumentasi evaluasi Tahap 7.</li>' +
             '<li>Isi nilai 0–100 beserta umpan balik untuk masing-masing bagian, lalu tekan Simpan Nilai.</li>' +
             '<li>Gunakan tombol Hapus bila ada ulasan masyarakat atau laporan yang tidak sesuai.</li>' +
-            '<li>Manfaatkan Unduh CSV Rekap untuk membuka daftar nilai di Excel atau Sheets, Cadangan JSON untuk menyimpan seluruh data beserta foto, dan Pulihkan JSON untuk membuka kembali cadangan.</li>' +
-            '<li>Kode akses guru dapat diganti kapan saja melalui tombol Ganti Kode Akses di Halaman Guru, dan halaman akan otomatis terkunci kembali saat tombol Keluar ditekan.</li>' +
+            '<li>Manfaatkan Unduh CSV Rekap untuk membuka daftar nilai di Excel atau Google Sheets, Cadangan JSON untuk menyimpan seluruh data beserta foto, dan Pulihkan JSON untuk membuka kembali cadangan.</li>' +
+            '<li>Fitur hapus data, penilaian guru, persetujuan solusi, dan pemulihan JSON dikunci langsung di server sehingga hanya akun Google guru/peneliti yang terdaftar yang dapat menjalankannya.</li>' +
           '</ol>' +
           '<h2>5. Pedoman dan Rumus Nilai Akhir</h2>' +
-          '<p>Nilai resmi proyek berasal dari guru dengan bobot yang sama pada keempat bagian CSP. Rumus perhitungannya adalah: (Tahap 1–4 + Tahap 5 + Tahap 6 + Tahap 7) ÷ 4. Jika belum seluruh bagian dinilai, rata-rata yang tampil bersifat sementara sesuai jumlah bagian yang sudah diisi.</p>' +
+          '<p>Nilai resmi proyek berasal dari guru dengan bobot yang sama pada keempat bagian CSP. Rumus perhitungannya adalah: (Tahap 1–4 + Tahap 5 + Tahap 6 Presentasi + Tahap 7 Evaluasi) ÷ 4. Jika belum seluruh bagian dinilai, rata-rata yang tampil bersifat sementara sesuai jumlah bagian yang sudah diisi.</p>' +
           '<table>' +
             '<tr><th>Rentang Nilai</th><th>Predikat</th><th>Keterangan</th></tr>' +
             '<tr><td>90–100</td><td>A</td><td>Sangat Baik</td></tr>' +
@@ -7295,15 +8595,15 @@
             '<tr><td>70–79</td><td>C</td><td>Cukup</td></tr>' +
             '<tr><td>&lt; 70</td><td>D</td><td>Perlu Bimbingan</td></tr>' +
           '</table>' +
-          '<p>Seluruh anggota dalam satu kelompok otomatis memperoleh nilai guru yang sama persis. Adapun <em>rating</em> bintang 1–5 dari masyarakat pada halaman Aktivitas Murid dicatat terpisah sebagai masukan publik dan tidak dicampur ke dalam perhitungan nilai guru.</p>' +
-          '<h2>6. Kontak Ahli Pendamping dan Perangkat</h2>' +
+          '<p>Seluruh anggota dalam satu kelompok otomatis memperoleh nilai guru yang sama persis. Adapun <em>rating</em> bintang 1–5 dari masyarakat sekolah pada halaman Aktivitas Murid dicatat terpisah sebagai masukan publik dan tidak dicampur ke dalam perhitungan nilai guru.</p>' +
+          '<h2>6. Kontak Ahli Pendamping</h2>' +
           '<p>Melalui menu Chat dengan Ahli di bagian atas halaman, pengguna dapat menghubungi dosen pendamping berikut:</p>' +
           '<ul>' +
             '<li>Dr. Sitti Saenab, S.Pd., M.Pd. — 085255626679</li>' +
             '<li>Dr. Salma Samputri, M.Pd. — 081283100538</li>' +
             '<li>St. Mutia Alfiyanti Muhiddin, S.Pd., M.Pd. — 085242787515</li>' +
           '</ul>' +
-          '<p>Laman OlahMBG menyesuaikan layar laptop maupun HP secara otomatis tanpa perlu mode situs <em>desktop</em>. Pengisian 7 sintaks proyek murid diarahkan ke Google Form pada tab baru (<a href="https://share.google/b2vLj98oLTZXqtwFc" target="_blank" rel="noopener noreferrer">buka formulir</a>), sedangkan data pada laman ini berjalan murni statis di penyimpanan lokal <em>browser</em> (<em>localStorage</em>) dilengkapi opsi unduh CSV dan JSON.</p>';
+          '<p>Laman OlahMBG menyesuaikan layar laptop maupun HP secara otomatis tanpa perlu mode situs <em>desktop</em>. Data laporan, kelompok, progres 7 tahap CSP, dan ulasan disinkronkan secara <em>real-time</em> melalui Firebase Firestore, dilengkapi opsi unduh rekap CSV dan cadangan JSON.</p>';
 
         const styles =
           'body{font-family:Segoe UI,Arial,sans-serif;line-height:1.68;color:#18241d;max-width:800px;margin:0 auto;padding:32px 24px;background:#ffffff;}' +
@@ -7314,7 +8614,7 @@
           '.meta{margin:0;font-size:13px;color:#143f2a;}' +
           'h2{color:#143f2a;border-bottom:1px solid #d7dfd5;padding-bottom:6px;margin-top:24px;font-size:18px;}' +
           'h3{color:#1e4d35;margin-top:16px;font-size:14.5px;font-weight:600;}' +
-          'p,li{text-align:justify;}' +
+          'p,li{text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;}' +
           'ol,ul{padding-left:22px;} li{margin-bottom:6px;}' +
           'table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;}' +
           'th,td{border:1px solid #c5d1c3;padding:8px 10px;text-align:left;vertical-align:top;}' +

@@ -209,7 +209,7 @@ function sanitizeReview(raw: Dict): Dict {
     id,
     stageId: stageNum,
     reviewer: clampStr(raw.reviewer || 'Masyarakat', 120).trim() || 'Masyarakat',
-    role: clampStr(raw.role || 'Masyarakat Umum', 80).trim() || 'Masyarakat Umum',
+    role: clampStr(raw.role || 'Masyarakat Sekolah', 80).trim() || 'Masyarakat Sekolah',
     rating: ratingNum,
     comment: clampStr(raw.comment || '-', 2000).trim() || '-',
     createdAt: clampStr(raw.createdAt || new Date().toISOString().slice(0, 10), 64),
