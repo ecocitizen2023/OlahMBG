@@ -5796,7 +5796,7 @@
       const membersFieldHtml =
         '<div class="field">' +
           '<label for="csp7Members">Nama Anggota Kelompok dan perannya *</label>' +
-          '<div style="font-size:0.84rem; color:var(--ink-muted); font-style:italic; line-height:1.65; margin:2px 0 8px;">' +
+          '<div style="font-size:0.84rem; color:var(--ink-muted); line-height:1.65; margin:2px 0 8px;">' +
             'Contoh:<br>Andi – Ketua<br>Sari – Pencatat data<br>Budi – Dokumentator' +
           '</div>' +
           '<textarea class="textarea" id="csp7Members" maxlength="600" style="min-height:96px;" placeholder="Tuliskan nama anggota kelompok dan perannya (satu per baris)..." required>' + esc(membersVal) + '</textarea>' +
@@ -5952,25 +5952,51 @@
             '</div>' +
             membersFieldHtml;
         }
-        html +=
-          '<div class="field">' +
-            '<label for="csp7StageLabel">Tahap *</label>' +
-            '<input class="input csp7-input-readonly" id="csp7StageLabel" type="text" value="' + esc('Tahap ' + step.id + ': ' + step.shortTitle) + '" readonly />' +
-          '</div>';
-
         if (step.id === 2) {
+          const approvalRaw = String(stageData.kesesuaian || "");
+          const isApprovedChecked = approvalRaw.indexOf("Sudah disetujui guru") !== -1;
+          const isRevisedChecked = approvalRaw.indexOf("Sudah diperbaiki sesuai saran guru") !== -1;
           html +=
             '<div class="field">' +
-              '<label for="csp7Tools">Alat dan bahan</label>' +
-              '<textarea class="textarea" id="csp7Tools" style="min-height:82px;" placeholder="Tuliskan alat dan bahan yang dibutuhkan kelompok...">' + esc(stageData.tools || "") + '</textarea>' +
+              '<label for="csp7Observed">Hal yang diamati, alat atau caranya, dan satuannya (satu per baris) *</label>' +
+              '<div style="font-size:0.84rem; color:var(--ink-muted); line-height:1.65; margin:2px 0 8px;">' +
+                'Contoh:<br>Suhu – termometer – °C<br>Bau – dicium – (tanpa satuan)<br>Warna – dilihat – (tanpa satuan)' +
+              '</div>' +
+              '<textarea class="textarea" id="csp7Observed" style="min-height:96px;" placeholder="Tuliskan hal yang diamati, alat atau caranya, dan satuannya (satu per baris)..." required>' + esc(stageData.orientasi || "") + '</textarea>' +
             '</div>' +
             '<div class="field">' +
-              '<label for="csp7Steps">Langkah kerja</label>' +
-              '<textarea class="textarea" id="csp7Steps" style="min-height:90px;" placeholder="Uraikan langkah pengolahan sisa makanan MBG dengan prinsip bioteknologi konvensional...">' + esc(stageData.steps || "") + '</textarea>' +
+              '<label for="csp7Tools">Alat dan bahan beserta jumlahnya (satu per baris) *</label>' +
+              '<div style="font-size:0.84rem; color:var(--ink-muted); line-height:1.65; margin:2px 0 8px;">' +
+                'Contoh:<br>Sisa sayur MBG – 2 kg<br>Daun kering – 1 kg<br>Ember bertutup – 1 buah<br>Termometer – 1 buah' +
+              '</div>' +
+              '<textarea class="textarea" id="csp7Tools" style="min-height:96px;" placeholder="Tuliskan alat dan bahan beserta jumlahnya (satu per baris)..." required>' + esc(stageData.tools || "") + '</textarea>' +
             '</div>' +
             '<div class="field">' +
-              '<label for="csp7Notes">Tujuan &amp; prinsip bioteknologi konvensional</label>' +
-              '<textarea class="textarea" id="csp7Notes" style="min-height:78px;" placeholder="Jelaskan tujuan proyek dan peran makhluk hidup pengurai...">' + esc(stageData.notes || "") + '</textarea>' +
+              '<label for="csp7Steps">Langkah pelaksanaan *</label>' +
+              '<div style="font-size:0.84rem; color:var(--ink-muted); line-height:1.65; margin:2px 0 8px;">' +
+                'Contoh:<br>1. Cacah sisa sayur.<br>2. Campur dengan daun kering.<br>3. Masukkan ke ember lalu tutup.<br>4. Aduk setiap 2 hari.' +
+              '</div>' +
+              '<textarea class="textarea" id="csp7Steps" style="min-height:104px;" placeholder="Tuliskan langkah pelaksanaan proyek secara berurutan..." required>' + esc(stageData.steps || "") + '</textarea>' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="csp7Notes">Hasil yang diharapkan *</label>' +
+              '<div style="font-size:0.84rem; color:var(--ink-muted); line-height:1.65; margin:2px 0 8px;">' +
+                'Contoh: Kompos berwarna cokelat kehitaman, gembur, dan tidak berbau busuk dalam 2–3 minggu.' +
+              '</div>' +
+              '<textarea class="textarea" id="csp7Notes" style="min-height:84px;" placeholder="Tuliskan hasil akhir yang diharapkan kelompokmu..." required>' + esc(stageData.notes || "") + '</textarea>' +
+            '</div>' +
+            '<div class="field">' +
+              '<label>Persetujuan guru *</label>' +
+              '<div style="display:flex; flex-direction:column; gap:10px; margin-top:6px;">' +
+                '<label style="display:flex; align-items:center; gap:10px; font-weight:500; font-size:0.92rem; cursor:pointer; min-height:32px; color:var(--ink);">' +
+                  '<input type="checkbox" name="csp7TeacherApproval" value="Sudah disetujui guru" style="width:18px; height:18px; accent-color:var(--forest); flex-shrink:0;"' + (isApprovedChecked ? ' checked' : '') + ' />' +
+                  '<span>Sudah disetujui guru</span>' +
+                '</label>' +
+                '<label style="display:flex; align-items:center; gap:10px; font-weight:500; font-size:0.92rem; cursor:pointer; min-height:32px; color:var(--ink);">' +
+                  '<input type="checkbox" name="csp7TeacherApproval" value="Sudah diperbaiki sesuai saran guru" style="width:18px; height:18px; accent-color:var(--forest); flex-shrink:0;"' + (isRevisedChecked ? ' checked' : '') + ' />' +
+                  '<span>Sudah diperbaiki sesuai saran guru</span>' +
+                '</label>' +
+              '</div>' +
             '</div>';
         } else if (step.id === 3) {
           const rows = Array.isArray(stageData.timeline) && stageData.timeline.length
@@ -6205,12 +6231,18 @@
         if (step.id === 1) {
           /* Step 1 fields stored on group (name, reportId, solution) */
         } else if (step.id === 2) {
+          const observedEl = document.getElementById("csp7Observed");
           const toolsEl = document.getElementById("csp7Tools");
           const stepsEl = document.getElementById("csp7Steps");
           const notesEl = document.getElementById("csp7Notes");
+          const approvalChecked = Array.from(document.querySelectorAll('input[name="csp7TeacherApproval"]:checked')).map(function (el) {
+            return el.value;
+          });
+          if (observedEl) targetStage.orientasi = observedEl.value.trim();
           if (toolsEl) targetStage.tools = toolsEl.value.trim();
           if (stepsEl) targetStage.steps = stepsEl.value.trim();
           if (notesEl) targetStage.notes = notesEl.value.trim();
+          targetStage.kesesuaian = approvalChecked.join("\n");
         } else if (step.id === 3) {
           const rows = readCsp7TimelineRows();
           if (rows) targetStage.timeline = rows.length ? rows : [{ waktu: "", kegiatan: "", pj: "" }];
@@ -6277,10 +6309,37 @@
           return;
         }
         if (step.id === 2) {
-          const toolsVal = ((document.getElementById("csp7Tools") || {}).value || "").trim();
-          const stepsVal = ((document.getElementById("csp7Steps") || {}).value || "").trim();
-          if (!toolsVal || !stepsVal) {
-            showErr("Isi alat dan bahan serta langkah kerja sebelum melanjutkan ke tahap berikutnya.");
+          const observedEl = document.getElementById("csp7Observed");
+          const toolsEl = document.getElementById("csp7Tools");
+          const stepsEl = document.getElementById("csp7Steps");
+          const notesEl = document.getElementById("csp7Notes");
+          const observedVal = ((observedEl || {}).value || "").trim();
+          const toolsVal = ((toolsEl || {}).value || "").trim();
+          const stepsVal = ((stepsEl || {}).value || "").trim();
+          const notesVal = ((notesEl || {}).value || "").trim();
+          const approvalCount = document.querySelectorAll('input[name="csp7TeacherApproval"]:checked').length;
+          if (!observedVal) {
+            showErr("Hal yang diamati, alat atau caranya, dan satuannya wajib diisi.");
+            if (observedEl) observedEl.focus();
+            return;
+          }
+          if (!toolsVal) {
+            showErr("Alat dan bahan beserta jumlahnya wajib diisi.");
+            if (toolsEl) toolsEl.focus();
+            return;
+          }
+          if (!stepsVal) {
+            showErr("Langkah pelaksanaan wajib diisi.");
+            if (stepsEl) stepsEl.focus();
+            return;
+          }
+          if (!notesVal) {
+            showErr("Hasil yang diharapkan wajib diisi.");
+            if (notesEl) notesEl.focus();
+            return;
+          }
+          if (approvalCount === 0) {
+            showErr("Pilih minimal satu status pada Persetujuan guru.");
             return;
           }
         }
@@ -7501,10 +7560,11 @@
             let content = '';
 
             if (st.id === 1) {
-              if (s.orientasi) content += '<p style="margin:4px 0; font-size:0.88rem;"><strong>1. Orientasi Masalah:</strong> ' + esc(s.orientasi) + '</p>';
-              if (s.tools) content += '<p style="margin:4px 0; font-size:0.88rem;"><strong>2. Alat &amp; Bahan:</strong> ' + esc(s.tools) + '</p>';
-              if (s.steps) content += '<p style="margin:4px 0; font-size:0.88rem;"><strong>Langkah Kerja:</strong> ' + esc(s.steps) + '</p>';
-              if (s.notes) content += '<p style="margin:4px 0; font-size:0.88rem;"><strong>Tujuan &amp; Bioteknologi:</strong> ' + esc(s.notes) + '</p>';
+              if (s.orientasi) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>2. Hal yang Diamati, Alat/Cara &amp; Satuan:</strong><br>' + esc(s.orientasi) + '</p>';
+              if (s.tools) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Alat &amp; Bahan beserta Jumlahnya:</strong><br>' + esc(s.tools) + '</p>';
+              if (s.steps) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Langkah Pelaksanaan:</strong><br>' + esc(s.steps) + '</p>';
+              if (s.notes) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Hasil yang Diharapkan:</strong><br>' + esc(s.notes) + '</p>';
+              if (s.kesesuaian) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Persetujuan Guru:</strong> ' + esc(s.kesesuaian.replace(/\n/g, ", ")) + '</p>';
               const filled = s.timeline.filter(function (r) { return r.waktu || r.kegiatan || r.pj; });
               if (filled.length) {
                 content += '<div style="margin:6px 0; font-size:0.86rem;"><strong>3. Linimasa:</strong><ul style="margin:4px 0 0; padding-left:18px;">' +
