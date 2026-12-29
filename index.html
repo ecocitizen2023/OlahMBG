@@ -4391,7 +4391,7 @@
           <li>Dari halaman Beranda, tekan tombol <strong>Pilih Peran ▾</strong> lalu pilih <strong>Masyarakat</strong>.</li>
           <li>Isi nama pelapor dan lokasi di sekolah secara jelas (misalnya kantin atau belakang ruang kelas IX.1).</li>
           <li>Pilih jenis sisa makanan sesuai temuan di lapangan (<em>Sisa makanan MBG</em> atau <em>Sampah organik lingkungan</em>).</li>
-          <li>Tuliskan keterangan singkat mengenai kondisi bau, wadah, atau apakah sampah masih bercampur plastik. Foto temuan dapat dilampirkan bila tersedia.</li>
+          <li>Tuliskan keterangan singkat mengenai kondisi bau, wadah, atau apakah sampah masih bercampur plastik.</li>
           <li>Tekan <strong>Kirim Laporan</strong>. Data laporan langsung tampil secara <em>real-time</em> pada halaman Laporan Masyarakat.</li>
         </ol>
 
@@ -5260,7 +5260,6 @@
             '<path d="M8.5 11.5 12 14l3.5-2.5"></path>' +
           '</svg>' +
           '<span>' + esc(label) + '</span>' +
-          '<span style="font-weight:400; color:var(--ink-subtle); font-size:0.75rem;">Belum ada foto yang diunggah</span>' +
         '</div>'
       );
     }
@@ -5545,7 +5544,6 @@
           '<div class="report-body">' +
             '<div class="report-meta-top">' +
               reportStatusBadge(rep.status) +
-              '<span class="tabular">' + esc(formatIndoDate(rep.tanggal)) + '</span>' +
             '</div>' +
             '<h3 class="report-title">' + esc(rep.jenis) + '</h3>' +
             '<div class="report-facts">' +
@@ -5603,7 +5601,7 @@
       let html =
         '<div class="notice-box" style="margin-bottom:16px;">' +
           '<strong>' + esc(rep.jenis) + '</strong><br>' +
-          '<span style="color:var(--ink-muted); font-size:0.86rem;">' + esc(rep.lokasi) + ' · ' + esc(formatIndoDate(rep.tanggal)) + '</span>' +
+          '<span style="color:var(--ink-muted); font-size:0.86rem;">' + esc(rep.lokasi) + '</span>' +
         '</div>';
 
       if (alreadyGroups.length) {
@@ -6190,7 +6188,7 @@
                   '<div class="csp7-problem-title">' + esc(selectedRep.jenis) + ' · <span aria-hidden="true">📍</span> ' + esc(selectedRep.lokasi) + '</div>' +
                   '<p class="csp7-problem-desc">' + esc(selectedRep.keterangan) + '</p>' +
                   '<div class="csp7-problem-meta">' +
-                    esc(chosenByText) + ' · Pelapor: ' + esc(selectedRep.namaPelapor) + ' · ' + esc(formatIndoDate(selectedRep.tanggal)) +
+                    esc(chosenByText) + ' · Pelapor: ' + esc(selectedRep.namaPelapor) +
                   '</div>' +
                 '</div>'
               : '<div class="csp7-problem-box" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">' +
@@ -8186,7 +8184,6 @@
           '<table class="clean-table">' +
             '<thead>' +
               '<tr>' +
-                '<th>Tanggal</th>' +
                 '<th>Pelapor</th>' +
                 '<th>Lokasi</th>' +
                 '<th>Jenis &amp; Jumlah</th>' +
@@ -8205,7 +8202,6 @@
                   : "";
                 return (
                   '<tr>' +
-                    '<td class="tabular" style="white-space:nowrap;">' + esc(formatIndoDate(r.tanggal)) + '</td>' +
                     '<td>' + esc(r.namaPelapor) + '</td>' +
                     '<td><strong>' + esc(r.lokasi) + '</strong><br><span style="font-size:0.82rem; color:var(--ink-muted);">' + esc(r.keterangan.slice(0, 80)) + (r.keterangan.length > 80 ? "…" : "") + '</span></td>' +
                     '<td class="tabular">' + esc(r.jenis) + '<br><span style="font-size:0.82rem; color:var(--ink-muted);">' + esc(r.jumlah) + ' ' + esc(r.satuan) + '</span></td>' +
@@ -9206,7 +9202,7 @@
             '<li>Dari halaman Beranda, tekan <strong>Pilih Peran ▾</strong> lalu pilih <strong>Masyarakat</strong>.</li>' +
             '<li>Isi nama pelapor dan lokasi di sekolah secara jelas (misalnya kantin atau belakang ruang kelas IX.1).</li>' +
             '<li>Pilih jenis sisa makanan sesuai kondisi di lapangan (<em>Sisa makanan MBG</em> atau <em>Sampah organik lingkungan</em>).</li>' +
-            '<li>Tuliskan keterangan singkat mengenai bau, kondisi wadah, atau adanya campuran sampah plastik. Foto temuan dapat dilampirkan bila tersedia.</li>' +
+            '<li>Tuliskan keterangan singkat mengenai bau, kondisi wadah, atau adanya campuran sampah plastik.</li>' +
             '<li>Tekan <strong>Kirim Laporan</strong>. Laporan langsung tampil secara <em>real-time</em> pada halaman Laporan Masyarakat.</li>' +
           '</ol>' +
           '<h3>B. Melihat dan Menanggapi Aktivitas Murid</h3>' +
