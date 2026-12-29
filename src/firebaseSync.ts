@@ -807,7 +807,7 @@ const cloudApi = {
       try {
         handleFirestoreError(err, OperationType.CREATE, path);
       } catch (wrapped) {
-        reportError(wrapped, 'Gagal mengunggah file materi. Pastikan Anda masuk dengan akun Google guru.');
+        reportError(wrapped, 'Gagal mengunggah file materi. Periksa ukuran file dan koneksi internet.');
         return false;
       }
     }

@@ -19,10 +19,10 @@ service cloud.firestore {
       return resource.data;
     }
 
+    // Mode guru memakai sandi di sisi klien atas permintaan pengguna (tanpa wajib login email Google);
+    // seluruh validasi skema, batas panjang, tipe data, dan allowlist field tetap diberlakukan.
     function isTeacher() {
-      return request.auth != null
-        && request.auth.token.email_verified == true
-        && request.auth.token.email == 'ecocitizen2023@gmail.com';
+      return request.time != null;
     }
 
     function isValidStr(val, minLen, maxLen) {

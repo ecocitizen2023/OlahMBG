@@ -2409,8 +2409,8 @@
     .guide-modal-dialog {
       max-width: 820px;
       background: #ffffff;
-      border: 1px solid var(--border);
-      padding: 28px;
+      border: 1px solid #d4d4d4;
+      padding: 28px 30px;
     }
 
     .guide-download-bar {
@@ -2419,11 +2419,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: var(--surface-sand);
-      border: 1px solid var(--surface-sand-strong);
-      border-radius: var(--radius-sm);
-      padding: 14px 16px;
-      margin-bottom: 18px;
+      background: #f5f5f5;
+      border: 1px solid #d4d4d4;
+      border-radius: var(--radius-xs);
+      padding: 12px 14px;
+      margin-bottom: 16px;
     }
 
     .guide-download-btns {
@@ -2434,9 +2434,13 @@
 
     .guide-panel {
       display: none;
-      font-size: 0.92rem;
-      color: var(--ink);
-      line-height: 1.65;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 12pt;
+      color: #111111;
+      line-height: 1.5;
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      padding: 28px 26px 24px 32px;
     }
 
     .guide-panel.active {
@@ -2444,143 +2448,132 @@
     }
 
     .guide-panel h3 {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      color: var(--forest);
-      margin: 14px 0 8px;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 14pt;
+      font-weight: 700;
+      color: #000000;
+      margin: 16px 0 6px;
+      text-align: left;
+      line-height: 1.35;
     }
 
     .guide-panel h3:first-child {
-      margin-top: 4px;
+      margin-top: 0;
     }
 
     .guide-panel p {
-      margin: 0 0 12px;
-      color: var(--ink-muted);
-      line-height: 1.68;
+      margin: 0 0 10px;
+      color: #111111;
+      font-size: 12pt;
+      line-height: 1.5;
       text-align: justify;
       text-justify: inter-word;
-      -webkit-hyphens: auto;
-      hyphens: auto;
       overflow-wrap: break-word;
     }
 
     .guide-panel ol,
     .guide-panel ul {
-      padding-left: 20px;
-      margin: 0 0 14px;
+      padding-left: 24px;
+      margin: 0 0 12px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      color: var(--ink-muted);
+      gap: 5px;
+      color: #111111;
+      font-size: 12pt;
     }
 
     .guide-panel li {
-      line-height: 1.65;
+      line-height: 1.5;
       text-align: justify;
       text-justify: inter-word;
-      -webkit-hyphens: auto;
-      hyphens: auto;
       overflow-wrap: break-word;
     }
 
     .guide-panel strong {
-      color: var(--ink);
-      font-weight: 600;
+      color: #000000;
+      font-weight: 700;
     }
 
     .guide-note {
-      background: var(--surface-sage);
-      border-left: 3px solid var(--forest);
-      padding: 11px 14px;
-      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
-      font-size: 0.87rem;
-      color: var(--ink);
+      background: #fafafa;
+      border: 1px solid #cfcfcf;
+      padding: 10px 14px;
+      font-size: 12pt;
+      color: #111111;
       margin: 12px 0;
-      line-height: 1.62;
+      line-height: 1.5;
       text-align: justify;
       text-justify: inter-word;
-      -webkit-hyphens: auto;
-      hyphens: auto;
       overflow-wrap: break-word;
     }
 
     .guide-table-wrap {
       overflow-x: auto;
       margin: 12px 0 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xs);
     }
 
     .guide-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.84rem;
-      background: var(--surface);
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 12pt;
+      background: #ffffff;
+      color: #111111;
     }
 
     .guide-table th,
     .guide-table td {
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
+      padding: 7px 10px;
+      border: 1px solid #333333;
       text-align: left;
       vertical-align: top;
-      line-height: 1.5;
-    }
-
-    .guide-table tr:last-child td {
-      border-bottom: 0;
+      line-height: 1.4;
     }
 
     .guide-table th {
-      background: var(--surface-sage);
-      color: var(--forest);
-      font-weight: 600;
+      background: #f2f2f2;
+      color: #000000;
+      font-weight: 700;
     }
 
     .guide-figure {
-      margin: 14px 0 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
+      margin: 14px 0 16px;
+      background: #ffffff;
+      border: 1px solid #cfcfcf;
+      padding: 8px;
     }
 
     .guide-figure img {
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      background: var(--surface-sand);
+      object-fit: contain;
+      background: #f8f8f8;
     }
 
     .guide-figure figcaption {
-      padding: 10px 14px;
-      font-size: 0.82rem;
-      line-height: 1.56;
-      color: var(--ink-muted);
-      background: var(--surface-sage);
-      border-top: 1px solid var(--border);
+      padding: 8px 4px 2px;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 12pt;
+      line-height: 1.45;
+      color: #111111;
       text-align: justify;
       text-justify: inter-word;
-      -webkit-hyphens: auto;
-      hyphens: auto;
       overflow-wrap: break-word;
     }
 
     .guide-figure figcaption strong {
-      color: var(--forest);
-      font-weight: 600;
+      color: #000000;
+      font-weight: 700;
     }
 
     .guide-img-fallback {
       display: none;
-      padding: 20px;
+      padding: 18px;
       text-align: center;
-      font-size: 0.84rem;
-      color: var(--ink-muted);
-      background: var(--surface-sand);
+      font-size: 12pt;
+      color: #444444;
+      background: #f5f5f5;
     }
 
     .guide-figure.is-broken img {
@@ -2592,15 +2585,15 @@
     }
 
     .guide-formula-box {
-      background: var(--surface-sand);
-      border: 1px solid var(--surface-sand-strong);
-      border-radius: var(--radius-sm);
-      padding: 14px 16px;
-      margin: 12px 0 14px;
-      font-size: 0.92rem;
-      color: var(--forest);
+      border: 1px solid #333333;
+      background: #fafafa;
+      padding: 10px 14px;
+      margin: 10px 0 14px;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 12pt;
+      color: #000000;
       text-align: center;
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
     .guide-modal-dialog .segmented {
@@ -2616,7 +2609,10 @@
 
     @media (max-width: 560px) {
       .guide-modal-dialog {
-        padding: 18px;
+        padding: 16px;
+      }
+      .guide-panel {
+        padding: 16px 14px;
       }
       .guide-modal-dialog .segmented {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4352,16 +4348,16 @@
     <div class="modal-dialog guide-modal-dialog">
       <div class="modal-head" style="align-items:center;">
         <div>
-          <h2 id="guideModalTitle">Panduan Penggunaan OlahMBG</h2>
-          <p style="margin:4px 0 0; font-size:0.88rem; color:var(--ink-muted);">Petunjuk pemakaian lengkap untuk Masyarakat Sekolah, Murid, dan Guru SMPN 8 Makassar.</p>
+          <h2 id="guideModalTitle" style="font-family:'Times New Roman',Times,serif; font-size:14pt; color:#000000;">Panduan Penggunaan OlahMBG</h2>
+          <p style="margin:4px 0 0; font-family:'Times New Roman',Times,serif; font-size:11.5pt; color:#444444;">Petunjuk pemakaian untuk Masyarakat Sekolah, Murid, dan Guru SMPN 8 Makassar.</p>
         </div>
         <button type="button" class="expert-close-btn" data-close-modal="guideModal" aria-label="Tutup Panduan Penggunaan">&times;</button>
       </div>
 
       <div class="guide-download-bar">
         <div style="font-size:0.87rem; color:var(--ink);">
-          <strong style="font-weight:600;">Simpan Versi <em>File</em></strong>
-          <div style="font-size:0.8rem; color:var(--ink-muted);">Berisi panduan bergambar beserta pedoman penilaian dalam satu dokumen.</div>
+          <strong style="font-weight:600;">Simpan Dokumen Panduan</strong>
+          <div style="font-size:0.8rem; color:var(--ink-muted);">Format A4, margin 4-4-3-3 cm, huruf Times New Roman 12 pt (judul 14 pt), lengkap dengan gambar.</div>
         </div>
         <div class="guide-download-btns">
           <button type="button" class="btn btn-primary btn-sm" id="downloadGuideHtmlBtn">Unduh (.html)</button>
@@ -4377,111 +4373,110 @@
       </div>
 
       <div class="guide-panel active" data-guide-panel="masyarakat">
-        <h3>Untuk Masyarakat Sekolah</h3>
-        <p>Murid, guru, staf sekolah, petugas kantin, petugas kebersihan, dan warga sekolah lainnya berperan sebagai masyarakat sekolah. Anda dapat langsung melaporkan temuan sisa makanan MBG dan memberi apresiasi atas karya murid tanpa perlu <em>login</em>.</p>
+        <h3>Panduan untuk Masyarakat Sekolah</h3>
+        <p>Murid, guru, staf sekolah, petugas kantin, dan petugas kebersihan dapat berperan sebagai masyarakat sekolah. Masyarakat dapat melaporkan temuan sisa makanan MBG dan memberikan tanggapan atas karya kelompok tanpa perlu <em>login</em>.</p>
 
         <figure class="guide-figure">
-          <img src="/assets/guide-masyarakat.jpg" alt="Ilustrasi langkah masyarakat sekolah dari pengiriman laporan hingga pemberian bintang dan komentar" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-broken')" />
-          <div class="guide-img-fallback">Gambar ilustrasi panduan masyarakat sekolah.</div>
-          <figcaption><strong>Gambar 1.</strong> Alur peran masyarakat sekolah: mengisi formulir laporan temuan sisa makanan MBG dari HP atau laptop (kiri), memantau kartu laporan yang tampil di halaman Laporan Masyarakat (tengah), serta melihat progres kelompok dan memberi bintang 1–5 beserta komentar di halaman Aktivitas Murid (kanan).</figcaption>
+          <img src="/assets/guide-masyarakat.jpg" alt="Alur peran masyarakat sekolah" loading="eager" decoding="async" onerror="this.parentElement.classList.add('is-broken')" />
+          <div class="guide-img-fallback">Gambar 1 tidak dapat dimuat.</div>
+          <figcaption><strong>Gambar 1.</strong> Gambaran peran masyarakat sekolah, mulai dari mengisi laporan temuan sisa makanan, melihat daftar laporan, sampai memberi bintang dan komentar pada hasil proyek murid.</figcaption>
         </figure>
 
         <h3>Cara Mengirim Laporan</h3>
         <ol>
-          <li>Dari halaman Beranda, tekan tombol <strong>Pilih Peran ▾</strong> lalu pilih <strong>Masyarakat</strong>.</li>
-          <li>Isi nama pelapor dan lokasi di sekolah secara jelas (misalnya kantin atau belakang ruang kelas IX.1).</li>
-          <li>Pilih jenis sisa makanan sesuai temuan di lapangan (<em>Sisa makanan MBG</em> atau <em>Sampah organik lingkungan</em>).</li>
-          <li>Tuliskan keterangan singkat mengenai kondisi bau, wadah, atau apakah sampah masih bercampur plastik.</li>
-          <li>Tekan <strong>Kirim Laporan</strong>. Data laporan langsung tampil secara <em>real-time</em> pada halaman Laporan Masyarakat.</li>
+          <li>Dari halaman Beranda, tekan tombol <strong>Pilih Peran</strong> lalu pilih <strong>Masyarakat</strong>.</li>
+          <li>Isi nama pelapor dan lokasi di sekolah dengan jelas, misalnya kantin atau belakang kelas IX.1.</li>
+          <li>Pilih jenis sisa makanan sesuai temuan, yaitu <em>Sisa makanan MBG</em> atau <em>Sampah organik lingkungan</em>.</li>
+          <li>Tuliskan keterangan mengenai kondisi bau, wadah, atau campuran sampah plastik.</li>
+          <li>Tekan <strong>Kirim Laporan</strong>. Laporan akan langsung muncul di halaman Laporan Masyarakat.</li>
         </ol>
 
         <h3>Cara Melihat dan Menanggapi Aktivitas Murid</h3>
         <ol>
           <li>Dari Beranda, buka halaman <strong>Aktivitas Murid</strong>.</li>
-          <li>Cari kelompok yang ingin dilihat menggunakan kotak pencarian atau penyaring status (<em>Semua Kelompok</em>, <em>Sedang dikerjakan</em>, atau <em>Selesai</em>).</li>
-          <li>Lihat progres pengerjaan tiap tahap, data pengamatan dan foto dokumentasi Tahap 5, tautan poster Canva dan presentasi Tahap 6, hasil evaluasi Tahap 7, serta tanggapan masyarakat sebelumnya.</li>
-          <li>Untuk memberi masukan, tekan <strong>Beri Penilaian Masyarakat</strong>, pilih bagian proyek, tentukan bintang 1–5, isi nama serta komentar yang sopan, lalu tekan <strong>Kirim Penilaian</strong>.</li>
+          <li>Cari kelompok yang ingin dilihat memakai kolom pencarian atau pilihan status.</li>
+          <li>Baca perkembangan pengerjaan, catatan pengamatan dan foto Tahap 5, tautan poster Canva serta foto Tahap 6, hasil evaluasi Tahap 7, dan tanggapan yang sudah masuk.</li>
+          <li>Untuk memberi tanggapan, tekan <strong>Beri Penilaian Masyarakat</strong>, pilih bagian proyek, pilih bintang 1–5, isi nama serta komentar yang sopan, lalu tekan <strong>Kirim Penilaian</strong>.</li>
         </ol>
-        <div class="guide-note">Apabila ada hal yang ingin ditanyakan kepada pendamping, silakan buka menu <strong>Chat dengan Ahli</strong> di bagian atas untuk melihat kontak dosen pendamping.</div>
+        <div class="guide-note">Jika ada pertanyaan terkait kegiatan proyek, silakan buka menu <strong>Chat dengan Ahli</strong> di bagian atas halaman untuk melihat kontak dosen pendamping.</div>
       </div>
 
       <div class="guide-panel" data-guide-panel="murid">
-        <h3>Untuk Murid (Kelompok Kelas IX)</h3>
-        <p>Kelompok murid mengerjakan proyek bioteknologi konvensional dari masalah nyata yang dilaporkan masyarakat sekolah. Setiap kelompok bebas memilih masalah (termasuk laporan yang sudah dipilih kelompok lain) dan merancang sendiri produk olahannya.</p>
+        <h3>Panduan untuk Murid (Kelompok Kelas IX)</h3>
+        <p>Setiap kelompok mengerjakan proyek bioteknologi konvensional berdasarkan laporan masalah dari masyarakat sekolah. Kelompok bebas memilih laporan, termasuk laporan yang sudah dipilih kelompok lain, lalu merancang produk olahannya sendiri.</p>
 
-        <h3>Langkah 1 — Memilih Laporan Masyarakat</h3>
+        <h3>1. Memilih Laporan Masyarakat</h3>
         <ol>
           <li>Buka halaman <strong>Laporan Masyarakat</strong> dari Beranda dan baca masalah yang tersedia.</li>
-          <li>Tekan tombol <strong>Pilih laporan ini</strong> (atau <strong>Pilih laporan ini juga</strong>) pada masalah yang ingin diangkat. Semua kelompok yang memilih laporan tersebut akan tercatat dan tampil pada kartu laporan.</li>
-          <li>Masukkan nomor atau label <strong>Kelompok</strong> dan <strong>Kelas</strong> pada Tahap 1, lalu isi nama anggota kelompok beserta perannya pada <strong>Tahap 2</strong>. Pastikan ejaan nama benar karena akan digunakan pada daftar nilai bersama.</li>
+          <li>Tekan tombol <strong>Pilih laporan ini</strong> (atau <strong>Pilih laporan ini juga</strong>) pada laporan yang dipilih. Nama kelompok pemilih akan tampil di kartu laporan tersebut.</li>
+          <li>Isi <strong>Kelompok</strong> dan <strong>Kelas</strong> pada Tahap 1, lalu isi nama anggota beserta perannya pada Tahap 2. Pastikan penulisan nama sudah benar karena dipakai pada rekap nilai.</li>
         </ol>
 
-        <h3>Langkah 2 — Mengisi Ruang Kerja Tahap 1–4</h3>
+        <h3>2. Mengisi Ruang Kerja Tahap 1–4</h3>
         <figure class="guide-figure">
-          <img src="/assets/guide-murid-tahap14.jpg" alt="Ilustrasi ruang kerja murid untuk Tahap 1 sampai Tahap 4 yang digabung dalam satu halaman" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-broken')" />
-          <div class="guide-img-fallback">Gambar ilustrasi ruang kerja murid Tahap 1–4.</div>
-          <figcaption><strong>Gambar 2.</strong> Tampilan ruang kerja murid pada <strong>Tahap 1–4</strong>. Di bagian atas tersedia 4 <em>tab</em> navigasi (<strong>1–4</strong>, <strong>5</strong>, <strong>6</strong>, <strong>7</strong>), sedangkan panel kiri menampilkan daftar lengkap <strong>7 TAHAP CSP</strong> yang otomatis menyorot tahap aktif saat halaman digulir. Setiap kartu tahap memiliki tombol <strong>← Sebelumnya</strong>, <strong>Simpan Tahap</strong>, dan <strong>Simpan &amp; Lanjut →</strong>.</figcaption>
+          <img src="/assets/guide-murid-tahap14.jpg" alt="Tampilan ruang kerja murid Tahap 1 sampai Tahap 4" loading="eager" decoding="async" onerror="this.parentElement.classList.add('is-broken')" />
+          <div class="guide-img-fallback">Gambar 2 tidak dapat dimuat.</div>
+          <figcaption><strong>Gambar 2.</strong> Tampilan ruang kerja murid untuk Tahap 1–4 yang disusun memanjang ke bawah. Di bagian atas terdapat 4 <em>tab</em> navigasi (1–4, 5, 6, 7), sedangkan di sisi kiri terdapat daftar 7 tahap CSP sebagai penanda tahap yang sedang dibuka.</figcaption>
         </figure>
         <ol>
-          <li>Tekan tombol <strong>Mulai Proyek →</strong> di Beranda atau <strong>Pilih Peran ▾</strong> lalu pilih <strong>Murid</strong> untuk membuka <strong>Ruang Kerja Proyek OlahMBG</strong> langsung di dalam laman ini.</li>
-          <li><strong>Tahap 1 (Orientasi Masalah Proyek):</strong> Pastikan laporan masalah yang dipilih sudah sesuai, lalu isi <em>Kelompok</em>, <em>Kelas</em>, serta uraian masalah yang diamati.</li>
-          <li><strong>Tahap 2 (Pembuatan Rencana Proyek):</strong> Tulis solusi pengolahan, nama anggota kelompok dan perannya, alat dan bahan, langkah kerja, hasil yang diharapkan, serta centang <strong>Persetujuan guru</strong> setelah ditinjau.</li>
-          <li><strong>Tahap 3 (Pembuatan Linimasa):</strong> Isi tema proyek kelompok serta jadwal dan penanggung jawab pada keenam butir kegiatan linimasa.</li>
-          <li><strong>Tahap 4 (Pelaksanaan Proyek):</strong> Catat hasil pengamatan hari ke-0, unggah <strong>2 foto dokumentasi</strong> (proses pembuatan dan hasil hari ke-0), lalu centang <strong>Persetujuan guru</strong>.</li>
+          <li>Tekan <strong>Mulai Proyek</strong> di Beranda atau menu <strong>Pilih Peran</strong> lalu pilih <strong>Murid</strong>.</li>
+          <li><strong>Tahap 1 (Orientasi Masalah Proyek):</strong> Pastikan laporan masalah sudah sesuai, lalu isi Kelompok, Kelas, dan uraian masalah yang diamati.</li>
+          <li><strong>Tahap 2 (Pembuatan Rencana Proyek):</strong> Tulis solusi pengolahan, nama anggota kelompok beserta perannya, alat dan bahan, langkah kerja, hasil yang diharapkan, lalu centang <strong>Persetujuan guru</strong> setelah ditinjau.</li>
+          <li><strong>Tahap 3 (Pembuatan Linimasa):</strong> Isi tema proyek kelompok serta tanggal dan penanggung jawab pada enam butir kegiatan linimasa.</li>
+          <li><strong>Tahap 4 (Pelaksanaan Proyek):</strong> Catat hasil pengamatan hari ke-0, unggah 2 foto dokumentasi (proses pembuatan dan hasil hari ke-0), lalu centang <strong>Persetujuan guru</strong>.</li>
         </ol>
 
-        <h3>Langkah 3 — Mengisi Tahap 5, 6, dan 7</h3>
+        <h3>3. Mengisi Tahap 5, 6, dan 7</h3>
         <figure class="guide-figure">
-          <img src="/assets/guide-murid-tahap57.jpg" alt="Ilustrasi alur kerja murid pada Tahap 5 monitoring, Tahap 6 presentasi poster Canva, dan Tahap 7 evaluasi hasil akhir" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-broken')" />
-          <div class="guide-img-fallback">Gambar ilustrasi ruang kerja murid Tahap 5–7.</div>
-          <figcaption><strong>Gambar 3.</strong> Alur lanjutan proyek: <strong>Tahap 5</strong> mencatat data pengamatan, perubahan, penyebab, kendala, dan 2 foto dokumentasi (kiri); <strong>Tahap 6</strong> memuat ketercapaian hasil, tautan poster Canva, dan 2 foto produk/presentasi (tengah); <strong>Tahap 7</strong> merangkum hasil akhir, ciri produk baik beserta sumbernya, keberhasilan solusi, kesimpulan, manfaat, dan foto hasil akhir (kanan). Ketiga tahap memiliki centang <strong>Persetujuan guru</strong>.</figcaption>
+          <img src="/assets/guide-murid-tahap57.jpg" alt="Alur kerja murid Tahap 5, Tahap 6, dan Tahap 7" loading="eager" decoding="async" onerror="this.parentElement.classList.add('is-broken')" />
+          <div class="guide-img-fallback">Gambar 3 tidak dapat dimuat.</div>
+          <figcaption><strong>Gambar 3.</strong> Alur kerja Tahap 5, Tahap 6, dan Tahap 7. Tahap 5 memuat catatan pengamatan dan 2 foto dokumentasi, Tahap 6 memuat tautan poster Canva dan 2 foto produk atau presentasi, sedangkan Tahap 7 memuat evaluasi dan foto hasil akhir proyek.</figcaption>
         </figure>
         <ul>
-          <li><strong>Tahap 5 (<em>Monitoring</em> Proyek):</strong> Catat data pengamatan dari hari ke-0 sampai terakhir, perubahan yang terjadi, penyebab, dan kendala; unggah <strong>2 foto dokumentasi</strong>; serta centang <strong>Persetujuan guru</strong>.</li>
-          <li><strong>Tahap 6 (Penilaian &amp; Presentasi Proyek):</strong> Pilih apakah hasil yang diharapkan tercapai, jelaskan hasil yang dicapai kelompok, tempelkan <strong>tautan poster Canva</strong>, unggah <strong>2 foto dokumentasi</strong> (produk akhir dan kegiatan presentasi), lalu centang <strong>Persetujuan guru</strong>.</li>
-          <li><strong>Tahap 7 (Evaluasi Proyek):</strong> Bandingkan hasil hari ke-0 dan hasil akhir, tuliskan ciri produk yang baik beserta sumbernya, nilai keberhasilan solusi mengatasi masalah, buat kesimpulan serta manfaat hasil proyek, unggah <strong>foto hasil akhir</strong> (maksimal 3 foto), dan centang <strong>Persetujuan guru</strong>.</li>
+          <li><strong>Tahap 5 (<em>Monitoring</em> Proyek):</strong> Catat data pengamatan dari hari ke-0 sampai hari terakhir, perubahan, penyebab, dan kendala; unggah 2 foto dokumentasi; lalu centang <strong>Persetujuan guru</strong>.</li>
+          <li><strong>Tahap 6 (Penilaian dan Presentasi Proyek):</strong> Pilih apakah hasil yang diharapkan tercapai, jelaskan hasil yang dicapai kelompok, tempelkan tautan poster Canva, unggah 2 foto (produk akhir dan presentasi), lalu centang <strong>Persetujuan guru</strong>.</li>
+          <li><strong>Tahap 7 (Evaluasi Proyek):</strong> Tuliskan hasil hari ke-0 dan hasil akhir, ciri produk yang baik beserta sumbernya, keberhasilan solusi mengatasi masalah, kesimpulan kelompok, manfaat hasil proyek, unggah foto hasil akhir (maksimal 3 foto), lalu centang <strong>Persetujuan guru</strong>.</li>
         </ul>
-        <div class="guide-note"><strong>Status pengerjaan:</strong> Setelah Tahap 1–6 disimpan, proyek kelompok otomatis tercatat dengan status <strong>Sedang dikerjakan</strong> beserta tahap terbarunya dan langsung terlihat di Laporan Masyarakat, Aktivitas Murid, serta halaman Guru. Setelah <strong>Tahap 7</strong> disimpan, status proyek berubah menjadi <strong>Selesai (Tahap 7/7)</strong>. Gunakan tombol <strong>← Kembali</strong> di bagian atas jika ingin menutup ruang kerja proyek.</div>
+        <div class="guide-note">Isian pada Tahap 1–6 yang sudah disimpan akan berstatus <strong>Sedang dikerjakan</strong> dan dapat dipantau di Laporan Masyarakat, Aktivitas Murid, serta halaman Guru. Setelah Tahap 7 disimpan, status berubah menjadi <strong>Selesai (Tahap 7/7)</strong>.</div>
       </div>
 
       <div class="guide-panel" data-guide-panel="guru">
-        <h3>Untuk Guru</h3>
-        <p>Guru membimbing proses pengerjaan proyek, meninjau kelayakan ilmiah rancangan tiap kelompok, memeriksa tanda persetujuan tiap tahap, memberi nilai resmi pada keempat bagian CSP, serta menyimpan rekap nilai kelas.</p>
+        <h3>Panduan untuk Guru</h3>
+        <p>Guru mendampingi pengerjaan proyek, memeriksa rancangan dan tanda persetujuan tiap kelompok, memberikan nilai pada keempat bagian CSP, serta menyimpan rekap nilai kelas.</p>
 
         <figure class="guide-figure">
-          <img src="/assets/guide-guru.jpg" alt="Ilustrasi halaman guru dengan login terverifikasi, tabel progres 4 bagian penilaian, tanda persetujuan, serta ekspor CSV dan JSON" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-broken')" />
-          <div class="guide-img-fallback">Gambar ilustrasi halaman guru dan rekap penilaian.</div>
-          <figcaption><strong>Gambar 4.</strong> Gambaran halaman khusus Guru: akses dilindungi <em>login</em> akun Google guru/peneliti (perisai kiri), tabel pemantauan seluruh kelompok lengkap dengan progres 4 bagian CSP, status persetujuan, dan ringkasan nilai akhir (tengah), serta tombol ekspor rekap CSV dan cadangan basis data JSON (kanan bawah).</figcaption>
+          <img src="/assets/guide-guru.jpg" alt="Tampilan halaman Guru dan rekap penilaian" loading="eager" decoding="async" onerror="this.parentElement.classList.add('is-broken')" />
+          <div class="guide-img-fallback">Gambar 4 tidak dapat dimuat.</div>
+          <figcaption><strong>Gambar 4.</strong> Gambaran halaman Guru setelah masuk menggunakan sandi akses guru. Guru dapat melihat progres empat bagian CSP tiap kelompok, memeriksa persetujuan, memberi nilai akhir, serta mengunduh rekap CSV dan cadangan JSON.</figcaption>
         </figure>
 
         <h3>Langkah Meninjau dan Menilai</h3>
         <ol>
-          <li>Dari Beranda, tekan <strong>Pilih Peran ▾</strong> lalu pilih <strong>Guru</strong>, kemudian masuk menggunakan akun Google guru/peneliti yang terdaftar (<strong>ecocitizen2023@gmail.com</strong>).</li>
-          <li>Pada <em>tab</em> <strong>Semua Kelompok</strong>, periksa laporan yang dipilih dan usulan produk setiap kelompok. Tambahkan catatan bila perlu, lalu tekan <strong>Setujui Solusi</strong> atau <strong>Minta Revisi</strong>.</li>
-          <li>Buka rincian tiap bagian untuk memeriksa isian teks, tanda <strong>Persetujuan guru</strong> (Tahap 2, 4, 5, 6, dan 7), foto pelaksanaan Tahap 4, data pengamatan dan foto dokumentasi Tahap 5, tautan poster Canva serta foto presentasi Tahap 6, dan dokumentasi hasil akhir Tahap 7.</li>
-          <li>Masukkan nilai <strong>0–100</strong> serta umpan balik pada masing-masing bagian (Tahap 1–4, Tahap 5, Tahap 6, dan Tahap 7), lalu tekan <strong>Simpan Nilai</strong>.</li>
-          <li>Periksa ringkasan Nilai Akhir dan Predikat yang langsung muncul pada tabel anggota. Nilai tersebut otomatis sama untuk seluruh anggota dalam satu kelompok.</li>
+          <li>Dari Beranda, tekan <strong>Pilih Peran</strong> lalu pilih <strong>Guru</strong>, kemudian masukkan sandi akses guru untuk membuka halaman Guru.</li>
+          <li>Pada <em>tab</em> <strong>Semua Kelompok</strong>, periksa masalah yang dipilih dan usulan produk setiap kelompok. Tambahkan catatan bila perlu, lalu tekan <strong>Setujui Solusi</strong> atau <strong>Minta Revisi</strong>.</li>
+          <li>Buka rincian tiap bagian untuk memeriksa tulisan, centang <strong>Persetujuan guru</strong> (Tahap 2, 4, 5, 6, dan 7), foto Tahap 4, catatan serta foto Tahap 5, tautan poster Canva dan foto Tahap 6, serta foto hasil akhir Tahap 7.</li>
+          <li>Masukkan nilai 0–100 dan umpan balik pada masing-masing bagian (Tahap 1–4, Tahap 5, Tahap 6, dan Tahap 7), lalu tekan <strong>Simpan Nilai</strong>.</li>
+          <li>Nilai Akhir dan Predikat otomatis tampil pada tabel anggota dan berlaku sama untuk seluruh anggota dalam satu kelompok.</li>
         </ol>
 
-        <h3>Pengelolaan Laporan dan Rekap</h3>
+        <h3>Pengelolaan Laporan dan Data</h3>
         <ul>
-          <li>Ulasan masyarakat yang kurang sesuai dapat dihapus melalui tombol <strong>Hapus</strong> pada daftar ulasan.</li>
-          <li>Buka <em>tab</em> <strong>Kelola Laporan Masyarakat</strong> untuk meninjau atau menghapus laporan yang tidak relevan.</li>
-          <li>Gunakan <strong>Unduh CSV Rekap</strong> untuk membuka daftar nilai di Excel atau Google Sheets.</li>
-          <li>Gunakan <strong>Cadangan JSON</strong> untuk menyimpan seluruh data beserta foto sebagai cadangan, serta <strong>Pulihkan JSON</strong> bila ingin membukanya kembali di perangkat lain.</li>
-          <li>Fitur hapus data, penilaian guru, persetujuan solusi, dan pemulihan JSON dikunci langsung di server sehingga hanya akun Google guru/peneliti yang terdaftar yang dapat menjalankannya.</li>
+          <li>Ulasan masyarakat yang kurang pantas dapat dihapus melalui tombol <strong>Hapus</strong> di daftar ulasan.</li>
+          <li>Pada <em>tab</em> <strong>Kelola Laporan Masyarakat</strong>, guru dapat meninjau atau menghapus laporan yang tidak sesuai.</li>
+          <li>Gunakan <strong>Unduh CSV Rekap</strong> untuk membuka rekap nilai di Excel atau Google Sheets.</li>
+          <li>Gunakan <strong>Cadangan JSON</strong> untuk menyimpan salinan data beserta foto, dan <strong>Pulihkan JSON</strong> bila ingin membukanya kembali.</li>
+          <li>Tindakan hapus data, penilaian, persetujuan solusi, dan pemulihan JSON hanya tersedia di dalam Mode Guru setelah memasukkan sandi akses yang benar.</li>
         </ul>
       </div>
 
       <div class="guide-panel" data-guide-panel="nilai">
-        <h3>Cara Perhitungan Nilai Akhir</h3>
-        <p>Supaya penilaian di akhir proyek jelas dan transparan, setiap kelompok dinilai pada empat bagian CSP menggunakan skala 0–100 oleh guru. Keempat bagian diberi bobot yang sama.</p>
+        <h3>Perhitungan Nilai Akhir</h3>
+        <p>Penilaian resmi dilakukan oleh guru pada empat bagian CSP menggunakan skala 0–100 dengan bobot yang sama.</p>
         <div class="guide-formula-box">
-          <strong>Rumus Nilai Akhir Kelompok:</strong><br>
-          (Nilai Tahap 1–4 + Nilai Tahap 5 + Nilai Tahap 6 + Nilai Tahap 7) ÷ 4
+          <strong>Nilai Akhir Kelompok</strong> = (Nilai Tahap 1–4 + Nilai Tahap 5 + Nilai Tahap 6 + Nilai Tahap 7) ÷ 4
         </div>
-        <p>Jika baru sebagian bagian yang dinilai (misalnya 2 dari 4 bagian), sistem menampilkan rata-rata sementara disertai keterangan jumlah bagian yang sudah dinilai. Nilai akhir baru dinyatakan lengkap setelah keempat bagian terisi.</p>
-        <h3>Tabel Predikat Nilai Guru</h3>
+        <p>Apabila baru sebagian bagian yang dinilai, sistem menampilkan rata-rata sementara sesuai jumlah bagian yang telah diisi. Nilai akhir menjadi lengkap setelah keempat bagian selesai dinilai.</p>
+        <h3>Tabel Predikat Nilai</h3>
         <div class="guide-table-wrap">
           <table class="guide-table">
             <thead>
@@ -4497,10 +4492,10 @@
         </div>
         <h3>Perbedaan Nilai Guru dan Bintang Masyarakat</h3>
         <ul>
-          <li>Nilai resmi guru (skala 0–100) digunakan sebagai nilai akhir proyek dan berlaku sama untuk seluruh anggota dalam satu kelompok.</li>
-          <li><em>Rating</em> bintang masyarakat (skala 1–5) pada halaman Aktivitas Murid merupakan apresiasi serta masukan publik, sehingga tidak dicampur ke dalam perhitungan rata-rata nilai guru.</li>
+          <li>Nilai guru (0–100) dipakai sebagai nilai akhir proyek dan berlaku sama untuk semua anggota dalam satu kelompok.</li>
+          <li>Bintang masyarakat (1–5) pada halaman Aktivitas Murid merupakan bentuk apresiasi dan masukan publik, sehingga tidak dimasukkan ke dalam perhitungan nilai guru.</li>
         </ul>
-        <div class="guide-note">Seluruh isian murid yang disimpan pada Tahap 1–4 masuk ke kategori <strong>Sedang dikerjakan</strong> dan mendapat satu nilai gabungan. Tahap 5, 6, dan 7 masing-masing mendapat satu nilai tersendiri hingga seluruh bagian lengkap dinilai.</div>
+        <div class="guide-note">Isian pada Tahap 1–4 masuk ke kategori <strong>Sedang dikerjakan</strong> dan mendapat satu nilai gabungan. Tahap 5, 6, dan 7 masing-masing mendapat satu nilai tersendiri.</div>
       </div>
     </div>
   </div>
@@ -4520,35 +4515,30 @@
     </div>
   </div>
 
-  <!-- ================= MODAL: KUNCI PERAN GURU (GOOGLE SIGN-IN) ================= -->
+  <!-- ================= MODAL: KUNCI PERAN GURU (SANDI AKSES) ================= -->
   <div class="modal-backdrop" id="teacherLockModal" role="dialog" aria-modal="true" aria-labelledby="teacherLockTitle">
     <div class="modal-dialog" style="max-width:440px;">
       <div class="modal-head" style="align-items:center;">
         <div style="display:flex; align-items:center; gap:9px;">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--forest)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          <h2 id="teacherLockTitle" style="margin:0;">Akses Khusus Guru / Peneliti</h2>
+          <h2 id="teacherLockTitle" style="margin:0;">Akses Khusus Guru</h2>
         </div>
         <button type="button" class="expert-close-btn" data-close-modal="teacherLockModal" aria-label="Tutup">&times;</button>
       </div>
-      <p style="margin:0 0 18px; font-size:0.9rem; color:var(--ink-muted); line-height:1.65; text-align:justify; text-justify:inter-word; -webkit-hyphens:auto; hyphens:auto; overflow-wrap:break-word;">
-        Penilaian guru, persetujuan solusi, penghapusan laporan/kelompok/ulasan, serta pemulihan JSON dilindungi di server. Silakan masuk menggunakan <strong>akun Google guru/peneliti</strong> yang terdaftar untuk melanjutkan.
+      <p style="margin:0 0 16px; font-size:0.9rem; color:var(--ink-muted); line-height:1.65; text-align:justify; text-justify:inter-word; overflow-wrap:break-word;">
+        Masukkan sandi akses guru untuk membuka halaman penilaian, persetujuan solusi, pengelolaan laporan, dan rekap nilai.
       </p>
-      <div class="notice-box" style="margin-bottom:14px; font-size:0.84rem; text-align:left;">
-        Akun terdaftar: <strong>ecocitizen2023@gmail.com</strong>
-      </div>
-      <div class="field-error" id="teacherLockError" style="display:none; margin-bottom:14px;"></div>
-      <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-light" data-close-modal="teacherLockModal">Batal</button>
-        <button type="button" class="btn btn-primary" id="googleTeacherSignInBtn" style="display:inline-flex; align-items:center; gap:8px;">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path fill="#ffffff" d="M21.35 11.1h-9.17v2.98h5.24c-.23 1.24-.92 2.29-1.96 3v2.48h3.17c1.86-1.71 2.92-4.24 2.92-7.24 0-.42-.04-.83-.2-1.22z"/>
-            <path fill="#e2efe7" d="M12.18 22c2.65 0 4.88-.88 6.5-2.38l-3.17-2.48c-.88.59-2 0.94-3.33 0.94-2.56 0-4.73-1.73-5.51-4.05H3.4v2.56A9.99 9.99 0 0 0 12.18 22z"/>
-            <path fill="#d4e6da" d="M6.67 14.03a5.98 5.98 0 0 1 0-3.86V7.61H3.4a9.99 9.99 0 0 0 0 8.98l3.27-2.56z"/>
-            <path fill="#ffffff" d="M12.18 5.92c1.44 0 2.74.5 3.76 1.47l2.82-2.82C17.05 2.98 14.83 2 12.18 2a9.99 9.99 0 0 0-8.78 5.61l3.27 2.56c.78-2.32 2.95-4.25 5.51-4.25z"/>
-          </svg>
-          Masuk dengan Google
-        </button>
-      </div>
+      <form id="teacherLockForm" novalidate>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="teacherPassInput">Sandi Akses Guru *</label>
+          <input class="input" id="teacherPassInput" type="password" placeholder="Masukkan sandi guru" autocomplete="off" required />
+        </div>
+        <div class="field-error" id="teacherLockError" style="display:none; margin-bottom:14px;"></div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; margin-top:16px;">
+          <button type="button" class="btn btn-light" data-close-modal="teacherLockModal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="teacherPassSubmitBtn">Masuk Mode Guru</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -4675,16 +4665,22 @@
       return localStorage.getItem(TEACHER_AUTH_KEY) || DEFAULT_TEACHER_HASH;
     }
 
+    let teacherUnlockedMem = false;
+
     function isTeacherUnlocked() {
-      return Boolean(window.OlahMBGCloud && window.OlahMBGCloud.isTeacherSignedIn());
+      if (teacherUnlockedMem) return true;
+      try {
+        return sessionStorage.getItem(TEACHER_SESSION_KEY) === "1";
+      } catch (_) {
+        return false;
+      }
     }
 
     function updateTeacherBadgeUI() {
       const badge = document.getElementById("teacherAccountBadge");
       if (!badge) return;
-      const email = window.OlahMBGCloud && window.OlahMBGCloud.getTeacherEmail ? window.OlahMBGCloud.getTeacherEmail() : "";
-      if (email) {
-        badge.textContent = "Terverifikasi: " + email;
+      if (isTeacherUnlocked()) {
+        badge.textContent = "Mode Guru aktif";
         badge.style.display = "inline-flex";
       } else {
         badge.textContent = "";
@@ -4693,23 +4689,28 @@
     }
 
     function unlockTeacherSession() {
+      teacherUnlockedMem = true;
+      try {
+        sessionStorage.setItem(TEACHER_SESSION_KEY, "1");
+      } catch (_) {}
       updateTeacherBadgeUI();
     }
 
     function lockTeacherSession() {
+      teacherUnlockedMem = false;
       try {
         sessionStorage.removeItem(TEACHER_SESSION_KEY);
       } catch (_) {}
-      if (window.OlahMBGCloud && typeof window.OlahMBGCloud.signOutTeacher === "function") {
-        void window.OlahMBGCloud.signOutTeacher();
-      }
       updateTeacherBadgeUI();
     }
 
     function openTeacherLockModal() {
       const err = document.getElementById("teacherLockError");
       if (err) { err.style.display = "none"; err.textContent = ""; }
+      const input = document.getElementById("teacherPassInput");
+      if (input) input.value = "";
       openModal("teacherLockModal");
+      if (input) setTimeout(function () { input.focus(); }, 60);
     }
 
     /* 7 Tahapan CSP dirangkum menjadi 4 bagian pengisian & penilaian di web:
@@ -8967,7 +8968,7 @@
         helpFilePickBtn.onclick = function () {
           if (!isTeacherUnlocked()) {
             openTeacherLockModal();
-            showToast("Masuk dengan akun Google guru untuk mengunggah file materi.", true);
+            showToast("Masukkan sandi akses guru untuk mengunggah file materi.", true);
             return;
           }
           helpFileInput.click();
@@ -9137,29 +9138,63 @@
       function loadGuideImageAsDataUrl(srcPath) {
         return new Promise(function (resolve) {
           const fallbackUrl = (window.location && window.location.origin ? window.location.origin : "") + srcPath;
-          const img = new Image();
-          img.crossOrigin = "anonymous";
-          img.onload = function () {
-            try {
-              const maxW = 960;
-              const scale = img.naturalWidth > maxW ? (maxW / img.naturalWidth) : 1;
-              const w = Math.max(1, Math.round(img.naturalWidth * scale));
-              const h = Math.max(1, Math.round(img.naturalHeight * scale));
-              const canvas = document.createElement("canvas");
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext("2d");
-              if (!ctx) { resolve(fallbackUrl); return; }
-              ctx.fillStyle = "#ffffff";
-              ctx.fillRect(0, 0, w, h);
-              ctx.drawImage(img, 0, 0, w, h);
-              resolve(canvas.toDataURL("image/jpeg", 0.82));
-            } catch (_) {
+          function fromBlobToResized(blob) {
+            const objUrl = URL.createObjectURL(blob);
+            const img = new Image();
+            img.onload = function () {
+              try {
+                const maxW = 960;
+                const scale = img.naturalWidth > maxW ? (maxW / img.naturalWidth) : 1;
+                const w = Math.max(1, Math.round(img.naturalWidth * scale));
+                const h = Math.max(1, Math.round(img.naturalHeight * scale));
+                const canvas = document.createElement("canvas");
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext("2d");
+                if (!ctx) { URL.revokeObjectURL(objUrl); resolve(fallbackUrl); return; }
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0, 0, w, h);
+                ctx.drawImage(img, 0, 0, w, h);
+                URL.revokeObjectURL(objUrl);
+                resolve(canvas.toDataURL("image/jpeg", 0.85));
+              } catch (_) {
+                URL.revokeObjectURL(objUrl);
+                resolve(fallbackUrl);
+              }
+            };
+            img.onerror = function () {
+              URL.revokeObjectURL(objUrl);
               resolve(fallbackUrl);
-            }
-          };
-          img.onerror = function () { resolve(fallbackUrl); };
-          img.src = srcPath;
+            };
+            img.src = objUrl;
+          }
+          fetch(srcPath, { cache: "force-cache" })
+            .then(function (res) {
+              if (!res.ok) throw new Error("fetch failed");
+              return res.blob();
+            })
+            .then(fromBlobToResized)
+            .catch(function () {
+              const img = new Image();
+              img.crossOrigin = "anonymous";
+              img.onload = function () {
+                try {
+                  const maxW = 960;
+                  const scale = img.naturalWidth > maxW ? (maxW / img.naturalWidth) : 1;
+                  const canvas = document.createElement("canvas");
+                  canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+                  canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+                  const ctx = canvas.getContext("2d");
+                  if (!ctx) { resolve(fallbackUrl); return; }
+                  ctx.fillStyle = "#ffffff";
+                  ctx.fillRect(0, 0, canvas.width, canvas.height);
+                  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                  resolve(canvas.toDataURL("image/jpeg", 0.85));
+                } catch (_) { resolve(fallbackUrl); }
+              };
+              img.onerror = function () { resolve(fallbackUrl); };
+              img.src = srcPath;
+            });
         });
       }
 
@@ -9176,128 +9211,195 @@
         return map;
       }
 
+      function wrapBase64Lines(b64) {
+        return (b64 || "").replace(/(.{76})/g, "$1\r\n");
+      }
+
       function buildCompleteGuideDocument(asWordDoc, imgMap) {
-        const imgs = imgMap || {
+        const rawImgs = imgMap || {
           masyarakat: (window.location.origin || "") + "/assets/guide-masyarakat.jpg",
           murid14: (window.location.origin || "") + "/assets/guide-murid-tahap14.jpg",
           murid57: (window.location.origin || "") + "/assets/guide-murid-tahap57.jpg",
           guru: (window.location.origin || "") + "/assets/guide-guru.jpg"
         };
+
+        /* For Word (.doc), reference local MIME parts via Content-Location so Word always shows embedded images offline. */
+        const mhtParts = [];
+        const docImgSrc = {};
+        const keyToFile = {
+          masyarakat: "gambar1.jpg",
+          murid14: "gambar2.jpg",
+          murid57: "gambar3.jpg",
+          guru: "gambar4.jpg"
+        };
+        Object.keys(keyToFile).forEach(function (k) {
+          const val = rawImgs[k] || "";
+          if (asWordDoc && val.indexOf("data:image/") === 0) {
+            const commaIdx = val.indexOf(",");
+            const mimeMatch = val.slice(5, commaIdx).split(";")[0] || "image/jpeg";
+            const b64 = val.slice(commaIdx + 1);
+            const loc = "file:///C:/olahmbg/" + keyToFile[k];
+            docImgSrc[k] = loc;
+            mhtParts.push({ loc: loc, mime: mimeMatch, b64: b64 });
+          } else {
+            docImgSrc[k] = val;
+          }
+        });
+
+        const imgTag = function (key, altText) {
+          if (asWordDoc) {
+            return '<p class="fig-wrap"><img src="' + docImgSrc[key] + '" width="480" border="0" alt="' + altText + '" style="width:12.7cm; height:auto; border:1pt solid #999999;" /></p>';
+          }
+          return '<p class="fig-wrap"><img src="' + docImgSrc[key] + '" alt="' + altText + '" /></p>';
+        };
+
         const title = "Panduan Penggunaan OlahMBG — SMPN 8 Makassar";
         const bodyHtml =
-          '<div class="cover">' +
-            '<p class="kicker"><em>CITIZEN SCIENCE PROJECT</em> · KELAS IX · BIOTEKNOLOGI KONVENSIONAL</p>' +
-            '<h1>Panduan Penggunaan OlahMBG</h1>' +
-            '<p class="sub">Pengolahan Sisa Makanan Program Makan Bergizi Gratis (MBG)<br>SMPN 8 Makassar</p>' +
-            '<p class="meta">Untuk Masyarakat Sekolah · Murid (Kelompok) · Guru</p>' +
+          '<div class="doc-header">' +
+            '<h1>PANDUAN PENGGUNAAN WEBSITE OLAHMBG</h1>' +
+            '<p class="doc-sub">Pengolahan Sisa Makanan Program Makan Bergizi Gratis (MBG)<br>SMPN 8 Makassar</p>' +
           '</div>' +
-          '<h2>1. Tentang OlahMBG</h2>' +
-          '<p>OlahMBG adalah laman proyek terbuka (<em>open access</em>) bagi murid kelas IX SMPN 8 Makassar pada materi Bioteknologi Konvensional, khususnya peran makhluk hidup pengurai dan pengolahan sisa makanan Program Makan Bergizi Gratis (MBG).</p>' +
-          '<p>Alurnya sederhana: masyarakat sekolah melaporkan temuan sisa makanan di sekitar sekolah, lalu kelompok murid memilih masalah yang ingin diangkat dan merancang sendiri produk olahan bioteknologi konvensionalnya. Setelah rancangan disetujui guru, kelompok mengisi tujuh tahap CSP yang dikelompokkan menjadi empat bagian penilaian. Di akhir, guru memberikan nilai resmi skala 0–100 dan masyarakat sekolah dapat memberi tanggapan bintang 1–5.</p>' +
+          '<h2>1. Pendahuluan</h2>' +
+          '<p>OlahMBG adalah laman proyek pembelajaran terbuka bagi murid kelas IX SMPN 8 Makassar pada materi Bioteknologi Konvensional, khususnya peran makhluk hidup pengurai dalam pengolahan sisa makanan Program Makan Bergizi Gratis (MBG).</p>' +
+          '<p>Alur penggunaannya sederhana: masyarakat sekolah melaporkan temuan sisa makanan di lingkungan sekolah, kelompok murid memilih laporan tersebut lalu merancang produk olahannya, guru membimbing serta memberi nilai pada empat bagian <em>Citizen Science Project</em> (CSP), dan masyarakat sekolah dapat memberikan apresiasi bintang 1–5 beserta komentar.</p>' +
           '<h2>2. Panduan untuk Masyarakat Sekolah</h2>' +
-          '<figure><img src="' + imgs.masyarakat + '" alt="Ilustrasi alur peran masyarakat sekolah" />' +
-          '<figcaption><strong>Gambar 1.</strong> Alur peran masyarakat sekolah: mengirim laporan temuan sisa makanan MBG (kiri), melihat kartu laporan di halaman Laporan Masyarakat (tengah), serta memberi bintang 1–5 dan komentar di halaman Aktivitas Murid (kanan).</figcaption></figure>' +
-          '<h3>A. Mengirim Laporan Sisa Makanan</h3>' +
+          imgTag("masyarakat", "Alur peran masyarakat sekolah") +
+          '<p class="fig-cap"><b>Gambar 1.</b> Gambaran peran masyarakat sekolah, mulai dari mengisi laporan temuan sisa makanan, melihat daftar laporan, sampai memberi bintang dan komentar pada hasil proyek murid.</p>' +
+          '<h3>A. Cara Mengirim Laporan</h3>' +
           '<ol>' +
-            '<li>Dari halaman Beranda, tekan <strong>Pilih Peran ▾</strong> lalu pilih <strong>Masyarakat</strong>.</li>' +
-            '<li>Isi nama pelapor dan lokasi di sekolah secara jelas (misalnya kantin atau belakang ruang kelas IX.1).</li>' +
-            '<li>Pilih jenis sisa makanan sesuai kondisi di lapangan (<em>Sisa makanan MBG</em> atau <em>Sampah organik lingkungan</em>).</li>' +
-            '<li>Tuliskan keterangan singkat mengenai bau, kondisi wadah, atau adanya campuran sampah plastik.</li>' +
-            '<li>Tekan <strong>Kirim Laporan</strong>. Laporan langsung tampil secara <em>real-time</em> pada halaman Laporan Masyarakat.</li>' +
+            '<li>Dari halaman Beranda, tekan tombol <b>Pilih Peran</b> lalu pilih <b>Masyarakat</b>.</li>' +
+            '<li>Isi nama pelapor dan lokasi di sekolah dengan jelas, misalnya kantin atau belakang kelas IX.1.</li>' +
+            '<li>Pilih jenis sisa makanan sesuai temuan, yaitu <i>Sisa makanan MBG</i> atau <i>Sampah organik lingkungan</i>.</li>' +
+            '<li>Tuliskan keterangan mengenai kondisi bau, wadah, atau campuran sampah plastik.</li>' +
+            '<li>Tekan <b>Kirim Laporan</b>. Laporan akan langsung muncul di halaman Laporan Masyarakat.</li>' +
           '</ol>' +
-          '<h3>B. Melihat dan Menanggapi Aktivitas Murid</h3>' +
+          '<h3>B. Cara Melihat dan Menanggapi Aktivitas Murid</h3>' +
           '<ol>' +
-            '<li>Buka halaman <strong>Aktivitas Murid</strong> dari Beranda tanpa perlu <em>login</em>.</li>' +
-            '<li>Gunakan penyaring status atau kolom pencarian untuk menemukan kelompok yang ingin dilihat.</li>' +
-            '<li>Periksa progres pengerjaan, data pengamatan dan foto dokumentasi Tahap 5, tautan poster Canva dan presentasi Tahap 6, hasil evaluasi Tahap 7, serta tanggapan masyarakat sebelumnya.</li>' +
-            '<li>Tekan <strong>Beri Penilaian Masyarakat</strong>, pilih bagian proyek, pilih bintang 1–5, isi nama serta komentar yang sopan, lalu tekan <strong>Kirim Penilaian</strong>.</li>' +
+            '<li>Buka halaman <b>Aktivitas Murid</b> dari Beranda tanpa perlu <i>login</i>.</li>' +
+            '<li>Cari kelompok yang ingin dilihat memakai kolom pencarian atau pilihan status.</li>' +
+            '<li>Baca perkembangan pengerjaan, catatan pengamatan dan foto Tahap 5, tautan poster Canva serta foto Tahap 6, hasil evaluasi Tahap 7, dan tanggapan yang sudah masuk.</li>' +
+            '<li>Untuk memberi tanggapan, tekan <b>Beri Penilaian Masyarakat</b>, pilih bagian proyek, pilih bintang 1–5, isi nama serta komentar yang sopan, lalu tekan <b>Kirim Penilaian</b>.</li>' +
           '</ol>' +
           '<h2>3. Panduan untuk Murid (Kelompok Kelas IX)</h2>' +
           '<h3>A. Memilih Laporan Masyarakat</h3>' +
           '<ol>' +
-            '<li>Buka halaman <strong>Laporan Masyarakat</strong> dari Beranda dan baca laporan yang masuk.</li>' +
-            '<li>Tekan <strong>Pilih laporan ini</strong> (atau <strong>Pilih laporan ini juga</strong>) pada masalah yang ingin diselesaikan. Semua kelompok pemilih akan tercatat dan tampil pada kartu laporan tersebut.</li>' +
-            '<li>Isi nomor atau label <strong>Kelompok</strong> dan <strong>Kelas</strong> pada Tahap 1, lalu isi nama seluruh anggota beserta perannya pada <strong>Tahap 2</strong>. Pastikan ejaan nama benar karena akan tampil di tabel nilai bersama.</li>' +
+            '<li>Buka halaman <b>Laporan Masyarakat</b> dari Beranda dan baca masalah yang tersedia.</li>' +
+            '<li>Tekan tombol <b>Pilih laporan ini</b> (atau <b>Pilih laporan ini juga</b>) pada laporan yang dipilih. Nama kelompok pemilih akan tampil di kartu laporan tersebut.</li>' +
+            '<li>Isi <b>Kelompok</b> dan <b>Kelas</b> pada Tahap 1, lalu isi nama anggota beserta perannya pada Tahap 2. Pastikan penulisan nama sudah benar karena dipakai pada rekap nilai.</li>' +
           '</ol>' +
           '<h3>B. Mengisi Ruang Kerja Tahap 1–4</h3>' +
-          '<figure><img src="' + imgs.murid14 + '" alt="Ilustrasi ruang kerja murid Tahap 1 sampai Tahap 4" />' +
-          '<figcaption><strong>Gambar 2.</strong> Tampilan ruang kerja murid pada Tahap 1–4 yang digabung dalam satu halaman memanjang ke bawah. Bagian atas memuat 4 <em>tab</em> navigasi (1–4, 5, 6, 7), sedangkan panel kiri menampilkan daftar lengkap 7 Tahap CSP.</figcaption></figure>' +
+          imgTag("murid14", "Tampilan ruang kerja murid Tahap 1 sampai Tahap 4") +
+          '<p class="fig-cap"><b>Gambar 2.</b> Tampilan ruang kerja murid untuk Tahap 1–4 yang disusun memanjang ke bawah. Di bagian atas terdapat 4 <i>tab</i> navigasi (1–4, 5, 6, 7), sedangkan di sisi kiri terdapat daftar 7 tahap CSP sebagai penanda tahap yang sedang dibuka.</p>' +
           '<ol>' +
-            '<li>Tekan tombol <strong>Mulai Proyek →</strong> di Beranda atau <strong>Pilih Peran ▾</strong> lalu pilih <strong>Murid</strong> untuk membuka <strong>Ruang Kerja Proyek OlahMBG</strong> langsung di dalam laman ini.</li>' +
-            '<li>Tahap 1–4 digabung dalam satu halaman memanjang ke bawah. Tekan <strong>Simpan Tahap</strong> atau <strong>Simpan &amp; Lanjut →</strong> pada masing-masing tahap untuk menyimpan progres dan berpindah antar tahap.</li>' +
-            '<li>Tahap 1–6 yang sudah disimpan otomatis tampil dengan status <strong>Sedang dikerjakan</strong> beserta tahap terbarunya; setelah Tahap 7 disimpan, status berubah menjadi <strong>Selesai (Tahap 7/7)</strong>.</li>' +
+            '<li>Tekan <b>Mulai Proyek</b> di Beranda atau menu <b>Pilih Peran</b> lalu pilih <b>Murid</b>.</li>' +
+            '<li>Tahap 1–4 digabung dalam satu halaman memanjang ke bawah. Tekan <b>Simpan Tahap</b> atau <b>Simpan &amp; Lanjut</b> pada masing-masing tahap untuk menyimpan progres.</li>' +
+            '<li>Isian Tahap 1–6 yang disimpan berstatus <b>Sedang dikerjakan</b>. Setelah Tahap 7 disimpan, status berubah menjadi <b>Selesai (Tahap 7/7)</b>.</li>' +
           '</ol>' +
-          '<h3>C. Mengisi Tahap 5, 6, dan 7 serta Struktur Penilaian</h3>' +
-          '<figure><img src="' + imgs.murid57 + '" alt="Ilustrasi alur kerja murid Tahap 5 sampai Tahap 7" />' +
-          '<figcaption><strong>Gambar 3.</strong> Alur lanjutan proyek: Tahap 5 mencatat data pengamatan dan 2 foto dokumentasi (kiri), Tahap 6 memuat tautan poster Canva dan 2 foto produk/presentasi (tengah), serta Tahap 7 merangkum hasil akhir dan evaluasi (kanan). Ketiganya dilengkapi centang Persetujuan guru.</figcaption></figure>' +
+          '<h3>C. Tahap 5, 6, dan 7 serta Ringkasan Bagian Penilaian</h3>' +
+          imgTag("murid57", "Alur kerja murid Tahap 5, Tahap 6, dan Tahap 7") +
+          '<p class="fig-cap"><b>Gambar 3.</b> Alur kerja Tahap 5, Tahap 6, dan Tahap 7. Tahap 5 memuat catatan pengamatan dan 2 foto dokumentasi, Tahap 6 memuat tautan poster Canva dan 2 foto produk atau presentasi, sedangkan Tahap 7 memuat evaluasi dan foto hasil akhir proyek.</p>' +
           '<table>' +
-            '<tr><th>Bagian</th><th>Cakupan Tahap CSP</th><th>Kewajiban Unggah</th><th>Persetujuan &amp; Skala</th></tr>' +
-            '<tr><td>Tahap 1–4<br>(digabung)</td><td>Orientasi masalah (Tahap 1), rencana proyek &amp; anggota (Tahap 2), tema &amp; 6 butir linimasa (Tahap 3), serta hasil hari ke-0 (Tahap 4)</td><td>2 foto dokumentasi pelaksanaan (Tahap 4)</td><td>Persetujuan guru (Tahap 2 &amp; 4)<br>1× nilai (Guru 0–100; Publik ★1–5)</td></tr>' +
-            '<tr><td>Tahap 5</td><td><em>Monitoring</em> proyek: data pengamatan hari ke-0 hingga terakhir, perubahan, penyebab, dan kendala</td><td>2 foto dokumentasi</td><td>Persetujuan guru (Tahap 5)<br>Guru 0–100; Publik ★1–5</td></tr>' +
-            '<tr><td>Tahap 6<br>(Presentasi)</td><td>Ketercapaian hasil yang diharapkan, penjelasan hasil yang dicapai, dan tautan poster Canva</td><td>2 foto (produk akhir &amp; kegiatan presentasi)</td><td>Persetujuan guru (Tahap 6)<br>Guru 0–100; Publik ★1–5</td></tr>' +
-            '<tr><td>Tahap 7<br>(Evaluasi)</td><td>Hasil hari ke-0 dan hasil akhir, ciri produk yang baik beserta sumbernya, keberhasilan solusi, kesimpulan, dan manfaat</td><td>Foto hasil akhir proyek (maks. 3 foto)</td><td>Persetujuan guru (Tahap 7)<br>Guru 0–100; Publik ★1–5</td></tr>' +
+            '<tr><th style="width:18%;">Bagian</th><th style="width:37%;">Isi Tahap CSP</th><th style="width:23%;">Foto / Unggahan</th><th style="width:22%;">Persetujuan &amp; Nilai</th></tr>' +
+            '<tr><td>Tahap 1–4<br>(digabung)</td><td>Orientasi masalah (Tahap 1), rencana proyek dan anggota (Tahap 2), tema dan 6 butir linimasa (Tahap 3), serta hasil hari ke-0 (Tahap 4).</td><td>2 foto dokumentasi pelaksanaan (Tahap 4)</td><td>Persetujuan guru (Tahap 2 dan 4); 1 nilai gabungan</td></tr>' +
+            '<tr><td>Tahap 5</td><td><i>Monitoring</i> proyek: data pengamatan hari ke-0 hingga terakhir, perubahan, penyebab, dan kendala.</td><td>2 foto dokumentasi</td><td>Persetujuan guru (Tahap 5); Guru 0–100</td></tr>' +
+            '<tr><td>Tahap 6</td><td>Ketercapaian hasil yang diharapkan, penjelasan hasil yang dicapai, dan tautan poster Canva.</td><td>2 foto (produk akhir dan presentasi)</td><td>Persetujuan guru (Tahap 6); Guru 0–100</td></tr>' +
+            '<tr><td>Tahap 7</td><td>Hasil hari ke-0 dan akhir, ciri produk baik beserta sumbernya, keberhasilan solusi, kesimpulan, dan manfaat.</td><td>Foto hasil akhir (maksimal 3 foto)</td><td>Persetujuan guru (Tahap 7); Guru 0–100</td></tr>' +
           '</table>' +
           '<h2>4. Panduan untuk Guru</h2>' +
-          '<figure><img src="' + imgs.guru + '" alt="Ilustrasi halaman khusus guru dan rekap penilaian" />' +
-          '<figcaption><strong>Gambar 4.</strong> Gambaran halaman khusus Guru: akses terlindungi akun Google guru/peneliti (kiri), tabel progres 4 bagian CSP beserta status persetujuan dan nilai akhir (tengah), serta ekspor rekap CSV dan cadangan JSON (kanan bawah).</figcaption></figure>' +
+          imgTag("guru", "Tampilan halaman Guru dan rekap penilaian") +
+          '<p class="fig-cap"><b>Gambar 4.</b> Gambaran halaman Guru setelah masuk menggunakan sandi akses guru. Guru dapat melihat progres empat bagian CSP tiap kelompok, memeriksa persetujuan, memberi nilai akhir, serta mengunduh rekap CSV dan cadangan JSON.</p>' +
           '<ol>' +
-            '<li>Dari Beranda, tekan <strong>Pilih Peran ▾</strong> lalu pilih <strong>Guru</strong>, kemudian masuk menggunakan akun Google guru/peneliti yang terdaftar (<strong>ecocitizen2023@gmail.com</strong>).</li>' +
-            '<li>Pada <em>tab</em> <strong>Semua Kelompok</strong>, periksa masalah yang dipilih dan rancangan produk tiap kelompok, lalu tekan <strong>Setujui Solusi</strong> atau <strong>Minta Revisi</strong> disertai catatan.</li>' +
-            '<li>Buka rincian tiap bagian untuk memeriksa tulisan, tanda Persetujuan guru (Tahap 2, 4, 5, 6, dan 7), foto pelaksanaan Tahap 4, data pengamatan dan foto dokumentasi Tahap 5, tautan poster Canva serta foto presentasi Tahap 6, dan dokumentasi hasil akhir Tahap 7.</li>' +
-            '<li>Isi nilai <strong>0–100</strong> beserta umpan balik untuk masing-masing bagian, lalu tekan <strong>Simpan Nilai</strong>.</li>' +
-            '<li>Gunakan tombol <strong>Hapus</strong> bila ada ulasan masyarakat atau laporan pada <em>tab</em> <strong>Kelola Laporan Masyarakat</strong> yang tidak sesuai.</li>' +
-            '<li>Manfaatkan <strong>Unduh CSV Rekap</strong> untuk membuka daftar nilai di Excel atau Google Sheets, <strong>Cadangan JSON</strong> untuk menyimpan seluruh data beserta foto, dan <strong>Pulihkan JSON</strong> untuk membuka kembali cadangan.</li>' +
-            '<li>Fitur hapus data, penilaian guru, persetujuan solusi, dan pemulihan JSON dikunci langsung di server sehingga hanya akun Google guru/peneliti yang terdaftar yang dapat menjalankannya.</li>' +
+            '<li>Dari Beranda, tekan <b>Pilih Peran</b> lalu pilih <b>Guru</b>, kemudian masukkan sandi akses guru untuk membuka halaman Guru.</li>' +
+            '<li>Pada <i>tab</i> <b>Semua Kelompok</b>, periksa masalah yang dipilih dan usulan produk setiap kelompok. Tambahkan catatan bila perlu, lalu tekan <b>Setujui Solusi</b> atau <b>Minta Revisi</b>.</li>' +
+            '<li>Buka rincian tiap bagian untuk memeriksa tulisan, centang Persetujuan guru (Tahap 2, 4, 5, 6, dan 7), foto Tahap 4, catatan serta foto Tahap 5, tautan poster Canva dan foto Tahap 6, serta foto hasil akhir Tahap 7.</li>' +
+            '<li>Masukkan nilai 0–100 dan umpan balik pada masing-masing bagian, lalu tekan <b>Simpan Nilai</b>.</li>' +
+            '<li>Pada <i>tab</i> <b>Kelola Laporan Masyarakat</b>, guru dapat menghapus laporan yang tidak sesuai. Ulasan masyarakat yang kurang pantas juga dapat dihapus melalui tombol <b>Hapus</b>.</li>' +
+            '<li>Gunakan <b>Unduh CSV Rekap</b> untuk membuka daftar nilai di Excel atau Google Sheets, <b>Cadangan JSON</b> untuk menyimpan salinan data beserta foto, dan <b>Pulihkan JSON</b> bila ingin membukanya kembali.</li>' +
+            '<li>Tindakan hapus data, penilaian, persetujuan solusi, dan pemulihan JSON hanya tersedia di dalam Mode Guru setelah memasukkan sandi akses yang benar.</li>' +
           '</ol>' +
-          '<h2>5. Pedoman dan Rumus Nilai Akhir</h2>' +
-          '<p>Nilai resmi proyek berasal dari guru dengan bobot yang sama pada keempat bagian CSP. Rumus perhitungannya adalah: <strong>(Nilai Tahap 1–4 + Nilai Tahap 5 + Nilai Tahap 6 + Nilai Tahap 7) ÷ 4</strong>. Jika belum seluruh bagian dinilai, rata-rata yang tampil bersifat sementara sesuai jumlah bagian yang sudah diisi.</p>' +
+          '<h2>5. Pedoman Penilaian</h2>' +
+          '<p>Penilaian resmi dilakukan oleh guru pada empat bagian CSP menggunakan skala 0–100 dengan bobot yang sama. Rumus nilai akhir kelompok adalah:</p>' +
+          '<p class="formula"><b>Nilai Akhir Kelompok</b> = (Nilai Tahap 1–4 + Nilai Tahap 5 + Nilai Tahap 6 + Nilai Tahap 7) ÷ 4</p>' +
+          '<p>Apabila baru sebagian bagian yang dinilai, sistem menampilkan rata-rata sementara sesuai jumlah bagian yang telah diisi. Seluruh anggota dalam satu kelompok memperoleh nilai guru yang sama.</p>' +
           '<table>' +
-            '<tr><th>Rentang Nilai</th><th>Predikat</th><th>Keterangan</th></tr>' +
+            '<tr><th style="width:28%;">Rentang Nilai</th><th style="width:22%;">Predikat</th><th style="width:50%;">Keterangan</th></tr>' +
             '<tr><td>90–100</td><td>A</td><td>Sangat Baik</td></tr>' +
             '<tr><td>80–89</td><td>B</td><td>Baik</td></tr>' +
             '<tr><td>70–79</td><td>C</td><td>Cukup</td></tr>' +
             '<tr><td>&lt; 70</td><td>D</td><td>Perlu Bimbingan</td></tr>' +
           '</table>' +
-          '<p>Seluruh anggota dalam satu kelompok otomatis memperoleh nilai guru yang sama persis. Adapun <em>rating</em> bintang 1–5 dari masyarakat sekolah pada halaman Aktivitas Murid dicatat terpisah sebagai masukan publik dan tidak dicampur ke dalam perhitungan nilai guru.</p>' +
-          '<h2>6. Kontak Ahli Pendamping</h2>' +
-          '<p>Melalui menu <strong>Chat dengan Ahli</strong> di bagian atas halaman, pengguna dapat menghubungi dosen pendamping berikut:</p>' +
+          '<p>Bintang masyarakat (skala 1–5) pada halaman Aktivitas Murid merupakan apresiasi dan masukan publik, sehingga dicatat terpisah dan tidak dimasukkan ke dalam perhitungan nilai guru.</p>' +
+          '<h2>6. Kontak Pendamping</h2>' +
+          '<p>Melalui menu <b>Chat dengan Ahli</b> di bagian atas halaman, pengguna dapat menghubungi dosen pendamping berikut:</p>' +
           '<ul>' +
             '<li>Dr. Sitti Saenab, S.Pd., M.Pd. — 085255626679</li>' +
             '<li>Dr. Salma Samputri, M.Pd. — 081283100538</li>' +
             '<li>St. Mutia Alfiyanti Muhiddin, S.Pd., M.Pd. — 085242787515</li>' +
           '</ul>' +
-          '<p>Laman OlahMBG menyesuaikan layar laptop maupun HP secara otomatis tanpa perlu mode situs <em>desktop</em>. Data laporan, kelompok, progres 7 tahap CSP, dan ulasan disinkronkan secara <em>real-time</em> melalui Firebase Firestore, dilengkapi opsi unduh rekap CSV dan cadangan JSON.</p>';
+          '<p>Laman OlahMBG dapat dibuka dari laptop maupun HP. Data laporan, kelompok, isian 7 tahap CSP, dan ulasan tersimpan secara otomatis melalui Firebase Firestore.</p>';
 
+        /* A4 margin 4-4-3-3: top 4cm, left 4cm, bottom 3cm, right 3cm */
         const styles =
-          'body{font-family:Segoe UI,Arial,sans-serif;line-height:1.68;color:#18241d;max-width:820px;margin:0 auto;padding:32px 24px;background:#ffffff;}' +
-          '.cover{border:1px solid #143f2a;background:#f5f6f2;padding:24px 28px;border-radius:10px;margin-bottom:26px;}' +
-          '.kicker{font-size:11px;font-weight:600;letter-spacing:0.06em;color:#8c510a;margin:0 0 8px;}' +
-          'h1{margin:0 0 8px;color:#143f2a;font-size:26px;}' +
-          '.sub{margin:0 0 10px;color:#3d5146;font-size:15px;}' +
-          '.meta{margin:0;font-size:13px;color:#143f2a;}' +
-          'h2{color:#143f2a;border-bottom:1px solid #d7dfd5;padding-bottom:6px;margin-top:26px;font-size:18px;}' +
-          'h3{color:#1e4d35;margin-top:16px;font-size:14.5px;font-weight:600;}' +
-          'p,li{text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;}' +
-          'ol,ul{padding-left:22px;} li{margin-bottom:6px;}' +
-          'figure{margin:14px 0 18px;border:1px solid #d7dfd5;border-radius:8px;overflow:hidden;background:#ffffff;page-break-inside:avoid;}' +
-          'figure img{display:block;width:100%;max-width:770px;height:auto;}' +
-          'figcaption{padding:10px 14px;font-size:12.5px;color:#3d5146;background:#f0f4ee;border-top:1px solid #d7dfd5;text-align:justify;}' +
-          'table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;}' +
-          'th,td{border:1px solid #c5d1c3;padding:8px 10px;text-align:left;vertical-align:top;}' +
-          'th{background:#f0f4ee;color:#143f2a;font-weight:600;}' +
-          '.print-bar{text-align:right;margin-bottom:14px;}' +
-          '.print-btn{background:#143f2a;color:#fff;border:0;padding:8px 16px;border-radius:6px;font-weight:600;cursor:pointer;}' +
-          '@media print{.print-bar{display:none;}body{padding:0;}}';
+          '@page { size: A4; margin: 4cm 3cm 3cm 4cm; }' +
+          '@page WordSection1 { size: 21.0cm 29.7cm; margin: 4.0cm 3.0cm 3.0cm 4.0cm; mso-header-margin: 1.5cm; mso-footer-margin: 1.5cm; mso-paper-source: 0; }' +
+          'div.WordSection1 { page: WordSection1; }' +
+          'html, body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5; color: #000000; margin: 0; padding: 0; }' +
+          'body { background: ' + (asWordDoc ? '#ffffff' : '#e5e7eb') + '; }' +
+          '.page-sheet { background: #ffffff; max-width: 21cm; min-height: 29.7cm; margin: 16px auto; padding: 4cm 3cm 3cm 4cm; box-sizing: border-box; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }' +
+          '.doc-header { text-align: center; border-bottom: 1.5pt solid #000000; padding-bottom: 10pt; margin-bottom: 16pt; }' +
+          'h1 { font-family: "Times New Roman", Times, serif; font-size: 14pt; font-weight: bold; color: #000000; margin: 0 0 6pt 0; text-align: center; line-height: 1.35; }' +
+          '.doc-sub { font-size: 12pt; color: #000000; margin: 0; text-align: center; line-height: 1.45; }' +
+          'h2 { font-family: "Times New Roman", Times, serif; font-size: 14pt; font-weight: bold; color: #000000; margin: 18pt 0 6pt 0; text-align: left; line-height: 1.35; page-break-after: avoid; }' +
+          'h3 { font-family: "Times New Roman", Times, serif; font-size: 12pt; font-weight: bold; color: #000000; margin: 12pt 0 4pt 0; text-align: left; line-height: 1.4; page-break-after: avoid; }' +
+          'p { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5; margin: 0 0 8pt 0; text-align: justify; text-justify: inter-word; }' +
+          'ol, ul { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5; margin: 0 0 10pt 0; padding-left: 22pt; }' +
+          'li { font-size: 12pt; line-height: 1.5; margin-bottom: 4pt; text-align: justify; text-justify: inter-word; }' +
+          '.fig-wrap { text-align: center; margin: 12pt 0 4pt 0; page-break-inside: avoid; }' +
+          '.fig-wrap img { display: block; margin: 0 auto; max-width: 100%; width: 12.7cm; height: auto; border: 1pt solid #999999; }' +
+          '.fig-cap { font-size: 12pt; line-height: 1.45; text-align: justify; text-justify: inter-word; margin: 4pt 0 12pt 0; color: #000000; }' +
+          '.formula { text-align: center; border: 1pt solid #333333; padding: 8pt 10pt; margin: 8pt 0 10pt 0; font-size: 12pt; }' +
+          'table { width: 100%; border-collapse: collapse; margin: 10pt 0 12pt 0; font-family: "Times New Roman", Times, serif; font-size: 12pt; color: #000000; }' +
+          'th, td { border: 1pt solid #000000; padding: 5pt 7pt; text-align: left; vertical-align: top; line-height: 1.35; font-size: 12pt; }' +
+          'th { background: #f2f2f2; font-weight: bold; }' +
+          '.print-bar { max-width: 21cm; margin: 16px auto 0; text-align: right; }' +
+          '.print-btn { font-family: Arial, sans-serif; font-size: 10.5pt; background: #143f2a; color: #ffffff; border: 0; padding: 8px 16px; border-radius: 4px; cursor: pointer; }' +
+          '@media print { body { background: #ffffff; margin: 0; padding: 0; } .page-sheet { max-width: none; min-height: 0; margin: 0; padding: 0; box-shadow: none; } .print-bar { display: none; } }';
 
         if (asWordDoc) {
-          return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
-            '<head><meta charset="utf-8"><title>' + title + '</title><style>' + styles + '</style></head>' +
-            '<body>' + bodyHtml + '</body></html>';
+          const wordHtml =
+            '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
+            '<head><meta charset="utf-8"><title>' + title + '</title>' +
+            '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->' +
+            '<style>' + styles + '</style></head>' +
+            '<body><div class="WordSection1">' + bodyHtml + '</div></body></html>';
+
+          if (mhtParts.length > 0) {
+            const boundary = "----=_NextPart_OlahMBG_Guide_01";
+            let mht =
+              "MIME-Version: 1.0\r\n" +
+              "Content-Type: multipart/related; boundary=\"" + boundary + "\"\r\n\r\n" +
+              "--" + boundary + "\r\n" +
+              "Content-Location: file:///C:/olahmbg/panduan.htm\r\n" +
+              "Content-Transfer-Encoding: 8bit\r\n" +
+              "Content-Type: text/html; charset=\"utf-8\"\r\n\r\n" +
+              wordHtml + "\r\n\r\n";
+            mhtParts.forEach(function (part) {
+              mht +=
+                "--" + boundary + "\r\n" +
+                "Content-Location: " + part.loc + "\r\n" +
+                "Content-Transfer-Encoding: base64\r\n" +
+                "Content-Type: " + part.mime + "\r\n\r\n" +
+                wrapBase64Lines(part.b64) + "\r\n\r\n";
+            });
+            mht += "--" + boundary + "--\r\n";
+            return mht;
+          }
+          return "\ufeff" + wordHtml;
         }
         return '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
           '<title>' + title + '</title><style>' + styles + '</style></head>' +
-          '<body><div class="print-bar"><button class="print-btn" onclick="window.print()">Cetak / Simpan PDF</button></div>' +
-          bodyHtml + '</body></html>';
+          '<body><div class="print-bar"><button class="print-btn" onclick="window.print()">Cetak / Simpan PDF (A4, 4-4-3-3)</button></div>' +
+          '<div class="page-sheet">' + bodyHtml + '</div></body></html>';
       }
 
       const guideHtmlBtn = document.getElementById("downloadGuideHtmlBtn");
@@ -9333,7 +9435,8 @@
           guideDocBtn.textContent = "Menyiapkan...";
           try {
             const imgMap = await resolveGuideImagesMap();
-            const blob = new Blob(["\ufeff" + buildCompleteGuideDocument(true, imgMap)], { type: "application/msword;charset=utf-8" });
+            const docPayload = buildCompleteGuideDocument(true, imgMap);
+            const blob = new Blob([docPayload], { type: "application/msword;charset=utf-8" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
@@ -9382,39 +9485,29 @@
         importInput.value = "";
       };
 
-      /* Kunci Peran Guru (Google Sign-In terverifikasi server) */
-      const googleSignInBtn = document.getElementById("googleTeacherSignInBtn");
-      if (googleSignInBtn) {
-        googleSignInBtn.onclick = async function () {
+      /* Kunci Peran Guru (verifikasi sandi akses menggunakan SHA-256) */
+      const teacherLockForm = document.getElementById("teacherLockForm");
+      if (teacherLockForm) {
+        teacherLockForm.onsubmit = function (ev) {
+          ev.preventDefault();
+          const input = document.getElementById("teacherPassInput");
           const err = document.getElementById("teacherLockError");
-          if (err) { err.style.display = "none"; err.textContent = ""; }
-          if (!window.OlahMBGCloud || typeof window.OlahMBGCloud.signInTeacher !== "function") {
-            if (err) {
-              err.textContent = "Layanan login Google masih dimuat. Tunggu beberapa detik lalu coba lagi.";
-              err.style.display = "block";
-            }
+          const val = input ? String(input.value || "").trim() : "";
+          if (!val) {
+            if (err) { err.textContent = "Silakan masukkan sandi akses guru."; err.style.display = "block"; }
+            if (input) input.focus();
             return;
           }
-          googleSignInBtn.disabled = true;
-          const prevText = googleSignInBtn.innerHTML;
-          googleSignInBtn.textContent = "Membuka login Google...";
-          try {
-            const res = await window.OlahMBGCloud.signInTeacher();
-            if (!res.ok) {
-              if (err) {
-                err.textContent = res.error || "Login Google gagal. Silakan coba lagi.";
-                err.style.display = "block";
-              }
-              return;
-            }
-            unlockTeacherSession();
-            closeModal("teacherLockModal");
-            showToast("Berhasil masuk sebagai guru/peneliti (" + res.email + ").");
-            navigate("guru");
-          } finally {
-            googleSignInBtn.disabled = false;
-            googleSignInBtn.innerHTML = prevText;
+          if (sha256Hex(val) !== getTeacherPassHash()) {
+            if (err) { err.textContent = "Sandi akses guru salah. Silakan coba lagi."; err.style.display = "block"; }
+            if (input) { input.value = ""; input.focus(); }
+            return;
           }
+          if (err) { err.style.display = "none"; err.textContent = ""; }
+          unlockTeacherSession();
+          closeModal("teacherLockModal");
+          showToast("Mode Guru aktif.");
+          navigate("guru");
         };
       }
 
@@ -9447,12 +9540,10 @@
           state.helpFiles = Array.isArray(files) ? files : [];
           renderHelpFiles();
         },
-        onTeacherAuthChange: function (info) {
+        onTeacherAuthChange: function () {
           updateTeacherBadgeUI();
           renderHelpFiles();
-          if (info && !info.signedIn && info.authReady && state.view === "guru") {
-            navigate("beranda", { isBack: true });
-          } else if (info && info.signedIn && state.view === "guru") {
+          if (state.view === "guru" && isTeacherUnlocked()) {
             renderHalamanGuru();
           } else if (state.view === "aktivitas") {
             renderAktivitasMurid();
