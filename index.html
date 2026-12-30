@@ -4420,9 +4420,9 @@
         </figure>
         <ol>
           <li>Tekan <strong>Mulai Proyek</strong> di Beranda atau menu <strong>Pilih Peran</strong> lalu pilih <strong>Murid</strong>.</li>
-          <li><strong>Tahap 1 (Orientasi Masalah Proyek):</strong> Pastikan laporan masalah sudah sesuai, lalu isi Kelompok, Kelas, dan uraian masalah yang diamati.</li>
+          <li><strong>Tahap 1 (Orientasi Masalah Proyek):</strong> Pastikan laporan masalah sudah sesuai, lalu isi Kelompok, Kelas, dan pertanyaan awal kelompok.</li>
           <li><strong>Tahap 2 (Pembuatan Rencana Proyek):</strong> Tulis solusi pengolahan, nama anggota kelompok beserta perannya, alat dan bahan, langkah kerja, hasil yang diharapkan, lalu centang <strong>Persetujuan guru</strong> setelah ditinjau.</li>
-          <li><strong>Tahap 3 (Pembuatan Linimasa):</strong> Isi tema proyek kelompok serta tanggal dan penanggung jawab pada enam butir kegiatan linimasa.</li>
+          <li><strong>Tahap 3 (Pembuatan Linimasa):</strong> Isi tanggal dan penanggung jawab pada enam butir kegiatan linimasa.</li>
           <li><strong>Tahap 4 (Pelaksanaan Proyek):</strong> Catat hasil pengamatan hari ke-0, unggah 2 foto dokumentasi (proses pembuatan dan hasil hari ke-0), lalu centang <strong>Persetujuan guru</strong>.</li>
         </ol>
 
@@ -5139,7 +5139,7 @@
 
       if (stageId === 1) {
         totalParts = 4;
-        if ((s.orientasi || "").trim() || (s.tools || "").trim() || (s.steps || "").trim() || (s.notes || "").trim()) filledParts++;
+        if ((s.pelajaran || "").trim() || (s.orientasi || "").trim() || (s.tools || "").trim() || (s.steps || "").trim() || (s.notes || "").trim()) filledParts++;
         if (s.timeline.some(function (t) { return (t.kegiatan || "").trim(); })) filledParts++;
         if ((s.execution || "").trim() || (s.bentuk || "").trim() || (s.bau || "").trim()) filledParts++;
         if (Array.isArray(s.photos) && s.photos.length > 0) filledParts++;
@@ -6040,9 +6040,6 @@
         ? state.cspDraftSolution
         : (activeGroup && activeGroup.solution ? (activeGroup.solution.title || activeGroup.solution.description || "") : "");
       const solApproved = Boolean(activeGroup && activeGroup.solution && activeGroup.solution.status === "Disetujui");
-      const theme14Val = state.cspDraftTheme !== ""
-        ? state.cspDraftTheme
-        : (stage1Data.presentationTitle || "");
 
       const claimingNames = selectedRep
         ? getGroupsForReport(selectedRep.id, state.data).map(function (g) { return g.name; }).filter(Boolean)
@@ -6198,6 +6195,11 @@
                 '</div>') +
             '<hr class="csp7-card-divider" />' +
             buildIdentityRowHtml(1) +
+            '<div class="field">' +
+              '<label for="csp7Question1">Pertanyaan awal kelompok *</label>' +
+              '<div style="font-size:0.84rem; font-style:italic; color:var(--ink-muted); line-height:1.65; margin:2px 0 8px;">Contoh: Bagaimana cara mengelola sisa sayur MBG agar tidak berbau dan bisa dimanfaatkan?</div>' +
+              '<textarea class="textarea" id="csp7Question1" maxlength="3000" style="min-height:96px;" placeholder="Tuliskan pertanyaan awal kelompok..." required>' + esc(stage1Data.pelajaran || "") + '</textarea>' +
+            '</div>' +
             buildCardActionsHtml(1) +
           '</div>';
 
@@ -6263,11 +6265,6 @@
                 '</div>'
               : '') +
             buildIdentityRowHtml(3) +
-            '<div class="field">' +
-              '<label for="csp7Theme3">Tema Proyek Kelompok *</label>' +
-              '<div style="font-size:0.84rem; color:var(--ink-muted); line-height:1.65; margin:2px 0 8px;">Contoh: Pejuang Kompos</div>' +
-              '<input class="input" id="csp7Theme3" data-csp7-sync="theme" type="text" maxlength="200" placeholder="Tuliskan tema proyek kelompok..." value="' + esc(theme14Val) + '" required />' +
-            '</div>' +
             CSP7_TIMELINE_ITEMS.map(function (item, idx) {
               const val = getCsp7TimelineAnswer(stage1Data, idx);
               return (
@@ -6490,7 +6487,7 @@
         });
       }
 
-      /* Sinkronisasi live input Kelompok, Kelas, dan Tema Proyek Kelompok antar kartu Tahap 1-4 */
+      /* Sinkronisasi live input Kelompok dan Kelas antar kartu Tahap 1-4 */
       document.querySelectorAll('[data-csp7-sync="groupName"]').forEach(function (inp) {
         inp.addEventListener("input", function () {
           state.cspDraftGroupName = inp.value;
@@ -6504,15 +6501,6 @@
         inp.addEventListener("input", function () {
           state.cspDraftKelas = inp.value;
           document.querySelectorAll('[data-csp7-sync="kelas"]').forEach(function (other) {
-            if (other !== inp) other.value = inp.value;
-          });
-          clearErr();
-        });
-      });
-      document.querySelectorAll('[data-csp7-sync="theme"]').forEach(function (inp) {
-        inp.addEventListener("input", function () {
-          state.cspDraftTheme = inp.value;
-          document.querySelectorAll('[data-csp7-sync="theme"]').forEach(function (other) {
             if (other !== inp) other.value = inp.value;
           });
           clearErr();
@@ -6538,12 +6526,13 @@
       function snapshotCombined14Draft() {
         if (!isCombined14) return;
         const draft = state.cspDraftStage1 ? Object.assign({}, state.cspDraftStage1) : {};
+        const q1El = document.getElementById("csp7Question1");
         const observedEl = document.getElementById("csp7Observed");
         const toolsEl = document.getElementById("csp7Tools");
         const stepsEl = document.getElementById("csp7Steps");
         const notesEl = document.getElementById("csp7Notes");
-        const t3El = document.getElementById("csp7Theme3");
         const obs0El = document.getElementById("csp7ObsDay0");
+        if (q1El) draft.pelajaran = q1El.value;
         if (observedEl) draft.orientasi = observedEl.value;
         if (toolsEl) draft.tools = toolsEl.value;
         if (stepsEl) draft.steps = stepsEl.value;
@@ -6556,8 +6545,6 @@
           return el.value;
         });
         draft.execution = approval4Checked.join("\n");
-        const themeVal = ((t3El && t3El.value) || state.cspDraftTheme || "").trim();
-        if (themeVal || state.cspDraftTheme === "") draft.presentationTitle = themeVal;
         const fixedRows = CSP7_TIMELINE_ITEMS.map(function (item, idx) {
           const el = document.getElementById("csp7TlItem_" + idx);
           return {
@@ -6576,7 +6563,8 @@
         const nowIso = new Date().toISOString();
         targetStage.updatedAt = nowIso;
         if (stepId === 1) {
-          /* Tahap 1 menyimpan pilihan laporan, kelompok, dan kelas */
+          const q1El = document.getElementById("csp7Question1");
+          if (q1El) targetStage.pelajaran = q1El.value.trim();
         } else if (stepId === 2) {
           const observedEl = document.getElementById("csp7Observed");
           const toolsEl = document.getElementById("csp7Tools");
@@ -6591,8 +6579,6 @@
           });
           targetStage.kesesuaian = approvalChecked.join("\n");
         } else if (stepId === 3) {
-          const t3El = document.getElementById("csp7Theme3");
-          if (t3El) targetStage.presentationTitle = t3El.value.trim();
           const fixedRows = CSP7_TIMELINE_ITEMS.map(function (item, idx) {
             const el = document.getElementById("csp7TlItem_" + idx);
             return {
@@ -6754,6 +6740,14 @@
           if (kelasInput) kelasInput.focus();
           return;
         }
+        if (stepId === 1) {
+          const q1El = document.getElementById("csp7Question1");
+          if (!((q1El || {}).value || "").trim()) {
+            showErr(stepId, "Pertanyaan awal kelompok wajib diisi.");
+            if (q1El) q1El.focus();
+            return;
+          }
+        }
         if (stepId === 2 && !trimmedMembers) {
           showErr(stepId, "Nama Anggota Kelompok dan perannya wajib diisi.");
           if (membersInput) membersInput.focus();
@@ -6796,12 +6790,6 @@
           }
         }
         if (stepId === 3) {
-          const t3El = document.getElementById("csp7Theme3");
-          if (!((t3El || {}).value || "").trim()) {
-            showErr(stepId, "Tema Proyek Kelompok wajib diisi.");
-            if (t3El) t3El.focus();
-            return;
-          }
           for (let i = 0; i < CSP7_TIMELINE_ITEMS.length; i++) {
             const el = document.getElementById("csp7TlItem_" + i);
             if (!((el || {}).value || "").trim()) {
@@ -8099,12 +8087,12 @@
             let content = '';
 
             if (st.id === 1) {
+              if (s.pelajaran) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>1. Pertanyaan Awal Kelompok:</strong><br>' + esc(s.pelajaran) + '</p>';
               if (s.orientasi) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>2. Hal yang Diamati, Alat/Cara &amp; Satuan:</strong><br>' + esc(s.orientasi) + '</p>';
               if (s.tools) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Alat &amp; Bahan beserta Jumlahnya:</strong><br>' + esc(s.tools) + '</p>';
               if (s.steps) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Langkah Pelaksanaan:</strong><br>' + esc(s.steps) + '</p>';
               if (s.notes) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Hasil yang Diharapkan:</strong><br>' + esc(s.notes) + '</p>';
               if (s.kesesuaian) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Persetujuan Guru:</strong> ' + esc(s.kesesuaian.replace(/\n/g, ", ")) + '</p>';
-              if (s.presentationTitle) content += '<p style="margin:4px 0; font-size:0.88rem;"><strong>Tema Proyek Kelompok:</strong> ' + esc(s.presentationTitle) + '</p>';
               const filled = s.timeline.filter(function (r) { return r.waktu || r.kegiatan || r.pj; });
               if (filled.length) {
                 content += '<div style="margin:6px 0; font-size:0.86rem;"><strong>3. Linimasa:</strong><ul style="margin:4px 0 0; padding-left:18px;">' +
@@ -9300,7 +9288,7 @@
           '<p class="fig-cap"><b>Gambar 3.</b> Alur kerja Tahap 5, Tahap 6, dan Tahap 7. Tahap 5 memuat catatan pengamatan dan 2 foto dokumentasi, Tahap 6 memuat tautan poster Canva dan 2 foto produk atau presentasi, sedangkan Tahap 7 memuat evaluasi dan foto hasil akhir proyek.</p>' +
           '<table>' +
             '<tr><th style="width:18%;">Bagian</th><th style="width:37%;">Isi Tahap CSP</th><th style="width:23%;">Foto / Unggahan</th><th style="width:22%;">Persetujuan &amp; Nilai</th></tr>' +
-            '<tr><td>Tahap 1–4<br>(digabung)</td><td>Orientasi masalah (Tahap 1), rencana proyek dan anggota (Tahap 2), tema dan 6 butir linimasa (Tahap 3), serta hasil hari ke-0 (Tahap 4).</td><td>2 foto dokumentasi pelaksanaan (Tahap 4)</td><td>Persetujuan guru (Tahap 2 dan 4); 1 nilai gabungan</td></tr>' +
+            '<tr><td>Tahap 1–4<br>(digabung)</td><td>Orientasi masalah dan pertanyaan awal kelompok (Tahap 1), rencana proyek dan anggota (Tahap 2), 6 butir linimasa (Tahap 3), serta hasil hari ke-0 (Tahap 4).</td><td>2 foto dokumentasi pelaksanaan (Tahap 4)</td><td>Persetujuan guru (Tahap 2 dan 4); 1 nilai gabungan</td></tr>' +
             '<tr><td>Tahap 5</td><td><i>Monitoring</i> proyek: data pengamatan hari ke-0 hingga terakhir, perubahan, penyebab, dan kendala.</td><td>2 foto dokumentasi</td><td>Persetujuan guru (Tahap 5); Guru 0–100</td></tr>' +
             '<tr><td>Tahap 6</td><td>Ketercapaian hasil yang diharapkan, penjelasan hasil yang dicapai, dan tautan poster Canva.</td><td>2 foto (produk akhir dan presentasi)</td><td>Persetujuan guru (Tahap 6); Guru 0–100</td></tr>' +
             '<tr><td>Tahap 7</td><td>Hasil hari ke-0 dan akhir, ciri produk baik beserta sumbernya, keberhasilan solusi, kesimpulan, dan manfaat.</td><td>Foto hasil akhir (maksimal 3 foto)</td><td>Persetujuan guru (Tahap 7); Guru 0–100</td></tr>' +
