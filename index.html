@@ -4435,7 +4435,7 @@
         <ul>
           <li><strong>Tahap 5 (<em>Monitoring</em> Proyek):</strong> Catat data pengamatan dari hari ke-0 sampai hari terakhir, perubahan, penyebab, dan kendala; unggah 2 foto dokumentasi; lalu centang <strong>Persetujuan guru</strong>.</li>
           <li><strong>Tahap 6 (Penilaian dan Presentasi Proyek):</strong> Pilih apakah hasil yang diharapkan tercapai, jelaskan hasil yang dicapai kelompok, tempelkan tautan poster Canva, unggah 2 foto (produk akhir dan presentasi), lalu centang <strong>Persetujuan guru</strong>.</li>
-          <li><strong>Tahap 7 (Evaluasi Proyek):</strong> Tuliskan hasil hari ke-0 dan hasil akhir, ciri produk yang baik beserta sumbernya, keberhasilan solusi mengatasi masalah, kesimpulan kelompok, manfaat hasil proyek, unggah foto hasil akhir (maksimal 3 foto), lalu centang <strong>Persetujuan guru</strong>.</li>
+          <li><strong>Tahap 7 (Evaluasi Proyek):</strong> Tuliskan hasil hari ke-0 dan hasil akhir, ciri produk yang baik beserta sumbernya, kesimpulan kelompok, manfaat hasil proyek, unggah foto hasil akhir (maksimal 3 foto), lalu centang <strong>Persetujuan guru</strong>.</li>
         </ul>
         <div class="guide-note">Isian pada Tahap 1–6 yang sudah disimpan akan berstatus <strong>Sedang dikerjakan</strong> dan dapat dipantau di Laporan Masyarakat, Aktivitas Murid, serta halaman Guru. Setelah Tahap 7 disimpan, status berubah menjadi <strong>Selesai (Tahap 7/7)</strong>.</div>
       </div>
@@ -6403,7 +6403,6 @@
             ) +
             buildCsp7ApprovalFieldHtml(6, stageData.notes);
         } else if (step.id === 7) {
-          const solveStatus = String(stageData.kesesuaian || "");
           html +=
             '<div class="field">' +
               '<label for="csp7StartEnd7">Hasil hari ke-0 dan hasil akhir setiap hal yang diamati *</label>' +
@@ -6418,19 +6417,6 @@
                 'Contoh: Kompos matang berwarna cokelat kehitaman, gembur, dan berbau tanah (sumber: buku IPA Kelas IX).' +
               '</div>' +
               '<textarea class="textarea" id="csp7Reference7" style="min-height:88px;" placeholder="Tuliskan ciri produk yang baik beserta sumbernya..." required>' + esc(stageData.tools || "") + '</textarea>' +
-            '</div>' +
-            '<div class="field">' +
-              '<label>Apakah solusi kalian berhasil mengatasi masalah pada laporan? *</label>' +
-              '<div style="display:flex; flex-direction:column; gap:10px; margin-top:6px;">' +
-                ["Berhasil", "Sebagian Berhasil", "Belum Berhasil"].map(function (opt) {
-                  return (
-                    '<label style="display:flex; align-items:center; gap:10px; font-weight:500; font-size:0.92rem; cursor:pointer; min-height:32px; color:var(--ink);">' +
-                      '<input type="radio" name="csp7Solved7" value="' + opt + '" style="width:18px; height:18px; accent-color:var(--forest); flex-shrink:0;"' + (solveStatus === opt ? ' checked' : '') + ' />' +
-                      '<span>' + opt + '</span>' +
-                    '</label>'
-                  );
-                }).join("") +
-              '</div>' +
             '</div>' +
             '<div class="field">' +
               '<label for="csp7Conclusion7">Kesimpulan kelompok *</label>' +
@@ -6622,12 +6608,10 @@
         } else if (stepId === 7) {
           const se7 = document.getElementById("csp7StartEnd7");
           const ref7 = document.getElementById("csp7Reference7");
-          const svEl = document.querySelector('input[name="csp7Solved7"]:checked');
           const conc7 = document.getElementById("csp7Conclusion7");
           const bf7 = document.getElementById("csp7Benefit7");
           if (se7) targetStage.orientasi = se7.value.trim();
           if (ref7) targetStage.tools = ref7.value.trim();
-          if (svEl) targetStage.kesesuaian = svEl.value;
           if (conc7) targetStage.pelajaran = conc7.value.trim();
           if (bf7) targetStage.manfaat = bf7.value.trim();
           const approvalChecked = Array.from(document.querySelectorAll('input[name="csp7TeacherApproval_7"]:checked')).map(function (el) {
@@ -6848,12 +6832,10 @@
         if (stepId === 7) {
           const se7 = document.getElementById("csp7StartEnd7");
           const ref7 = document.getElementById("csp7Reference7");
-          const svEl = document.querySelector('input[name="csp7Solved7"]:checked');
           const conc7 = document.getElementById("csp7Conclusion7");
           const bf7 = document.getElementById("csp7Benefit7");
           if (!((se7 || {}).value || "").trim()) { showErr(stepId, "Hasil hari ke-0 dan hasil akhir wajib diisi."); if (se7) se7.focus(); return; }
           if (!((ref7 || {}).value || "").trim()) { showErr(stepId, "Ciri produk yang baik dan sumbernya wajib diisi."); if (ref7) ref7.focus(); return; }
-          if (!svEl) { showErr(stepId, "Pilih apakah solusi berhasil mengatasi masalah pada laporan."); return; }
           if (!((conc7 || {}).value || "").trim()) { showErr(stepId, "Kesimpulan kelompok wajib diisi."); if (conc7) conc7.focus(); return; }
           if (!((bf7 || {}).value || "").trim()) { showErr(stepId, "Manfaat hasil proyek wajib diisi."); if (bf7) bf7.focus(); return; }
           const photos7 = getCsp7SlotPhotos(activeGroup, 7, "7");
@@ -8123,7 +8105,6 @@
             } else if (st.id === 4) {
               if (s.orientasi) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Hasil Hari ke-0 &amp; Hasil Akhir:</strong><br>' + esc(s.orientasi) + '</p>';
               if (s.tools) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Ciri Produk Baik &amp; Sumbernya:</strong><br>' + esc(s.tools) + '</p>';
-              if (s.kesesuaian) content += '<p style="margin:4px 0; font-size:0.88rem;"><strong>Keberhasilan Mengatasi Masalah:</strong> ' + esc(s.kesesuaian) + '</p>';
               if (s.pelajaran) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Kesimpulan Kelompok:</strong><br>' + esc(s.pelajaran) + '</p>';
               if (s.manfaat) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Manfaat Hasil Proyek:</strong><br>' + esc(s.manfaat) + '</p>';
               if (s.berhasil) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Persetujuan Guru (Tahap 7):</strong> ' + esc(s.berhasil.replace(/\n/g, ", ")) + '</p>';
@@ -9291,7 +9272,7 @@
             '<tr><td>Tahap 1–4<br>(digabung)</td><td>Orientasi masalah dan pertanyaan awal kelompok (Tahap 1), rencana proyek dan anggota (Tahap 2), 6 butir linimasa (Tahap 3), serta hasil hari ke-0 (Tahap 4).</td><td>2 foto dokumentasi pelaksanaan (Tahap 4)</td><td>Persetujuan guru (Tahap 2 dan 4); 1 nilai gabungan</td></tr>' +
             '<tr><td>Tahap 5</td><td><i>Monitoring</i> proyek: data pengamatan hari ke-0 hingga terakhir, perubahan, penyebab, dan kendala.</td><td>2 foto dokumentasi</td><td>Persetujuan guru (Tahap 5); Guru 0–100</td></tr>' +
             '<tr><td>Tahap 6</td><td>Ketercapaian hasil yang diharapkan, penjelasan hasil yang dicapai, dan tautan poster Canva.</td><td>2 foto (produk akhir dan presentasi)</td><td>Persetujuan guru (Tahap 6); Guru 0–100</td></tr>' +
-            '<tr><td>Tahap 7</td><td>Hasil hari ke-0 dan akhir, ciri produk baik beserta sumbernya, keberhasilan solusi, kesimpulan, dan manfaat.</td><td>Foto hasil akhir (maksimal 3 foto)</td><td>Persetujuan guru (Tahap 7); Guru 0–100</td></tr>' +
+            '<tr><td>Tahap 7</td><td>Hasil hari ke-0 dan akhir, ciri produk baik beserta sumbernya, kesimpulan, dan manfaat.</td><td>Foto hasil akhir (maksimal 3 foto)</td><td>Persetujuan guru (Tahap 7); Guru 0–100</td></tr>' +
           '</table>' +
           '<h2>4. Panduan untuk Guru</h2>' +
           imgTag("guru", "Tampilan halaman Guru dan rekap penilaian") +
