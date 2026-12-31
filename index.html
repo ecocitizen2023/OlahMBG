@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>OlahMBG — Citizen Science Project Kelas IX SMPN 8 Makassar</title>
   <meta name="description" content="Platform Citizen Science Project kelas IX SMPN 8 Makassar untuk mengolah sisa makanan program Makan Bergizi Gratis melalui bioteknologi konvensional." />
   <meta property="og:title" content="OlahMBG" />
@@ -3881,6 +3881,352 @@
         padding: 32px;
       }
     }
+
+    /* ================= MOBILE & TABLET POLISH ================= */
+    .site-header {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .main-wrap,
+    .view,
+    .csp7-main,
+    .csp7-card,
+    .group-monitor-card,
+    .stage-detail-row,
+    .report-card,
+    .activity-card,
+    .hero-copy,
+    .hero-media-frame,
+    .modal-dialog {
+      min-width: 0;
+    }
+
+    .data-table-wrap,
+    .guide-table-wrap,
+    .member-grades-wrap {
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .csp7-card,
+    [data-csp7-section] {
+      scroll-margin-top: 76px;
+    }
+
+    @media (max-width: 860px) {
+      .header-left {
+        gap: 16px;
+      }
+
+      .mobile-drawer {
+        max-height: calc(100vh - 60px);
+        max-height: calc(100dvh - 60px);
+        overflow-y: auto;
+        padding: 10px max(16px, env(safe-area-inset-right, 0px)) max(18px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+        box-shadow: 0 12px 28px rgba(10, 32, 20, 0.22);
+      }
+
+      .mobile-nav-link {
+        display: flex;
+        align-items: center;
+        min-height: 46px;
+        padding: 11px 14px;
+      }
+
+      .csp7-nav-list {
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: 8px;
+      }
+
+      .csp7-nav-btn {
+        scroll-snap-align: start;
+        min-height: 40px;
+      }
+
+      .csp7-card,
+      [data-csp7-section] {
+        scroll-margin-top: 70px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .site-header {
+        padding-left: env(safe-area-inset-left, 0px);
+        padding-right: env(safe-area-inset-right, 0px);
+      }
+
+      .main-wrap {
+        padding: 16px max(12px, env(safe-area-inset-right, 0px)) max(36px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+      }
+
+      .site-footer {
+        padding: 20px max(14px, env(safe-area-inset-right, 0px)) max(22px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+      }
+
+      .search-input {
+        font-size: 16px;
+        min-height: 44px;
+      }
+
+      .input, .select {
+        min-height: 44px;
+      }
+
+      .btn,
+      .btn-sm {
+        white-space: normal;
+        text-align: center;
+        line-height: 1.3;
+      }
+
+      .csp7-top-row {
+        justify-content: flex-start !important;
+        margin-bottom: 10px;
+      }
+
+      .csp7-top-row .btn {
+        min-height: 42px;
+      }
+
+      .csp7-heading {
+        font-size: clamp(1.35rem, 5.8vw, 1.6rem);
+        line-height: 1.25;
+      }
+
+      .csp7-card-title {
+        font-size: clamp(1.18rem, 4.8vw, 1.38rem);
+        line-height: 1.3;
+      }
+
+      .csp7-card-desc,
+      .csp7-problem-title,
+      .csp7-problem-desc,
+      .csp7-problem-meta,
+      .stage-detail-row p,
+      .stage-detail-row a,
+      .kv-item {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      .csp7-card .field label:has(input[type="checkbox"]),
+      .csp7-card .field label:has(input[type="radio"]) {
+        min-height: 44px !important;
+        padding: 4px 0;
+      }
+
+      .csp7-card .field input[type="checkbox"],
+      .csp7-card .field input[type="radio"] {
+        width: 20px !important;
+        height: 20px !important;
+      }
+
+      .photo-remove-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 1.05rem;
+        top: 5px;
+        right: 5px;
+      }
+
+      .csp7-step-num {
+        min-height: 44px;
+        height: 44px;
+        font-size: 0.86rem;
+      }
+
+      .group-monitor-card {
+        padding: 16px 14px;
+        border-radius: 14px;
+      }
+
+      .group-monitor-title {
+        font-size: 1.18rem;
+      }
+
+      .group-monitor-head {
+        gap: 12px;
+      }
+
+      .teacher-stats .stat-tile:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+
+      .stat-tile {
+        padding: 14px;
+      }
+
+      .stat-tile-num {
+        font-size: 1.45rem;
+      }
+
+      .stage-detail-row {
+        padding: 12px;
+      }
+
+      .stage-detail-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .teacher-grade-panel {
+        padding: 14px 12px;
+      }
+
+      table.clean-table {
+        font-size: 0.82rem;
+        min-width: 580px;
+      }
+
+      table.clean-table th,
+      table.clean-table td {
+        padding: 10px 10px;
+      }
+
+      #teacherGroupControls {
+        width: 100%;
+      }
+
+      #teacherGroupControls .btn {
+        flex: 1 1 140px;
+        min-height: 42px;
+      }
+
+      .modal-backdrop {
+        padding: 10px max(10px, env(safe-area-inset-right, 0px)) max(10px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+        align-items: flex-end;
+      }
+
+      .modal-dialog {
+        max-width: 100% !important;
+        max-height: 92vh;
+        max-height: 92dvh;
+        padding: 18px 15px max(20px, env(safe-area-inset-bottom, 0px));
+        border-radius: 18px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      #lightboxModal.modal-backdrop {
+        align-items: center;
+      }
+
+      .modal-head {
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .modal-head h2 {
+        font-size: 1.2rem;
+        line-height: 1.28;
+      }
+
+      .expert-close-btn {
+        min-width: 40px;
+        min-height: 40px;
+      }
+
+      /* Preview panduan nyaman dibaca di layar HP (file unduhan tetap format 4-4-3-3 cm Times New Roman 12pt) */
+      .guide-panel {
+        font-size: 10.5pt;
+        line-height: 1.55;
+        padding: 14px 12px;
+      }
+
+      .guide-panel h3 {
+        font-size: 12.5pt;
+      }
+
+      .guide-panel p,
+      .guide-panel li,
+      .guide-note {
+        font-size: 10.5pt;
+        text-align: left;
+      }
+
+      .guide-panel ol,
+      .guide-panel ul {
+        font-size: 10.5pt;
+        padding-left: 20px;
+      }
+
+      .guide-table {
+        font-size: 9.5pt;
+      }
+
+      .guide-table th,
+      .guide-table td {
+        padding: 6px 8px;
+      }
+
+      .guide-figcaption,
+      .guide-figure figcaption {
+        font-size: 9.5pt;
+      }
+
+      .lock-input-wrap .input {
+        padding-right: 108px;
+      }
+
+      .lock-toggle-btn {
+        min-height: 36px;
+        padding: 6px 10px;
+      }
+
+      .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .form-actions .btn {
+        width: 100%;
+        min-height: 44px;
+      }
+
+      .empty-state {
+        padding: 30px 16px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .input-row {
+        grid-template-columns: 1fr;
+      }
+
+      .guide-download-btns {
+        grid-template-columns: 1fr;
+      }
+
+      .guide-modal-dialog .segmented {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grade-rubric-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .expert-actions {
+        flex-direction: column;
+      }
+
+      .expert-wa-link,
+      .expert-copy-btn {
+        width: 100%;
+        min-height: 42px;
+      }
+
+      .photo-preview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .page-header-row > div:last-child .btn,
+      #teacherGroupControls .btn {
+        flex: 1 1 100%;
+      }
+    }
   </style>
 </head>
 <body>
@@ -5984,9 +6330,19 @@
 
     function setCsp7ActiveNav(activeNum) {
       const target = Math.max(1, Math.min(7, Number(activeNum) || 1));
+      let activeBtn = null;
       document.querySelectorAll(".csp7-nav-btn[data-csp7-step]").forEach(function (btn) {
-        btn.classList.toggle("active", Number(btn.getAttribute("data-csp7-step")) === target);
+        const isAct = Number(btn.getAttribute("data-csp7-step")) === target;
+        btn.classList.toggle("active", isAct);
+        if (isAct) activeBtn = btn;
       });
+      if (activeBtn && window.innerWidth <= 860) {
+        const navList = activeBtn.closest(".csp7-nav-list");
+        if (navList && navList.scrollWidth > navList.clientWidth) {
+          const left = activeBtn.offsetLeft - (navList.clientWidth - activeBtn.offsetWidth) / 2;
+          navList.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+        }
+      }
     }
 
     function scrollToCsp7Section(secNum) {
@@ -8808,6 +9164,20 @@
         const open = drawer.classList.toggle("open");
         menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
       };
+      document.addEventListener("click", function (ev) {
+        if (!drawer.classList.contains("open")) return;
+        const header = menuBtn.closest(".site-header");
+        if (header && !header.contains(ev.target)) {
+          drawer.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 820 && drawer.classList.contains("open")) {
+          drawer.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+        }
+      });
 
       /* Report Form Upload (guarded) */
       const repFile = document.getElementById("repFotoInput");
