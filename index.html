@@ -2300,7 +2300,7 @@
     /* ================= RESPONSIVE ================= */
     @media (max-width: 1024px) {
       .hero-panel {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         padding: 28px;
       }
 
@@ -2325,7 +2325,7 @@
       }
 
       .about-grid, .form-layout, .workspace-shell, .teacher-review-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .stage-sidebar {
@@ -2337,7 +2337,7 @@
       }
 
       .roles-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -2808,7 +2808,7 @@
 
     @media (max-width: 900px) {
       .role-modal-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -2829,7 +2829,7 @@
       }
 
       .expert-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .expert-modal-dialog {
@@ -2980,7 +2980,7 @@
       }
 
       .input-row {
-        grid-template-columns: 1fr 104px;
+        grid-template-columns: minmax(0, 1fr) 104px;
         gap: 8px;
       }
 
@@ -3000,11 +3000,11 @@
       }
 
       .reports-grid, .recent-reports-grid, .form-grid-2, .login-grid, .assessment-strip, .teacher-grade-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .summary-strip, .flow-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .summary-cell {
@@ -3025,7 +3025,7 @@
       }
 
       .timeline-row, .monitor-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .row-remove {
@@ -3119,12 +3119,12 @@
       }
 
       .teacher-stats {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
       }
 
       .mini-stage-grid, .stage-step-strip {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .expert-actions {
@@ -3174,7 +3174,7 @@
 
     @media (max-width: 640px) {
       .help-tabs {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -3338,11 +3338,16 @@
       grid-template-columns: 238px minmax(0, 1fr);
       gap: 26px;
       align-items: start;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
     }
 
     .csp7-sidebar {
       position: sticky;
       top: 86px;
+      min-width: 0;
+      max-width: 100%;
       background: #f5eee1;
       border: 1px solid #eadcc2;
       border-radius: 16px;
@@ -3363,6 +3368,8 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .csp7-nav-btn {
@@ -3690,23 +3697,40 @@
 
     @media (max-width: 860px) {
       .csp7-layout {
-        grid-template-columns: 1fr;
-        gap: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        width: 100%;
+        max-width: 100%;
       }
 
       .csp7-sidebar {
         position: static;
-        padding: 14px 12px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        padding: 12px;
+      }
+
+      .csp7-main {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
       }
 
       .csp7-sidebar-title {
-        margin: 0 0 8px 6px;
+        margin: 0 0 8px 4px;
       }
 
       .csp7-nav-list {
         display: flex;
         flex-direction: row;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
         overflow-x: auto;
+        overflow-y: hidden;
         -webkit-overflow-scrolling: touch;
         gap: 6px;
         padding-bottom: 4px;
@@ -3999,6 +4023,7 @@
         line-height: 1.3;
       }
 
+      .csp7-lead,
       .csp7-card-desc,
       .csp7-problem-title,
       .csp7-problem-desc,
@@ -4006,8 +4031,20 @@
       .stage-detail-row p,
       .stage-detail-row a,
       .kv-item {
+        text-align: left;
         overflow-wrap: anywhere;
         word-break: break-word;
+      }
+
+      .csp7-card,
+      .csp7-step-bar,
+      .csp7-cards-stack,
+      .csp7-problem-box,
+      .input,
+      .textarea,
+      .select {
+        max-width: 100%;
+        min-width: 0;
       }
 
       .csp7-card .field label:has(input[type="checkbox"]),
@@ -4192,11 +4229,11 @@
 
     @media (max-width: 420px) {
       .input-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .guide-download-btns {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .guide-modal-dialog .segmented {
@@ -4204,7 +4241,7 @@
       }
 
       .grade-rubric-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
       }
 
@@ -4405,7 +4442,7 @@
         </div>
       </div>
 
-      <div class="form-layout" style="grid-template-columns: 1fr;">
+      <div class="form-layout" style="grid-template-columns: minmax(0, 1fr);">
         <form id="reportForm" class="card card-pad" novalidate>
           <div id="reportFormSuccess" class="notice-box success" style="display:none;"></div>
 
@@ -8674,7 +8711,7 @@
               '<div class="kv-item"><strong>Solusi kelompok: </strong><span>' + (sol.title ? esc(sol.title) + (sol.microorganism ? ' — ' + esc(sol.microorganism) : '') : '<em>Belum diajukan</em>') + '</span></div>' +
             '</div>' +
 
-            '<div class="assessment-strip"' + (isTeacherUnlocked() ? '' : ' style="grid-template-columns:1fr;"') + '>' +
+            '<div class="assessment-strip"' + (isTeacherUnlocked() ? '' : ' style="grid-template-columns:minmax(0, 1fr);"') + '>' +
               (isTeacherUnlocked()
                 ? '<div class="assessment-box teacher">' +
                     '<div class="assessment-head">' +
