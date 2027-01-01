@@ -668,6 +668,18 @@ const cloudApi = {
     const path = `groups/${gid}`;
     try {
       const payload: Dict = {};
+      if ('name' in partial) {
+        const cleanName = clampStr(partial.name, 120).trim();
+        if (cleanName) payload.name = cleanName;
+      }
+      if ('kelas' in partial) {
+        const cleanKelas = clampStr(partial.kelas, 60).trim();
+        if (cleanKelas) payload.kelas = cleanKelas;
+      }
+      if ('members' in partial) {
+        const cleanMembers = clampStr(partial.members, 600).trim();
+        if (cleanMembers) payload.members = cleanMembers;
+      }
       if ('reportId' in partial) {
         payload.reportId =
           typeof partial.reportId === 'string'
@@ -686,6 +698,7 @@ const cloudApi = {
         payload.stageAssessments = safe.stageAssessments;
         payload.teacherAssessment = safe.teacherAssessment;
       }
+      if (Object.keys(payload).length === 0) return true;
       await updateDoc(doc(db, 'groups', gid), payload);
       return true;
     } catch (err) {

@@ -189,9 +189,9 @@
     .nav-link {
       background: transparent;
       border: 0;
-      padding: 6px 0;
-      color: rgba(255, 255, 255, 0.84);
-      font-size: 0.9rem;
+      padding: 8px 4px;
+      color: rgba(255, 255, 255, 0.94);
+      font-size: 0.92rem;
       font-weight: 500;
       white-space: nowrap;
       flex-shrink: 0;
@@ -201,11 +201,13 @@
 
     .nav-link:hover {
       color: #ffffff;
+      border-bottom-color: rgba(255, 255, 255, 0.55);
     }
 
     .nav-link.active {
       color: #ffffff;
-      border-bottom-color: #e4a351;
+      font-weight: 600;
+      border-bottom-color: #f0b35e;
     }
 
     .header-action {
@@ -399,8 +401,8 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      min-height: calc(100vh - 64px - 220px);
-      min-height: calc(100dvh - 64px - 220px);
+      padding: 12px 0 8px;
+      min-height: auto;
     }
 
     @keyframes viewFade {
@@ -4264,6 +4266,209 @@
         flex: 1 1 100%;
       }
     }
+
+    /* ================= VALIDATOR REVISIONS: POLISH & WORKSPACE BANNERS ================= */
+    .page-lead,
+    .hero-intro,
+    .prose p,
+    .prose li,
+    .stage-guide-list li > div,
+    .aside-justified p,
+    .aside-justified li,
+    .report-card-desc,
+    .notice-box,
+    .csp7-card-desc,
+    .csp7-problem-desc,
+    .assessment-box p {
+      text-align: left !important;
+      text-justify: auto !important;
+      -webkit-hyphens: none !important;
+      hyphens: none !important;
+    }
+
+    .csp7-card,
+    .csp7-step-bar,
+    .help-tabs {
+      scroll-margin-top: 96px;
+    }
+
+    @media (max-width: 860px) {
+      .csp7-card,
+      .csp7-step-bar,
+      .help-tabs {
+        scroll-margin-top: 84px;
+      }
+    }
+
+    .csp7-identity-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      border-radius: var(--radius-xs);
+      background: var(--surface-sage);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .csp7-identity-banner strong {
+      color: var(--forest);
+    }
+
+    .csp7-feedback-banner {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--forest);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .csp7-feedback-banner.needs-revision {
+      border-left-color: var(--danger);
+      background: #fffafa;
+    }
+
+    .csp7-feedback-banner.approved {
+      border-left-color: var(--forest);
+      background: #f5fbf7;
+    }
+
+    .csp7-feedback-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .csp7-feedback-scores {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .csp7-score-tile {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      padding: 8px 10px;
+      min-width: 0;
+    }
+
+    .csp7-score-tile-label {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .csp7-score-tile-val {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--forest);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .csp7-score-tile-cmt {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      line-height: 1.4;
+      overflow-wrap: break-word;
+    }
+
+    @media (max-width: 680px) {
+      .csp7-feedback-scores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .csp7-approval-readonly {
+      padding: 12px 14px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.88rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .csp7-approval-readonly.approved {
+      background: var(--success-soft);
+      border-color: #b7dec3;
+    }
+
+    .csp7-approval-readonly.revision {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+    }
+
+    .csp7-approval-readonly.waiting {
+      background: var(--amber-soft);
+      border-color: #f0d7a8;
+    }
+
+    .csp7-draft-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    .tp-list {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tp-list li {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      line-height: 1.62;
+    }
+
+    .guide-modal-dialog .guide-panel p,
+    .guide-modal-dialog .guide-panel li,
+    .guide-modal-dialog .guide-figure figcaption {
+      text-align: left;
+      text-justify: auto;
+    }
+
+    .csp7-problem-meta,
+    .field-hint,
+    .stat-tile-label,
+    .kv-item {
+      font-size: 0.84rem;
+    }
+
+    .btn-header-logout {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .btn-header-logout:hover:not(:disabled) {
+      background: #fbe1e1;
+      border-color: var(--danger);
+    }
+
+    .main-wrap {
+      padding-top: 28px;
+      padding-bottom: 52px;
+    }
   </style>
 </head>
 <body>
@@ -4283,7 +4488,7 @@
           <button type="button" class="nav-link" data-nav="tentang">Pengenalan</button>
           <button type="button" class="nav-link" data-open-guide>Panduan Penggunaan</button>
           <button type="button" class="nav-link" data-nav="bantuan">Pusat Bantuan</button>
-          <button type="button" class="nav-link" data-open-experts>Chat dengan Ahli</button>
+          <button type="button" class="nav-link" data-open-experts>Konsultasi Ahli</button>
         </nav>
       </div>
 
@@ -4303,7 +4508,7 @@
         <button type="button" class="mobile-nav-link" data-nav="tentang">Pengenalan</button>
         <button type="button" class="mobile-nav-link" data-open-guide>Panduan Penggunaan</button>
         <button type="button" class="mobile-nav-link" data-nav="bantuan">Pusat Bantuan</button>
-        <button type="button" class="mobile-nav-link" data-open-experts>Chat dengan Ahli</button>
+        <button type="button" class="mobile-nav-link" data-open-experts>Konsultasi Ahli</button>
       </div>
     </div>
   </header>
@@ -4387,15 +4592,15 @@
             </li>
             <li>
               <span class="stage-guide-num">2.</span>
-              <div><strong>Tahap 5 — <em>Monitoring</em> Proyek:</strong> dibuat dalam bentuk poster, <em>video</em> proses pembuatan proyek, ataupun PowerPoint (PPT), dan sebagainya sesuai pilihan kelompok. Kelompok wajib mengunggah gambar poster.</div>
+              <div><strong>Tahap 5 — <em>Monitoring</em> Proyek:</strong> mencatat data pengamatan dari hari ke-0 sampai hari terakhir, perubahan yang paling jelas, penyebab perubahan, serta kendala dan cara mengatasinya. Kelompok wajib mengunggah 2 foto dokumentasi.</div>
             </li>
             <li>
               <span class="stage-guide-num">3.</span>
-              <div><strong>Tahap 6 — Penilaian dan Presentasi Proyek:</strong> memuat ringkasan hasil produk, presentasi.</div>
+              <div><strong>Tahap 6 — Penilaian &amp; Presentasi Proyek:</strong> memuat ketercapaian hasil yang diharapkan, perbandingan hasil, tautan poster Canva, serta 2 foto dokumentasi produk akhir dan presentasi.</div>
             </li>
             <li>
               <span class="stage-guide-num">4.</span>
-              <div><strong>Tahap 7 — Evaluasi Proyek:</strong> berisi refleksi keberhasilan, hal yang perlu diperbaiki, dan pelajaran penting selama proyek berlangsung.</div>
+              <div><strong>Tahap 7 — Evaluasi Proyek:</strong> membandingkan hasil hari ke-0 dan hasil akhir, ciri produk baik beserta sumbernya, kesimpulan kelompok, manfaat proyek, serta foto hasil akhir.</div>
             </li>
           </ul>
 
@@ -4522,7 +4727,16 @@
 
       <div class="card card-pad help-panel active" data-help-panel="cp">
         <h2 style="font-family:var(--font-display); font-size:1.38rem; color:var(--forest); margin:0 0 10px;">Capaian Pembelajaran (CP)</h2>
-        <p style="margin:0; color:var(--ink-muted); font-size:0.98rem; line-height:1.7;">CP: Pada akhir fase D, murid memiliki kemampuan membuat bioteknologi konvensional di lingkungan sekitarnya.</p>
+        <p style="margin:0 0 16px; color:var(--ink); font-size:0.98rem; line-height:1.7;">
+          <strong>CP IPA Fase D (Kelas IX):</strong> Pada akhir fase D, murid memiliki kemampuan merancang, melaksanakan, dan mengevaluasi produk bioteknologi konvensional sederhana untuk menyelesaikan permasalahan lingkungan di sekitarnya secara ilmiah dan bertanggung jawab.
+        </p>
+        <h3 style="font-family:var(--font-display); font-size:1.12rem; color:var(--forest); margin:0 0 8px;">Tujuan Pembelajaran (TP) Operasional</h3>
+        <ol class="tp-list">
+          <li><strong>Orientasi &amp; Analisis Masalah:</strong> Murid mampu mengidentifikasi permasalahan sisa makanan Program Makan Bergizi Gratis (MBG) atau sampah organik di lingkungan sekolah berdasarkan laporan masyarakat dan merumuskan pertanyaan investigasi kelompok.</li>
+          <li><strong>Perancangan Solusi Bioteknologi:</strong> Murid mampu merancang pengolahan limbah organik berbasis peran mikroorganisme pengurai (seperti kompos, POC, <em>eco-enzyme</em>, silase, biogas, atau pakan ternak alternatif) lengkap dengan alat, bahan, langkah kerja, dan linimasa.</li>
+          <li><strong>Pelaksanaan &amp; <em>Monitoring</em> Ilmiah:</strong> Murid mampu melaksanakan proyek sesuai rencana, mengamati dan mencatat perubahan bau, warna, serta tekstur secara berkala dari hari ke-0 hingga akhir, dan mengatasi kendala yang muncul.</li>
+          <li><strong>Presentasi &amp; Evaluasi Berbasis Bukti:</strong> Murid mampu membandingkan hasil akhir dengan target yang diharapkan, menyajikan laporan dalam bentuk poster Canva dan dokumentasi, serta menarik kesimpulan manfaat proyek berdasarkan bukti pengamatan dan rujukan ilmiah.</li>
+        </ol>
       </div>
 
       <div class="card card-pad prose help-panel" data-help-panel="materi">
@@ -4576,7 +4790,7 @@
       <div class="page-header-row">
         <div>
           <p class="section-kicker">Pemantauan &amp; Persetujuan Solusi</p>
-          <h1 id="guruHeading" class="page-heading">Pemantauan Aktivitas Guru</h1>
+          <h1 id="guruHeading" class="page-heading">Pemantauan Aktivitas Murid</h1>
           <p class="page-lead">Tinjau pengajuan solusi bioteknologi konvensional dari tiap kelompok, setujui atau minta revisi, dan nilai progres 7 tahap CSP (4 bagian penilaian).</p>
         </div>
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
@@ -4584,6 +4798,8 @@
           <button type="button" class="btn btn-light btn-sm" id="exportCsvBtn">Unduh CSV Rekap</button>
           <button type="button" class="btn btn-light btn-sm" id="exportJsonBtn">Cadangan JSON</button>
           <button type="button" class="btn btn-light btn-sm" id="importJsonBtn">Pulihkan JSON</button>
+          <button type="button" class="btn btn-light btn-sm" id="openTeacherPassBtn">Ganti Sandi</button>
+          <button type="button" class="btn btn-sm btn-header-logout" id="teacherLogoutBtn">Keluar (Logout)</button>
           <input type="file" id="importJsonInput" accept="application/json" style="display:none;" />
         </div>
       </div>
@@ -4781,7 +4997,7 @@
           <li>Baca perkembangan pengerjaan, catatan pengamatan dan foto Tahap 5, tautan poster Canva serta foto Tahap 6, hasil evaluasi Tahap 7, dan tanggapan yang sudah masuk.</li>
           <li>Untuk memberi tanggapan, tekan <strong>Beri Penilaian Masyarakat</strong>, pilih bagian proyek, pilih bintang 1–5, isi nama serta komentar yang sopan, lalu tekan <strong>Kirim Penilaian</strong>.</li>
         </ol>
-        <div class="guide-note">Jika ada pertanyaan terkait kegiatan proyek, silakan buka menu <strong>Chat dengan Ahli</strong> di bagian atas halaman untuk melihat kontak dosen pendamping.</div>
+        <div class="guide-note">Jika ada pertanyaan terkait kegiatan proyek, silakan buka menu <strong>Konsultasi Ahli</strong> di bagian atas halaman untuk melihat kontak dosen pendamping.</div>
       </div>
 
       <div class="guide-panel" data-guide-panel="murid">
@@ -4804,9 +5020,9 @@
         <ol>
           <li>Tekan <strong>Mulai Proyek</strong> di Beranda atau menu <strong>Pilih Peran</strong> lalu pilih <strong>Murid</strong>.</li>
           <li><strong>Tahap 1 (Orientasi Masalah Proyek):</strong> Pastikan laporan masalah sudah sesuai, lalu isi Kelompok, Kelas, dan pertanyaan awal kelompok.</li>
-          <li><strong>Tahap 2 (Pembuatan Rencana Proyek):</strong> Tulis solusi pengolahan, nama anggota kelompok beserta perannya, alat dan bahan, langkah kerja, hasil yang diharapkan, lalu centang <strong>Persetujuan guru</strong> setelah ditinjau.</li>
+          <li><strong>Tahap 2 (Pembuatan Rencana Proyek):</strong> Tulis solusi pengolahan, nama anggota kelompok beserta perannya, alat dan bahan, langkah kerja, dan hasil yang diharapkan. Status persetujuan guru akan diperbarui otomatis oleh guru setelah meninjau.</li>
           <li><strong>Tahap 3 (Pembuatan Linimasa):</strong> Isi tanggal dan penanggung jawab pada enam butir kegiatan linimasa.</li>
-          <li><strong>Tahap 4 (Pelaksanaan Proyek):</strong> Catat hasil pengamatan hari ke-0, unggah 2 foto dokumentasi (proses pembuatan dan hasil hari ke-0), lalu centang <strong>Persetujuan guru</strong>.</li>
+          <li><strong>Tahap 4 (Pelaksanaan Proyek):</strong> Catat hasil pengamatan hari ke-0 dan unggah 2 foto dokumentasi (proses pembuatan dan hasil hari ke-0).</li>
         </ol>
 
         <h3>3. Mengisi Tahap 5, 6, dan 7</h3>
@@ -4816,11 +5032,11 @@
           <figcaption><strong>Gambar 3.</strong> Alur kerja Tahap 5, Tahap 6, dan Tahap 7. Tahap 5 memuat catatan pengamatan dan 2 foto dokumentasi, Tahap 6 memuat tautan poster Canva dan 2 foto produk atau presentasi, sedangkan Tahap 7 memuat evaluasi dan foto hasil akhir proyek.</figcaption>
         </figure>
         <ul>
-          <li><strong>Tahap 5 (<em>Monitoring</em> Proyek):</strong> Catat data pengamatan dari hari ke-0 sampai hari terakhir, perubahan, penyebab, dan kendala; unggah 2 foto dokumentasi; lalu centang <strong>Persetujuan guru</strong>.</li>
-          <li><strong>Tahap 6 (Penilaian dan Presentasi Proyek):</strong> Pilih apakah hasil yang diharapkan tercapai, jelaskan hasil yang dicapai kelompok, tempelkan tautan poster Canva, unggah 2 foto (produk akhir dan presentasi), lalu centang <strong>Persetujuan guru</strong>.</li>
-          <li><strong>Tahap 7 (Evaluasi Proyek):</strong> Tuliskan hasil hari ke-0 dan hasil akhir, ciri produk yang baik beserta sumbernya, kesimpulan kelompok, manfaat hasil proyek, unggah foto hasil akhir (maksimal 3 foto), lalu centang <strong>Persetujuan guru</strong>.</li>
+          <li><strong>Tahap 5 (<em>Monitoring</em> Proyek):</strong> Catat data pengamatan dari hari ke-0 sampai hari terakhir, perubahan, penyebab, dan kendala; lalu unggah 2 foto dokumentasi.</li>
+          <li><strong>Tahap 6 (Penilaian &amp; Presentasi Proyek):</strong> Pilih apakah hasil yang diharapkan tercapai, jelaskan hasil yang dicapai kelompok, tempelkan tautan poster Canva, dan unggah 2 foto (produk akhir dan presentasi).</li>
+          <li><strong>Tahap 7 (Evaluasi Proyek):</strong> Tuliskan hasil hari ke-0 dan hasil akhir, ciri produk yang baik beserta sumbernya, kesimpulan kelompok, manfaat hasil proyek, dan unggah foto hasil akhir (maksimal 3 foto).</li>
         </ul>
-        <div class="guide-note">Isian pada Tahap 1–6 yang sudah disimpan akan berstatus <strong>Sedang dikerjakan</strong> dan dapat dipantau di Laporan Masyarakat, Aktivitas Murid, serta halaman Guru. Setelah Tahap 7 disimpan, status berubah menjadi <strong>Selesai (Tahap 7/7)</strong>.</div>
+        <div class="guide-note">Isian pada Ruang Kerja otomatis tersimpan sebagai draf di perangkatmu saat mengetik. Status persetujuan, catatan revisi, serta nilai dari guru juga langsung tampil di bagian atas Ruang Kerja Murid.</div>
       </div>
 
       <div class="guide-panel" data-guide-panel="guru">
@@ -4837,9 +5053,9 @@
         <ol>
           <li>Dari Beranda, tekan <strong>Pilih Peran</strong> lalu pilih <strong>Guru</strong>, kemudian masukkan sandi akses guru untuk membuka halaman Guru.</li>
           <li>Pada <em>tab</em> <strong>Semua Kelompok</strong>, periksa masalah yang dipilih dan usulan produk setiap kelompok. Tambahkan catatan bila perlu, lalu tekan <strong>Setujui Solusi</strong> atau <strong>Minta Revisi</strong>.</li>
-          <li>Buka rincian tiap bagian untuk memeriksa tulisan, centang <strong>Persetujuan guru</strong> (Tahap 2, 4, 5, 6, dan 7), foto Tahap 4, catatan serta foto Tahap 5, tautan poster Canva dan foto Tahap 6, serta foto hasil akhir Tahap 7.</li>
-          <li>Masukkan nilai 0–100 dan umpan balik pada masing-masing bagian (Tahap 1–4, Tahap 5, Tahap 6, dan Tahap 7), lalu tekan <strong>Simpan Nilai</strong>.</li>
-          <li>Nilai Akhir dan Predikat otomatis tampil pada tabel anggota dan berlaku sama untuk seluruh anggota dalam satu kelompok.</li>
+          <li>Buka rincian tiap bagian untuk memeriksa tulisan, foto Tahap 4, catatan serta foto Tahap 5, tautan poster Canva dan foto Tahap 6, serta foto hasil akhir Tahap 7.</li>
+          <li>Masukkan nilai 0–100 dan umpan balik pada masing-masing bagian (Tahap 1–4, Tahap 5, Tahap 6, dan Tahap 7), lalu tekan <strong>Simpan Nilai</strong>. Nilai dan catatan revisi akan langsung tampil di Ruang Kerja kelompok terkait.</li>
+          <li>Nilai Akhir dan Predikat otomatis tampil pada tabel anggota dan berlaku sama untuk seluruh anggota dalam satu kelompok. Gunakan tombol <strong>Keluar (Logout)</strong> setelah selesai memakai komputer bersama.</li>
         </ol>
 
         <h3>Pengelolaan Laporan dan Data</h3>
@@ -4932,8 +5148,8 @@
         <h2 id="teacherPassTitle" style="margin:0;">Ganti Kode Akses Guru</h2>
         <button type="button" class="expert-close-btn" data-close-modal="teacherPassModal" aria-label="Tutup">&times;</button>
       </div>
-      <p style="margin:0 0 16px; font-size:0.89rem; color:var(--ink-muted); line-height:1.6; text-align:justify; text-justify:inter-word; -webkit-hyphens:auto; hyphens:auto; overflow-wrap:break-word;">
-        Perubahan kode akses hanya disimpan di penyimpanan lokal <em>browser</em> perangkat ini (<em>localStorage</em>). Pastikan kode baru dicatat agar tidak lupa.
+      <p style="margin:0 0 16px; font-size:0.89rem; color:var(--ink-muted); line-height:1.6; text-align:left;">
+        Perubahan sandi hanya disimpan sebagai kode terenkripsi (SHA-256) pada perangkat/browser ini. Pastikan sandi baru dicatat agar tidak lupa.
       </p>
       <form id="teacherPassForm" novalidate>
         <div class="field">
@@ -4980,6 +5196,8 @@
     const SESSION_GROUP_KEY = "olahmbg_smpn8_v4_active_group";
     const TEACHER_AUTH_KEY = "olahmbg_smpn8_v4_teacher_pass_hash";
     const TEACHER_SESSION_KEY = "olahmbg_smpn8_v4_teacher_unlocked";
+    const TEACHER_SESSION_TS_KEY = "olahmbg_smpn8_v4_teacher_last_active";
+    const TEACHER_SESSION_TIMEOUT_MS = 30 * 60 * 1000;
     const DEFAULT_TEACHER_HASH = "c739536db11ab4dd891cd4c475004cb5b8248fbd48d9540a4650de5738b793e3";
 
     /* Pure-JS SHA-256 (UTF-8) agar kunci guru konsisten di https, localhost, maupun file:// offline */
@@ -5050,12 +5268,34 @@
 
     let teacherUnlockedMem = false;
 
-    function isTeacherUnlocked() {
-      if (teacherUnlockedMem) return true;
+    function touchTeacherSession() {
+      if (!teacherUnlockedMem) {
+        try {
+          if (sessionStorage.getItem(TEACHER_SESSION_KEY) !== "1") return;
+        } catch (_) {
+          return;
+        }
+      }
       try {
-        return sessionStorage.getItem(TEACHER_SESSION_KEY) === "1";
+        sessionStorage.setItem(TEACHER_SESSION_TS_KEY, String(Date.now()));
+      } catch (_) {}
+    }
+
+    function isTeacherUnlocked() {
+      try {
+        const flag = teacherUnlockedMem || sessionStorage.getItem(TEACHER_SESSION_KEY) === "1";
+        if (!flag) return false;
+        const tsRaw = sessionStorage.getItem(TEACHER_SESSION_TS_KEY);
+        if (tsRaw) {
+          const elapsed = Date.now() - Number(tsRaw);
+          if (Number.isFinite(elapsed) && elapsed > TEACHER_SESSION_TIMEOUT_MS) {
+            lockTeacherSession();
+            return false;
+          }
+        }
+        return true;
       } catch (_) {
-        return false;
+        return teacherUnlockedMem;
       }
     }
 
@@ -5063,7 +5303,7 @@
       const badge = document.getElementById("teacherAccountBadge");
       if (!badge) return;
       if (isTeacherUnlocked()) {
-        badge.textContent = "Mode Guru aktif";
+        badge.textContent = "Mode Guru aktif (otomatis terkunci 30 menit)";
         badge.style.display = "inline-flex";
       } else {
         badge.textContent = "";
@@ -5075,6 +5315,7 @@
       teacherUnlockedMem = true;
       try {
         sessionStorage.setItem(TEACHER_SESSION_KEY, "1");
+        sessionStorage.setItem(TEACHER_SESSION_TS_KEY, String(Date.now()));
       } catch (_) {}
       updateTeacherBadgeUI();
     }
@@ -5083,6 +5324,7 @@
       teacherUnlockedMem = false;
       try {
         sessionStorage.removeItem(TEACHER_SESSION_KEY);
+        sessionStorage.removeItem(TEACHER_SESSION_TS_KEY);
       } catch (_) {}
       updateTeacherBadgeUI();
     }
@@ -5119,10 +5361,10 @@
         code: "Tahap 5",
         title: "Monitoring Proyek",
         short: "Tahap 5 · Monitoring",
-        subtitle: "Dibuat dalam bentuk poster, video, PPT, dan sebagainya",
-        description: "Hasil monitoring dibuat dalam bentuk poster, video proses pembuatan proyek, ataupun PowerPoint (PPT), dan sebagainya sesuai pilihan kelompok. Kelompok wajib mengunggah gambar poster.",
+        subtitle: "Data pengamatan harian & 2 foto dokumentasi",
+        description: "Catat data pengamatan dari hari ke-0 sampai terakhir, perubahan yang paling jelas, penyebab perubahan, serta kendala dan cara mengatasinya. Wajib unggah 2 foto dokumentasi.",
         photoRequired: true,
-        photoLabel: "Gambar poster monitoring proyek",
+        photoLabel: "Foto dokumentasi monitoring proyek",
         requiresApproval: true
       },
       {
@@ -6024,7 +6266,7 @@
       }
 
       html +=
-        '<form id="claimNewGroupForm">' +
+        '<form id="claimNewGroupForm" novalidate>' +
           '<p style="margin:0 0 12px; font-weight:700; font-size:0.95rem; color:var(--forest);">Atau daftar kelompok baru</p>' +
           '<div class="form-grid-2">' +
             '<div class="field">' +
@@ -6191,9 +6433,9 @@
       {
         id: 6,
         parentId: 3,
-        label: "6. Penilaian Proyek",
-        shortTitle: "Penilaian Proyek",
-        desc: "Memuat ringkasan hasil produk, presentasi."
+        label: "6. Penilaian & Presentasi Proyek",
+        shortTitle: "Penilaian & Presentasi Proyek",
+        desc: "Catat ketercapaian hasil yang diharapkan, perbandingan hasil, tautan poster Canva, dan 2 foto dokumentasi produk akhir serta presentasi."
       },
       {
         id: 7,
@@ -6416,11 +6658,29 @@
       const doneMap = loadCsp7DoneMap(activeGroupId);
       const selectedRep = getCsp7ActiveReport(activeGroup);
 
-      const groupNameVal = state.cspDraftGroupName || (activeGroup ? activeGroup.name : "");
-      const kelasVal = state.cspDraftKelas !== "" ? state.cspDraftKelas : (activeGroup ? (activeGroup.kelas || "") : "");
+      const CSP7_DRAFT_KEY = "olahmbg_csp7_autodraft_v1";
+      function loadCsp7AutoDraft(gidKey) {
+        try {
+          const all = JSON.parse(localStorage.getItem(CSP7_DRAFT_KEY) || "{}");
+          return (all && typeof all === "object" && all[gidKey]) ? all[gidKey] : null;
+        } catch (_) {
+          return null;
+        }
+      }
+      const autoDraftKey = activeGroupId || "__new__";
+      const savedDraft = loadCsp7AutoDraft(autoDraftKey);
+      const getDraftStr = function (key, fallback) {
+        if (savedDraft && typeof savedDraft[key] === "string" && savedDraft[key] !== "") {
+          return savedDraft[key];
+        }
+        return fallback;
+      };
+
+      const groupNameVal = state.cspDraftGroupName || getDraftStr("groupName", activeGroup ? activeGroup.name : "");
+      const kelasVal = state.cspDraftKelas !== "" ? state.cspDraftKelas : getDraftStr("kelas", activeGroup ? (activeGroup.kelas || "") : "");
       const membersVal = state.cspDraftMembers !== ""
         ? state.cspDraftMembers
-        : (activeGroup && activeGroup.members && activeGroup.members !== "-" ? activeGroup.members : "");
+        : getDraftStr("members", activeGroup && activeGroup.members && activeGroup.members !== "-" ? activeGroup.members : "");
       const membersFieldHtml =
         '<div class="field">' +
           '<label for="csp7Members">Nama Anggota Kelompok dan perannya *</label>' +
@@ -6431,7 +6691,7 @@
         '</div>';
       const solutionVal = state.cspDraftSolution !== ""
         ? state.cspDraftSolution
-        : (activeGroup && activeGroup.solution ? (activeGroup.solution.title || activeGroup.solution.description || "") : "");
+        : getDraftStr("solution", activeGroup && activeGroup.solution ? (activeGroup.solution.title || activeGroup.solution.description || "") : "");
       const solApproved = Boolean(activeGroup && activeGroup.solution && activeGroup.solution.status === "Disetujui");
 
       const claimingNames = selectedRep
@@ -6442,16 +6702,25 @@
         : (groupNameVal ? ("Dipilih oleh " + groupNameVal) : "Belum dipilih kelompok");
 
       function buildIdentityRowHtml(secId) {
+        if (secId === 1) {
+          return (
+            '<div class="form-grid-2">' +
+              '<div class="field">' +
+                '<label for="csp7GroupName_1">Kelompok *</label>' +
+                '<input class="input" id="csp7GroupName_1" data-csp7-sync="groupName" type="text" placeholder="Contoh: Kelompok 1" value="' + esc(groupNameVal) + '" required />' +
+              '</div>' +
+              '<div class="field">' +
+                '<label for="csp7Kelas_1">Kelas *</label>' +
+                '<input class="input" id="csp7Kelas_1" data-csp7-sync="kelas" type="text" placeholder="Contoh: Kelas IX.4" value="' + esc(kelasVal) + '" required />' +
+              '</div>' +
+            '</div>'
+          );
+        }
+        const labelText = (groupNameVal || "Belum diisi") + (kelasVal ? (" · Kelas " + kelasVal) : "");
         return (
-          '<div class="form-grid-2">' +
-            '<div class="field">' +
-              '<label for="csp7GroupName_' + secId + '">Kelompok *</label>' +
-              '<input class="input" id="csp7GroupName_' + secId + '" data-csp7-sync="groupName" type="text" placeholder="Contoh: Kelompok 1" value="' + esc(groupNameVal) + '" required />' +
-            '</div>' +
-            '<div class="field">' +
-              '<label for="csp7Kelas_' + secId + '">Kelas *</label>' +
-              '<input class="input" id="csp7Kelas_' + secId + '" data-csp7-sync="kelas" type="text" placeholder="Contoh: Kelas IX.4" value="' + esc(kelasVal) + '" required />' +
-            '</div>' +
+          '<div class="csp7-identity-banner">' +
+            '<span><strong>Identitas Kelompok:</strong> ' + esc(labelText) + '</span>' +
+            '<button type="button" class="text-link-btn" style="font-size:0.82rem;" data-csp7-jump-step="1">Ubah di Tahap 1</button>' +
           '</div>'
         );
       }
@@ -6465,27 +6734,73 @@
               '<button type="button" class="btn btn-light" id="csp7SaveBtn_' + secId + '" data-csp7-save="' + secId + '">Simpan Tahap ' + secId + '</button>' +
               '<button type="button" class="btn btn-primary" id="csp7SaveNextBtn_' + secId + '" data-csp7-save-next="' + secId + '">' + (secId === 7 ? 'Selesai &amp; Simpan' : 'Simpan &amp; Lanjut →') + '</button>' +
             '</div>' +
+          '</div>' +
+          '<div class="csp7-draft-badge" id="csp7DraftHint_' + secId + '">' + (savedDraft ? 'Draf belum tersimpan dipulihkan otomatis dari perangkat ini.' : 'Isian tersimpan otomatis sebagai draf sementara saat mengetik.') + '</div>'
+        );
+      }
+
+      function buildCsp7ApprovalFieldHtml(_secId, _rawVal) {
+        const solStatus = (activeGroup && activeGroup.solution && activeGroup.solution.status) ? activeGroup.solution.status : "Belum diajukan";
+        const note = (activeGroup && activeGroup.solution && activeGroup.solution.teacherNote) ? activeGroup.solution.teacherNote : "";
+        let cls = "csp7-approval-readonly";
+        let desc = "Status persetujuan akan diperbarui langsung oleh guru dari Mode Guru setelah meninjau rancangan dan progres kelompokmu.";
+        if (solStatus === "Disetujui") {
+          cls += " approved";
+          desc = "Rancangan solusi kelompokmu telah disetujui oleh guru.";
+        } else if (solStatus === "Perlu revisi") {
+          cls += " revision";
+          desc = "Guru meminta revisi. Perbaiki isian kelompok sesuai catatan revisi di bawah lalu simpan kembali.";
+        } else if (solStatus === "Menunggu") {
+          cls += " waiting";
+          desc = "Pengajuan telah dikirim dan sedang menunggu peninjauan dari guru di Mode Guru.";
+        }
+        return (
+          '<div class="field">' +
+            '<label>Status Persetujuan Guru (diatur otomatis oleh guru)</label>' +
+            '<div class="' + cls + '">' +
+              '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">' +
+                solutionStatusBadge(solStatus) +
+              '</div>' +
+              '<div>' + esc(desc) + '</div>' +
+              (note ? '<div style="margin-top:6px; padding-top:6px; border-top:1px solid rgba(0,0,0,0.08);"><strong>Catatan Guru:</strong> ' + esc(note) + '</div>' : '') +
+            '</div>' +
           '</div>'
         );
       }
 
-      function buildCsp7ApprovalFieldHtml(secId, rawVal) {
-        const val = String(rawVal || "");
-        const approvedChecked = val.indexOf("Sudah disetujui guru") !== -1;
-        const revisedChecked = val.indexOf("Sudah diperbaiki sesuai saran guru") !== -1;
-        const fieldName = "csp7TeacherApproval_" + secId;
+      function buildTeacherFeedbackBannerHtml(grp) {
+        if (!grp) return "";
+        const sol = grp.solution || { status: "Belum diajukan", teacherNote: "" };
+        const gs = getGroupGradingSummary(grp);
+        const saMap = grp.stageAssessments || {};
+        const isRev = sol.status === "Perlu revisi";
+        const isApp = sol.status === "Disetujui";
         return (
-          '<div class="field">' +
-            '<label>Persetujuan guru *</label>' +
-            '<div style="display:flex; flex-direction:column; gap:10px; margin-top:6px;">' +
-              '<label style="display:flex; align-items:center; gap:10px; font-weight:500; font-size:0.92rem; cursor:pointer; min-height:32px; color:var(--ink);">' +
-                '<input type="checkbox" name="' + fieldName + '" value="Sudah disetujui guru" style="width:18px; height:18px; accent-color:var(--forest); flex-shrink:0;"' + (approvedChecked ? ' checked' : '') + ' />' +
-                '<span>Sudah disetujui guru</span>' +
-              '</label>' +
-              '<label style="display:flex; align-items:center; gap:10px; font-weight:500; font-size:0.92rem; cursor:pointer; min-height:32px; color:var(--ink);">' +
-                '<input type="checkbox" name="' + fieldName + '" value="Sudah diperbaiki sesuai saran guru" style="width:18px; height:18px; accent-color:var(--forest); flex-shrink:0;"' + (revisedChecked ? ' checked' : '') + ' />' +
-                '<span>Sudah diperbaiki sesuai saran guru</span>' +
-              '</label>' +
+          '<div class="csp7-feedback-banner' + (isRev ? ' needs-revision' : (isApp ? ' approved' : '')) + '">' +
+            '<div class="csp7-feedback-head">' +
+              '<div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">' +
+                '<strong style="color:var(--forest); font-size:0.96rem;">Status &amp; Penilaian Guru</strong>' +
+                solutionStatusBadge(sol.status) +
+              '</div>' +
+              (gs.avg !== null
+                ? '<span class="grade-predicate-badge ' + gs.predicate.cls + ' tabular">' + (gs.isComplete ? 'Nilai Akhir: ' : 'Sementara: ') + gs.avg + '/100 (' + gs.predicate.letter + ' · ' + esc(gs.predicate.label) + ')</span>'
+                : '<span class="status-label neutral">Belum dinilai</span>') +
+            '</div>' +
+            (sol.teacherNote
+              ? '<div style="font-size:0.88rem; color:var(--ink); line-height:1.5; margin-bottom:8px; padding:8px 10px; border-radius:6px; background:rgba(255,255,255,0.85); border:1px solid var(--border);"><strong>Catatan Revisi / Umpan Balik Solusi:</strong> ' + esc(sol.teacherNote) + '</div>'
+              : '<div style="font-size:0.84rem; color:var(--ink-muted); margin-bottom:4px;">Catatan guru dan nilai empat bagian CSP kelompokmu akan tampil di sini setelah ditinjau guru.</div>') +
+            '<div class="csp7-feedback-scores">' +
+              STAGES.map(function (st) {
+                const sa = saMap[st.id] || { score: null, comment: "" };
+                const scText = (sa.score !== null && sa.score !== "") ? (sa.score + "/100") : "—";
+                return (
+                  '<div class="csp7-score-tile">' +
+                    '<div class="csp7-score-tile-label">' + esc(st.code) + '</div>' +
+                    '<div class="csp7-score-tile-val">' + esc(scText) + '</div>' +
+                    (sa.comment ? '<div class="csp7-score-tile-cmt">' + esc(sa.comment) + '</div>' : '') +
+                  '</div>'
+                );
+              }).join("") +
             '</div>' +
           '</div>'
         );
@@ -6523,12 +6838,17 @@
       /* Right Main Column */
       html += '<div class="csp7-main">';
 
-      /* Top Kembali Button (no Keluar, no KELAS IX pill) */
+      /* Top Kembali Button */
       html +=
         '<div class="csp7-top-row" style="justify-content:flex-end;">' +
           '<button type="button" class="btn btn-light btn-sm" data-room-back>← Kembali</button>' +
         '</div>' +
         '<h2 class="csp7-heading" id="kelompokHeading">Ruang Kerja Proyek OlahMBG</h2>';
+
+      /* Teacher status, revision note & 4-component grades banner for the active group */
+      if (activeGroup) {
+        html += buildTeacherFeedbackBannerHtml(activeGroup);
+      }
 
       /* Horizontal 4-Tab Bar (1–4, 5, 6, 7) */
       html +=
@@ -6866,7 +7186,142 @@
         });
       }
 
-      /* Sinkronisasi live input Kelompok dan Kelas antar kartu Tahap 1-4 */
+      /* Sinkronisasi live input Kelompok dan Kelas & auto-draft ke localStorage */
+      const autoDraftKey = activeGroup ? activeGroup.id : "__new__";
+      const CSP7_DRAFT_KEY = "olahmbg_csp7_autodraft_v1";
+      let draftSaveTimer = null;
+
+      function collectAutoDraft() {
+        const d = {};
+        const gn = document.getElementById("csp7GroupName_1");
+        const kl = document.getElementById("csp7Kelas_1");
+        if (gn) d.groupName = gn.value;
+        if (kl) d.kelas = kl.value;
+        const fields = {
+          members: "csp7Members",
+          solution: "csp7Solution",
+          q1: "csp7Question1",
+          observed: "csp7Observed",
+          tools: "csp7Tools",
+          steps: "csp7Steps",
+          notes: "csp7Notes",
+          obs0: "csp7ObsDay0",
+          obsLog5: "csp7ObsLog5",
+          clearChange5: "csp7ClearChange5",
+          cause5: "csp7Cause5",
+          obstacle5: "csp7Obstacle5",
+          compare6: "csp7Compare6",
+          presLink: "csp7PresLink",
+          startEnd7: "csp7StartEnd7",
+          ref7: "csp7Reference7",
+          conc7: "csp7Conclusion7",
+          benefit7: "csp7Benefit7"
+        };
+        Object.keys(fields).forEach(function (k) {
+          const el = document.getElementById(fields[k]);
+          if (el) d[k] = el.value;
+        });
+        CSP7_TIMELINE_ITEMS.forEach(function (_item, idx) {
+          const el = document.getElementById("csp7TlItem_" + idx);
+          if (el) d["tl_" + idx] = el.value;
+        });
+        const ach = document.querySelector('input[name="csp7Achieved6"]:checked');
+        if (ach) d.achieved6 = ach.value;
+        return d;
+      }
+
+      function scheduleAutoDraftSave() {
+        if (draftSaveTimer) clearTimeout(draftSaveTimer);
+        draftSaveTimer = setTimeout(function () {
+          try {
+            const all = JSON.parse(localStorage.getItem(CSP7_DRAFT_KEY) || "{}");
+            const safe = all && typeof all === "object" ? all : {};
+            const prev = safe[autoDraftKey] && typeof safe[autoDraftKey] === "object" ? safe[autoDraftKey] : {};
+            safe[autoDraftKey] = Object.assign({}, prev, collectAutoDraft());
+            localStorage.setItem(CSP7_DRAFT_KEY, JSON.stringify(safe));
+            document.querySelectorAll("[id^='csp7DraftHint_']").forEach(function (el) {
+              el.textContent = "Draf tersimpan otomatis di perangkat ini.";
+            });
+          } catch (_) {}
+        }, 300);
+      }
+
+      function clearAutoDraftForGroup(gidKey) {
+        try {
+          const all = JSON.parse(localStorage.getItem(CSP7_DRAFT_KEY) || "{}");
+          if (all && typeof all === "object") {
+            delete all[gidKey];
+            delete all["__new__"];
+            localStorage.setItem(CSP7_DRAFT_KEY, JSON.stringify(all));
+          }
+        } catch (_) {}
+      }
+
+      /* Restore auto-draft into currently mounted fields */
+      try {
+        const allDrafts = JSON.parse(localStorage.getItem(CSP7_DRAFT_KEY) || "{}");
+        const curDraft = allDrafts && typeof allDrafts === "object" ? allDrafts[autoDraftKey] : null;
+        if (curDraft && typeof curDraft === "object") {
+          const mapRestore = {
+            q1: "csp7Question1",
+            observed: "csp7Observed",
+            tools: "csp7Tools",
+            steps: "csp7Steps",
+            notes: "csp7Notes",
+            obs0: "csp7ObsDay0",
+            obsLog5: "csp7ObsLog5",
+            clearChange5: "csp7ClearChange5",
+            cause5: "csp7Cause5",
+            obstacle5: "csp7Obstacle5",
+            compare6: "csp7Compare6",
+            presLink: "csp7PresLink",
+            startEnd7: "csp7StartEnd7",
+            ref7: "csp7Reference7",
+            conc7: "csp7Conclusion7",
+            benefit7: "csp7Benefit7"
+          };
+          Object.keys(mapRestore).forEach(function (k) {
+            const el = document.getElementById(mapRestore[k]);
+            if (el && typeof curDraft[k] === "string" && curDraft[k] !== "" && !el.value) {
+              el.value = curDraft[k];
+            }
+          });
+          CSP7_TIMELINE_ITEMS.forEach(function (_item, idx) {
+            const el = document.getElementById("csp7TlItem_" + idx);
+            if (el && typeof curDraft["tl_" + idx] === "string" && curDraft["tl_" + idx] !== "" && !el.value) {
+              el.value = curDraft["tl_" + idx];
+            }
+          });
+          if (curDraft.achieved6) {
+            const rad = document.querySelector('input[name="csp7Achieved6"][value="' + curDraft.achieved6 + '"]');
+            if (rad && !document.querySelector('input[name="csp7Achieved6"]:checked')) rad.checked = true;
+          }
+        }
+      } catch (_) {}
+
+      const wsRoot = document.getElementById("groupWorkspaceRoot");
+      if (wsRoot) {
+        wsRoot.querySelectorAll("input, textarea, select").forEach(function (el) {
+          if (el.type === "file") return;
+          el.addEventListener("input", scheduleAutoDraftSave);
+          el.addEventListener("change", scheduleAutoDraftSave);
+        });
+      }
+
+      document.querySelectorAll("[data-csp7-jump-step]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = Number(btn.getAttribute("data-csp7-jump-step")) || 1;
+          scheduleAutoDraftSave();
+          if (isCombined14 && target <= 4) {
+            scrollToCsp7Section(target);
+          } else {
+            state.cspStep = target;
+            renderRuangKelompok();
+            setTimeout(function () { scrollToCsp7Section(target); }, 30);
+          }
+        });
+      });
+
       document.querySelectorAll('[data-csp7-sync="groupName"]').forEach(function (inp) {
         inp.addEventListener("input", function () {
           state.cspDraftGroupName = inp.value;
@@ -6916,14 +7371,6 @@
         if (toolsEl) draft.tools = toolsEl.value;
         if (stepsEl) draft.steps = stepsEl.value;
         if (notesEl) draft.notes = notesEl.value;
-        const approval2Checked = Array.from(document.querySelectorAll('input[name="csp7TeacherApproval_2"]:checked')).map(function (el) {
-          return el.value;
-        });
-        draft.kesesuaian = approval2Checked.join("\n");
-        const approval4Checked = Array.from(document.querySelectorAll('input[name="csp7TeacherApproval_4"]:checked')).map(function (el) {
-          return el.value;
-        });
-        draft.execution = approval4Checked.join("\n");
         const fixedRows = CSP7_TIMELINE_ITEMS.map(function (item, idx) {
           const el = document.getElementById("csp7TlItem_" + idx);
           return {
@@ -6953,10 +7400,6 @@
           if (toolsEl) targetStage.tools = toolsEl.value.trim();
           if (stepsEl) targetStage.steps = stepsEl.value.trim();
           if (notesEl) targetStage.notes = notesEl.value.trim();
-          const approvalChecked = Array.from(document.querySelectorAll('input[name="csp7TeacherApproval_2"]:checked')).map(function (el) {
-            return el.value;
-          });
-          targetStage.kesesuaian = approvalChecked.join("\n");
         } else if (stepId === 3) {
           const fixedRows = CSP7_TIMELINE_ITEMS.map(function (item, idx) {
             const el = document.getElementById("csp7TlItem_" + idx);
@@ -6970,10 +7413,6 @@
         } else if (stepId === 4) {
           const obs0El = document.getElementById("csp7ObsDay0");
           if (obs0El) targetStage.bau = obs0El.value.trim();
-          const approvalChecked = Array.from(document.querySelectorAll('input[name="csp7TeacherApproval_4"]:checked')).map(function (el) {
-            return el.value;
-          });
-          targetStage.execution = approvalChecked.join("\n");
         } else if (stepId === 5) {
           const log5El = document.getElementById("csp7ObsLog5");
           const cc5El = document.getElementById("csp7ClearChange5");
@@ -6983,10 +7422,6 @@
           if (cc5El) targetStage.bentuk = cc5El.value.trim();
           if (c5El) targetStage.bau = c5El.value.trim();
           if (ob5El) targetStage.perbaiki = ob5El.value.trim();
-          const approvalChecked = Array.from(document.querySelectorAll('input[name="csp7TeacherApproval_5"]:checked')).map(function (el) {
-            return el.value;
-          });
-          targetStage.kesesuaian = approvalChecked.join("\n");
         } else if (stepId === 6) {
           const achEl = document.querySelector('input[name="csp7Achieved6"]:checked');
           const cmp6 = document.getElementById("csp7Compare6");
@@ -6994,10 +7429,6 @@
           if (achEl) targetStage.kesesuaian = achEl.value;
           if (cmp6) targetStage.manfaat = cmp6.value.trim();
           if (pLink) targetStage.presentationLink = pLink.value.trim();
-          const approvalChecked = Array.from(document.querySelectorAll('input[name="csp7TeacherApproval_6"]:checked')).map(function (el) {
-            return el.value;
-          });
-          targetStage.notes = approvalChecked.join("\n");
         } else if (stepId === 7) {
           const se7 = document.getElementById("csp7StartEnd7");
           const ref7 = document.getElementById("csp7Reference7");
@@ -7007,10 +7438,6 @@
           if (ref7) targetStage.tools = ref7.value.trim();
           if (conc7) targetStage.pelajaran = conc7.value.trim();
           if (bf7) targetStage.manfaat = bf7.value.trim();
-          const approvalChecked = Array.from(document.querySelectorAll('input[name="csp7TeacherApproval_7"]:checked')).map(function (el) {
-            return el.value;
-          });
-          targetStage.berhasil = approvalChecked.join("\n");
         }
       }
 
@@ -7047,6 +7474,7 @@
           const target = Number(btn.getAttribute("data-csp7-step")) || 1;
           const gid = activeGroup ? activeGroup.id : "";
           if (!isCsp7StepUnlocked(gid, target)) return;
+          scheduleAutoDraftSave();
           if (isCombined14 && target <= 4) {
             scrollToCsp7Section(target);
           } else {
@@ -7068,6 +7496,7 @@
           const target = Number(btn.getAttribute("data-csp7-tab")) || 1;
           const gid = activeGroup ? activeGroup.id : "";
           if (!isCsp7StepUnlocked(gid, target)) return;
+          scheduleAutoDraftSave();
           if (target === 1 && isCombined14) {
             scrollToCsp7Section(1);
             return;
@@ -7100,20 +7529,20 @@
       /* Ensure group exists and persist stage for a given stepId */
       function ensureAndSave(stepId, markDone, goNext) {
         clearErr(stepId);
-        const nameInput = document.getElementById("csp7GroupName_" + stepId);
-        const kelasInput = document.getElementById("csp7Kelas_" + stepId);
+        const nameInput = document.getElementById("csp7GroupName_1");
+        const kelasInput = document.getElementById("csp7Kelas_1");
         const trimmedName = (nameInput ? nameInput.value : (state.cspDraftGroupName || (activeGroup ? activeGroup.name : ""))).trim();
         const trimmedKelas = (kelasInput ? kelasInput.value : (state.cspDraftKelas || (activeGroup ? (activeGroup.kelas || "") : ""))).trim();
         const trimmedMembers = (membersInput ? membersInput.value : (state.cspDraftMembers || (activeGroup && activeGroup.members !== "-" ? activeGroup.members : ""))).trim();
         const trimmedSol = (solInput ? solInput.value : (state.cspDraftSolution || (activeGroup && activeGroup.solution ? activeGroup.solution.title : ""))).trim();
 
         if (!trimmedName) {
-          showErr(stepId, "Kelompok wajib diisi.");
+          showErr(stepId, "Nama Kelompok wajib diisi pada Tahap 1.");
           if (nameInput) nameInput.focus();
           return;
         }
         if (!trimmedKelas) {
-          showErr(stepId, "Kelas wajib diisi (contoh: Kelas IX.4).");
+          showErr(stepId, "Kelas wajib diisi pada Tahap 1 (contoh: Kelas IX.4).");
           if (kelasInput) kelasInput.focus();
           return;
         }
@@ -7160,11 +7589,6 @@
             if (notesEl) notesEl.focus();
             return;
           }
-          const approvalCount = document.querySelectorAll('input[name="csp7TeacherApproval_2"]:checked').length;
-          if (approvalCount === 0) {
-            showErr(stepId, "Pilih minimal satu status pada Persetujuan guru.");
-            return;
-          }
         }
         if (stepId === 3) {
           for (let i = 0; i < CSP7_TIMELINE_ITEMS.length; i++) {
@@ -7184,11 +7608,6 @@
             showErr(stepId, "Unggah foto dokumentasi pada Tahap 4 (2 foto: proses pembuatan dan hasil hari ke-0).");
             return;
           }
-          const approvalCount = document.querySelectorAll('input[name="csp7TeacherApproval_4"]:checked').length;
-          if (approvalCount === 0) {
-            showErr(stepId, "Pilih minimal satu status pada Persetujuan guru.");
-            return;
-          }
         }
         if (stepId === 5) {
           const log5El = document.getElementById("csp7ObsLog5");
@@ -7200,12 +7619,7 @@
           if (!((c5El || {}).value || "").trim()) { showErr(stepId, "Penyebab perubahan wajib diisi."); if (c5El) c5El.focus(); return; }
           if (!((ob5El || {}).value || "").trim()) { showErr(stepId, "Kendala dan cara mengatasinya wajib diisi."); if (ob5El) ob5El.focus(); return; }
           const docs5 = getCsp7SlotPhotos(activeGroup, 5, "5docs");
-          if (markDone && docs5.length === 0) { showErr(stepId, "Unggah Foto dokumentasi pada Tahap 5."); return; }
-          const approvalCount = document.querySelectorAll('input[name="csp7TeacherApproval_5"]:checked').length;
-          if (approvalCount === 0) {
-            showErr(stepId, "Pilih minimal satu status pada Persetujuan guru.");
-            return;
-          }
+          if (markDone && docs5.length === 0) { showErr(stepId, "Unggah minimal 1–2 foto dokumentasi pada Tahap 5."); return; }
         }
         if (stepId === 6) {
           const achEl = document.querySelector('input[name="csp7Achieved6"]:checked');
@@ -7215,12 +7629,7 @@
           if (!((cmp6 || {}).value || "").trim()) { showErr(stepId, "Jelaskan hasil yang dicapai dibandingkan hasil yang diharapkan."); if (cmp6) cmp6.focus(); return; }
           if (!((pLink || {}).value || "").trim()) { showErr(stepId, "Tautan poster Canva wajib diisi."); if (pLink) pLink.focus(); return; }
           const photos6 = getCsp7SlotPhotos(activeGroup, 6, "6");
-          if (markDone && photos6.length === 0) { showErr(stepId, "Unggah Foto dokumentasi pada Tahap 6."); return; }
-          const approvalCount = document.querySelectorAll('input[name="csp7TeacherApproval_6"]:checked').length;
-          if (approvalCount === 0) {
-            showErr(stepId, "Pilih minimal satu status pada Persetujuan guru.");
-            return;
-          }
+          if (markDone && photos6.length === 0) { showErr(stepId, "Unggah minimal 1–2 foto dokumentasi pada Tahap 6."); return; }
         }
         if (stepId === 7) {
           const se7 = document.getElementById("csp7StartEnd7");
@@ -7232,12 +7641,7 @@
           if (!((conc7 || {}).value || "").trim()) { showErr(stepId, "Kesimpulan kelompok wajib diisi."); if (conc7) conc7.focus(); return; }
           if (!((bf7 || {}).value || "").trim()) { showErr(stepId, "Manfaat hasil proyek wajib diisi."); if (bf7) bf7.focus(); return; }
           const photos7 = getCsp7SlotPhotos(activeGroup, 7, "7");
-          if (markDone && photos7.length === 0) { showErr(stepId, "Unggah Foto dokumentasi pada Tahap 7."); return; }
-          const approvalCount = document.querySelectorAll('input[name="csp7TeacherApproval_7"]:checked').length;
-          if (approvalCount === 0) {
-            showErr(stepId, "Pilih minimal satu status pada Persetujuan guru.");
-            return;
-          }
+          if (markDone && photos7.length === 0) { showErr(stepId, "Unggah foto hasil akhir pada Tahap 7."); return; }
         }
 
         const parentId = stepId <= 4 ? 1 : (stepId === 5 ? 2 : (stepId === 6 ? 3 : 4));
@@ -7318,7 +7722,8 @@
         if (!isNew && selectedRep && selectedRep.id !== targetGroup.reportId && stepId === 1) {
           targetGroup.reportId = selectedRep.id;
         }
-        if (!isNew && stepId === 2 && targetGroup.solution.status !== "Disetujui" && trimmedSol) {
+        const shouldSubmitSol = !isNew && stepId === 2 && targetGroup.solution.status !== "Disetujui" && Boolean(trimmedSol);
+        if (shouldSubmitSol) {
           const prevTitle = targetGroup.solution.title;
           targetGroup.solution.title = trimmedSol.slice(0, 160);
           if (!targetGroup.solution.description || targetGroup.solution.description === prevTitle) {
@@ -7335,6 +7740,7 @@
         state.cspDraftTheme = "";
         state.cspDraftReportId = "";
         if (!isCombined14) state.cspDraftStage1 = null;
+        clearAutoDraftForGroup(targetGroup.id);
         syncReportStatuses(state.data);
         saveData();
 
@@ -7350,11 +7756,28 @@
             if (parentId !== 1) {
               window.OlahMBGCloud.upsertStage(targetGroup.id, 1, targetGroup.stages[1]);
             }
-            if (stepId === 2 && targetGroup.solution.status !== "Disetujui" && trimmedSol) {
-              window.OlahMBGCloud.updateGroupFields(targetGroup.id, { solution: targetGroup.solution });
+            const groupPatch = {};
+            if (trimmedName) groupPatch.name = targetGroup.name;
+            if (trimmedKelas) groupPatch.kelas = targetGroup.kelas;
+            if (trimmedMembers) groupPatch.members = targetGroup.members;
+            if (shouldSubmitSol) {
+              groupPatch.solution = targetGroup.solution;
             }
             if (stepId === 1 && selectedRep) {
-              window.OlahMBGCloud.updateGroupFields(targetGroup.id, { reportId: targetGroup.reportId });
+              groupPatch.reportId = targetGroup.reportId;
+            }
+            /* Only send allowed combinations per Firestore rules */
+            if (groupPatch.solution && groupPatch.reportId !== undefined) {
+              window.OlahMBGCloud.updateGroupFields(targetGroup.id, {
+                name: targetGroup.name,
+                kelas: targetGroup.kelas,
+                members: targetGroup.members,
+                reportId: targetGroup.reportId
+              }).then(function () {
+                return window.OlahMBGCloud.updateGroupFields(targetGroup.id, { solution: targetGroup.solution });
+              });
+            } else if (Object.keys(groupPatch).length > 0) {
+              window.OlahMBGCloud.updateGroupFields(targetGroup.id, groupPatch);
             }
             window.OlahMBGCloud.updateReportStatuses(state.data.reports);
           }
@@ -8006,7 +8429,7 @@
             '</div>' +
           '</div>' +
 
-          '<form class="card card-pad" id="createGroupForm">' +
+          '<form class="card card-pad" id="createGroupForm" novalidate>' +
             '<h2 class="section-title" style="font-size:1.35rem; margin-bottom:6px;">Daftar Kelompok Baru</h2>' +
             '<p style="font-size:0.9rem; color:var(--ink-muted); margin:0 0 18px;">Buat ruang kerja untuk kelompok kelas IX SMPN 8 Makassar.</p>' +
             '<div class="form-grid-2">' +
@@ -8295,7 +8718,7 @@
               '<button type="button" class="btn btn-light btn-sm" data-delete-group="' + esc(g.id) + '">Hapus Kelompok</button>' +
             '</div>' +
 
-            (expanded ? buildTeacherStageDetailsHtml(g) : '') +
+            (expanded ? buildTeacherStageDetailsHtml(g, true) : '') +
           '</article>'
         );
       }).join("") + '</div>';
@@ -8450,8 +8873,8 @@
       });
     }
 
-    function buildTeacherStageDetailsHtml(g) {
-      const rep = g.reportId ? getReportById(g.reportId) : null;
+    function buildTeacherStageDetailsHtml(g, includePrivate) {
+      const showPrivate = Boolean(includePrivate);
       return (
         '<div class="stage-detail-list">' +
           STAGES.map(function (st) {
@@ -8467,7 +8890,6 @@
               if (s.tools) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Alat &amp; Bahan beserta Jumlahnya:</strong><br>' + esc(s.tools) + '</p>';
               if (s.steps) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Langkah Pelaksanaan:</strong><br>' + esc(s.steps) + '</p>';
               if (s.notes) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Hasil yang Diharapkan:</strong><br>' + esc(s.notes) + '</p>';
-              if (s.kesesuaian) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Persetujuan Guru:</strong> ' + esc(s.kesesuaian.replace(/\n/g, ", ")) + '</p>';
               const filled = s.timeline.filter(function (r) { return r.waktu || r.kegiatan || r.pj; });
               if (filled.length) {
                 content += '<div style="margin:6px 0; font-size:0.86rem;"><strong>3. Linimasa:</strong><ul style="margin:4px 0 0; padding-left:18px;">' +
@@ -8476,13 +8898,11 @@
                   }).join("") + '</ul></div>';
               }
               if (s.bau) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>4. Hasil Pengamatan Hari ke-0:</strong><br>' + esc(s.bau) + '</p>';
-              if (s.execution) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Persetujuan Guru (Tahap 4):</strong> ' + esc(s.execution.replace(/\n/g, ", ")) + '</p>';
             } else if (st.id === 2) {
               if (s.posterSummary) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Data Pengamatan (Hari ke-0 s.d. Terakhir):</strong><br>' + esc(s.posterSummary) + '</p>';
               if (s.bentuk) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Perubahan Paling Jelas &amp; Waktunya:</strong><br>' + esc(s.bentuk) + '</p>';
               if (s.bau) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Penyebab Perubahan:</strong><br>' + esc(s.bau) + '</p>';
               if (s.perbaiki) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Kendala &amp; Cara Mengatasinya:</strong><br>' + esc(s.perbaiki) + '</p>';
-              if (s.kesesuaian) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Persetujuan Guru (Tahap 5):</strong> ' + esc(s.kesesuaian.replace(/\n/g, ", ")) + '</p>';
               const obs = s.observations.filter(function (r) { return r.hari || r.perubahan || r.catatan; });
               if (obs.length) {
                 content += '<div style="margin:6px 0; font-size:0.86rem;"><strong>Catatan <em>Monitoring</em>:</strong><ul style="margin:4px 0 0; padding-left:18px;">' +
@@ -8494,13 +8914,11 @@
               if (s.kesesuaian) content += '<p style="margin:4px 0; font-size:0.88rem;"><strong>Hasil Diharapkan Tercapai:</strong> ' + esc(s.kesesuaian) + '</p>';
               if (s.manfaat) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Perbandingan Hasil Dicapai vs Diharapkan:</strong><br>' + esc(s.manfaat) + '</p>';
               if (s.presentationLink) content += '<p style="margin:4px 0; font-size:0.88rem;"><strong>Tautan poster Canva:</strong> <a href="' + esc(s.presentationLink) + '" target="_blank" rel="noopener noreferrer">' + esc(s.presentationLink) + '</a></p>';
-              if (s.notes) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Persetujuan Guru (Tahap 6):</strong> ' + esc(s.notes.replace(/\n/g, ", ")) + '</p>';
             } else if (st.id === 4) {
               if (s.orientasi) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Hasil Hari ke-0 &amp; Hasil Akhir:</strong><br>' + esc(s.orientasi) + '</p>';
               if (s.tools) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Ciri Produk Baik &amp; Sumbernya:</strong><br>' + esc(s.tools) + '</p>';
               if (s.pelajaran) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Kesimpulan Kelompok:</strong><br>' + esc(s.pelajaran) + '</p>';
               if (s.manfaat) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Manfaat Hasil Proyek:</strong><br>' + esc(s.manfaat) + '</p>';
-              if (s.berhasil) content += '<p style="margin:4px 0; font-size:0.88rem; white-space:pre-line;"><strong>Persetujuan Guru (Tahap 7):</strong> ' + esc(s.berhasil.replace(/\n/g, ", ")) + '</p>';
             }
 
             if (!content && s.photos.length === 0) {
@@ -8522,13 +8940,13 @@
                   '<strong>' + esc(st.code) + ': ' + esc(st.title) + '</strong>' +
                   '<div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">' +
                     '<span class="status-label amber tabular">' + (cr.count ? ('Masyarakat: ★ ' + cr.avg + '/5 (' + cr.count + ')') : 'Masyarakat: —') + '</span>' +
-                    '<span class="status-label success tabular">Guru: ' + (sa.score !== null && sa.score !== "" ? esc(sa.score) + '/100' : 'Belum dinilai') + '</span>' +
+                    (showPrivate ? '<span class="status-label success tabular">Guru: ' + (sa.score !== null && sa.score !== "" ? esc(sa.score) + '/100' : 'Belum dinilai') + '</span>' : '') +
                     '<span class="status-label ' + (s.completed ? "success" : "neutral") + ' tabular">' + (s.completed ? "✓ Selesai (100%)" : pct + "%") + '</span>' +
                   '</div>' +
                 '</div>' +
                 content +
                 photosHtml +
-                (sa.comment ? '<div class="notice-box success" style="margin-top:10px; margin-bottom:0; padding:10px 12px; font-size:0.84rem;"><strong>Umpan Balik Guru:</strong> ' + esc(sa.comment) + '</div>' : '') +
+                (showPrivate && sa.comment ? '<div class="notice-box success" style="margin-top:10px; margin-bottom:0; padding:10px 12px; font-size:0.84rem;"><strong>Umpan Balik Guru:</strong> ' + esc(sa.comment) + '</div>' : '') +
               '</div>'
             );
           }).join("") +
@@ -8582,9 +9000,13 @@
           const rid = btn.getAttribute("data-delete-report");
           const rep = getReportById(rid);
           if (!rep) return;
+          const affected = getGroupsForReport(rid);
+          const warnMsg = affected.length
+            ? ("Perhatian: laporan ini sedang dipilih oleh " + affected.length + " kelompok (" + affected.map(function (g) { return g.name + (g.kelas ? " " + g.kelas : ""); }).join(", ") + "). Menghapus laporan akan melepas kaitan laporan dari kelompok tersebut. Lanjutkan?")
+            : ("Laporan di " + rep.lokasi + " akan dihapus secara permanen.");
           askConfirm(
-            "Hapus laporan ini?",
-            "Laporan di " + rep.lokasi + " akan dihapus secara permanen.",
+            affected.length ? ("Hapus laporan yang sudah dipilih (" + affected.length + " kelompok)?") : "Hapus laporan ini?",
+            warnMsg,
             function () {
               const affectedGroups = state.data.groups.filter(function (g) { return g.reportId === rid; });
               state.data.reports = state.data.reports.filter(function (x) { return x.id !== rid; });
@@ -8642,6 +9064,7 @@
       });
 
       const q = state.publicSearch.trim().toLowerCase();
+      const teacherActive = isTeacherUnlocked();
       const filtered = state.data.groups.filter(function (g) {
         const finished = isGroupFinished(g);
         const isGraded = getGroupTeacherAverage(g) !== null;
@@ -8650,17 +9073,36 @@
         if (state.publicFilter === "dinilai" && !isGraded) return false;
         if (!q) return true;
         const rep = g.reportId ? getReportById(g.reportId) : null;
-        const hay = (g.name + " " + g.kelas + " " + g.members + " " + (g.solution.title || "") + " " + (rep ? rep.lokasi + " " + rep.jenis : "")).toLowerCase();
+        const hay = (g.name + " " + g.kelas + (teacherActive ? (" " + g.members) : "") + " " + (g.solution.title || "") + " " + (rep ? rep.lokasi + " " + rep.jenis : "")).toLowerCase();
         return hay.includes(q);
       });
 
       const root = document.getElementById("publicActivityRoot");
       if (!filtered.length) {
-        root.innerHTML =
-          '<div class="empty-state">' +
-            '<h3>Belum ada aktivitas murid</h3>' +
-            '<p>Saat ini belum ada kelompok murid yang memilih laporan atau mengirim progres proyek. Seluruh aktivitas akan otomatis tampil terbuka di sini setelah ada kiriman.</p>' +
-          '</div>';
+        if (state.data.groups.length === 0) {
+          root.innerHTML =
+            '<div class="empty-state">' +
+              '<h3>Belum ada aktivitas murid</h3>' +
+              '<p>Saat ini belum ada kelompok murid yang memilih laporan atau mengirim progres proyek. Seluruh aktivitas akan otomatis tampil terbuka di sini setelah ada kiriman.</p>' +
+            '</div>';
+        } else {
+          root.innerHTML =
+            '<div class="empty-state">' +
+              '<h3>Tidak ada kelompok yang sesuai filter</h3>' +
+              '<p>Coba ubah filter status atau kata kunci pencarian untuk melihat proyek kelompok lainnya.</p>' +
+              '<button type="button" class="btn btn-light btn-sm" id="resetPublicFilterBtn">Reset Filter</button>' +
+            '</div>';
+          const resetBtn = document.getElementById("resetPublicFilterBtn");
+          if (resetBtn) {
+            resetBtn.onclick = function () {
+              state.publicFilter = "semua";
+              state.publicSearch = "";
+              const sInp = document.getElementById("publicSearchInput");
+              if (sInp) sInp.value = "";
+              renderAktivitasMurid();
+            };
+          }
+        }
         return;
       }
 
@@ -8673,14 +9115,15 @@
         const stagesOpen = Boolean(state.publicExpandedStages[g.id]);
         const reviewOpen = Boolean(state.publicReviewOpen[g.id]);
         const draftScore = state.draftRatings[g.id] || 0;
+        const canReceiveReview = pct > 0;
 
         return (
           '<article class="group-monitor-card">' +
             '<div class="group-monitor-head">' +
               '<div>' +
                 '<h2 class="group-monitor-title">' + esc(g.name) + ' · Kelas ' + esc(g.kelas) + '</h2>' +
-                '<div style="font-size:0.88rem; color:var(--ink-muted);">Anggota: ' + esc(g.members) + '</div>' +
-                '<div style="font-size:0.82rem; color:var(--amber-text); font-weight:600; margin-top:4px;">Progres: ' + esc(getGroupStepStatus(g).label) + '</div>' +
+                '<div style="font-size:0.88rem; color:var(--ink-muted);">' + (teacherActive ? ('Anggota: ' + esc(g.members)) : 'Anggota kelompok (tercatat untuk guru)') + '</div>' +
+                '<div style="font-size:0.84rem; color:var(--amber-text); font-weight:600; margin-top:4px;">Progres: ' + esc(getGroupStepStatus(g).label) + '</div>' +
               '</div>' +
               '<div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">' +
                 solutionStatusBadge(sol.status) +
@@ -8711,8 +9154,8 @@
               '<div class="kv-item"><strong>Solusi kelompok: </strong><span>' + (sol.title ? esc(sol.title) + (sol.microorganism ? ' — ' + esc(sol.microorganism) : '') : '<em>Belum diajukan</em>') + '</span></div>' +
             '</div>' +
 
-            '<div class="assessment-strip"' + (isTeacherUnlocked() ? '' : ' style="grid-template-columns:minmax(0, 1fr);"') + '>' +
-              (isTeacherUnlocked()
+            '<div class="assessment-strip"' + (teacherActive ? '' : ' style="grid-template-columns:minmax(0, 1fr);"') + '>' +
+              (teacherActive
                 ? '<div class="assessment-box teacher">' +
                     '<div class="assessment-head">' +
                       '<span class="assessment-title">Nilai Resmi Guru (Semua Anggota Sama)</span>' +
@@ -8725,7 +9168,7 @@
                           '<span class="status-label neutral tabular">' + gs.countGraded + '/' + gs.totalParts + ' bagian dinilai</span>' +
                           (gs.avg !== null ? '<span class="grade-predicate-badge ' + gs.predicate.cls + '">' + gs.predicate.letter + ' · ' + esc(gs.predicate.label) + '</span>' : '') +
                         '</div>' +
-                        '<p style="margin:0; font-size:0.85rem; color:var(--ink-muted); line-height:1.58; text-align:justify; text-justify:inter-word; -webkit-hyphens:auto; hyphens:auto; overflow-wrap:break-word;">' + (gs.isComplete ? 'Nilai akhir lengkap dari rata-rata Tahap 1–4, Tahap 5, Presentasi Tahap 6, dan Evaluasi Tahap 7.' : 'Dihitung dari rata-rata Tahap 1–4, Tahap 5, Presentasi Tahap 6, dan Evaluasi Tahap 7 (dibagi 4 saat lengkap).') + '</p>'
+                        '<p style="margin:0; font-size:0.85rem; color:var(--ink-muted); line-height:1.58; text-align:left;">' + (gs.isComplete ? 'Nilai akhir lengkap dari rata-rata Tahap 1–4, Tahap 5, Presentasi Tahap 6, dan Evaluasi Tahap 7.' : 'Dihitung dari rata-rata Tahap 1–4, Tahap 5, Presentasi Tahap 6, dan Evaluasi Tahap 7 (dibagi 4 saat lengkap).') + '</p>'
                       );
                     })() +
                   '</div>'
@@ -8736,19 +9179,21 @@
                   '<span class="assessment-title">Masukan Masyarakat (Terpisah)</span>' +
                   '<span class="assessment-score amber">' + (cr.count ? ('★ ' + cr.avg + ' / 5') : 'Belum ada') + '</span>' +
                 '</div>' +
-                '<p style="margin:0; font-size:0.85rem; color:var(--ink-muted); line-height:1.58; text-align:justify; text-justify:inter-word; -webkit-hyphens:auto; hyphens:auto; overflow-wrap:break-word;">' +
+                '<p style="margin:0; font-size:0.85rem; color:var(--ink-muted); line-height:1.58; text-align:left;">' +
                   (cr.count ? ('Berdasarkan ' + cr.count + ' tanggapan publik. Tidak dicampur ke dalam nilai resmi guru.') : 'Beri apresiasi dan masukan per bagian proyek. Tidak dicampur ke nilai resmi guru.') +
                 '</p>' +
-                '<div style="margin-top:4px;">' +
-                  '<button type="button" class="btn btn-light btn-sm" data-toggle-pub-review="' + esc(g.id) + '">' + (reviewOpen ? 'Tutup Form Penilaian' : 'Beri Penilaian Masyarakat') + '</button>' +
+                '<div style="margin-top:6px;">' +
+                  (canReceiveReview
+                    ? '<button type="button" class="btn btn-light btn-sm" data-toggle-pub-review="' + esc(g.id) + '">' + (reviewOpen ? 'Tutup Form Penilaian' : 'Beri Penilaian Masyarakat') + '</button>'
+                    : '<button type="button" class="btn btn-light btn-sm" disabled title="Menunggu kelompok mengirim progres">Menunggu kelompok mengirim progres</button>') +
                 '</div>' +
               '</div>' +
             '</div>' +
 
-            (isTeacherUnlocked() ? buildMemberGradesTableHtml(g) : '') +
+            (teacherActive ? buildMemberGradesTableHtml(g) : '') +
 
-            (reviewOpen
-              ? '<form class="review-panel" data-public-review-form="' + esc(g.id) + '">' +
+            (reviewOpen && canReceiveReview
+              ? '<form class="review-panel" data-public-review-form="' + esc(g.id) + '" novalidate>' +
                   '<h3 style="margin:0 0 12px; font-family:var(--font-display); font-size:1.15rem; color:var(--forest);">Beri Penilaian untuk ' + esc(g.name) + '</h3>' +
                   '<div class="field">' +
                     '<label for="prv_stage_' + esc(g.id) + '">Bagian yang dinilai *</label>' +
@@ -8777,10 +9222,10 @@
                       '<select class="select" id="prv_role_' + esc(g.id) + '">' +
                         '<option value="Masyarakat Sekolah">Masyarakat Sekolah</option>' +
                         '<option value="Murid">Murid</option>' +
-                        '<option value="Guru">Guru</option>' +
                         '<option value="Staf Sekolah">Staf Sekolah</option>' +
                         '<option value="Petugas Kantin">Petugas Kantin</option>' +
                         '<option value="Petugas Kebersihan">Petugas Kebersihan</option>' +
+                        '<option value="Orang Tua / Wali">Orang Tua / Wali</option>' +
                         '<option value="Lainnya">Lainnya</option>' +
                       '</select>' +
                     '</div>' +
@@ -8789,6 +9234,7 @@
                     '<label for="prv_comment_' + esc(g.id) + '">Komentar / saran untuk kelompok *</label>' +
                     '<textarea class="textarea" style="min-height:82px;" id="prv_comment_' + esc(g.id) + '" placeholder="Tuliskan apresiasi, evaluasi poster/presentasi, atau saran perbaikan..." required></textarea>' +
                   '</div>' +
+                  '<div class="field-error" id="prv_err_' + esc(g.id) + '" style="display:none; margin-bottom:10px;"></div>' +
                   '<div style="display:flex; gap:10px; flex-wrap:wrap;">' +
                     '<button type="submit" class="btn btn-primary btn-sm">Kirim Penilaian</button>' +
                     '<button type="button" class="btn btn-light btn-sm" data-toggle-pub-review="' + esc(g.id) + '">Batal</button>' +
@@ -8824,7 +9270,7 @@
               '</button>' +
             '</div>' +
 
-            (stagesOpen ? buildTeacherStageDetailsHtml(g) : '') +
+            (stagesOpen ? buildTeacherStageDetailsHtml(g, teacherActive) : '') +
           '</article>'
         );
       }).join("") + '</div>';
@@ -8881,12 +9327,21 @@
           const role = document.getElementById("prv_role_" + gid).value;
           const comment = document.getElementById("prv_comment_" + gid).value.trim();
 
+          const errEl = document.getElementById("prv_err_" + gid);
+          if (errEl) { errEl.style.display = "none"; errEl.textContent = ""; }
           if (!rating) {
-            showToast("Pilih skor bintang 1 sampai 5 terlebih dahulu.", true);
+            if (errEl) { errEl.textContent = "Pilih skor bintang 1 sampai 5 terlebih dahulu."; errEl.style.display = "block"; }
+            else showToast("Pilih skor bintang 1 sampai 5 terlebih dahulu.", true);
             return;
           }
-          if (!reviewer || !comment) {
-            showToast("Lengkapi nama penilai dan komentar.", true);
+          if (!reviewer) {
+            if (errEl) { errEl.textContent = "Nama penilai wajib diisi."; errEl.style.display = "block"; }
+            document.getElementById("prv_name_" + gid).focus();
+            return;
+          }
+          if (!comment) {
+            if (errEl) { errEl.textContent = "Komentar atau saran untuk kelompok wajib diisi."; errEl.style.display = "block"; }
+            document.getElementById("prv_comment_" + gid).focus();
             return;
           }
           const newReview = {
@@ -9122,6 +9577,16 @@
           const mToggle = document.getElementById("menuToggleBtn");
           if (mDrawer) mDrawer.classList.remove("open");
           if (mToggle) mToggle.setAttribute("aria-expanded", "false");
+          document.querySelectorAll("#guideModal .guide-figure").forEach(function (fig) {
+            const img = fig.querySelector("img");
+            if (!img) return;
+            fig.classList.remove("is-broken");
+            if (!img.complete || img.naturalWidth === 0) {
+              const rawSrc = img.getAttribute("src") || "";
+              const absSrc = rawSrc.indexOf("http") === 0 ? rawSrc : ((window.location.origin || "") + rawSrc.replace(/^\.?\//, "/"));
+              img.src = absSrc + (absSrc.indexOf("?") === -1 ? "?r=" : "&r=") + Date.now();
+            }
+          });
           openModal("guideModal");
           return;
         }
@@ -9676,10 +10141,10 @@
           '<p class="fig-cap"><b>Gambar 3.</b> Alur kerja Tahap 5, Tahap 6, dan Tahap 7. Tahap 5 memuat catatan pengamatan dan 2 foto dokumentasi, Tahap 6 memuat tautan poster Canva dan 2 foto produk atau presentasi, sedangkan Tahap 7 memuat evaluasi dan foto hasil akhir proyek.</p>' +
           '<table>' +
             '<tr><th style="width:18%;">Bagian</th><th style="width:37%;">Isi Tahap CSP</th><th style="width:23%;">Foto / Unggahan</th><th style="width:22%;">Persetujuan &amp; Nilai</th></tr>' +
-            '<tr><td>Tahap 1–4<br>(digabung)</td><td>Orientasi masalah dan pertanyaan awal kelompok (Tahap 1), rencana proyek dan anggota (Tahap 2), 6 butir linimasa (Tahap 3), serta hasil hari ke-0 (Tahap 4).</td><td>2 foto dokumentasi pelaksanaan (Tahap 4)</td><td>Persetujuan guru (Tahap 2 dan 4); 1 nilai gabungan</td></tr>' +
-            '<tr><td>Tahap 5</td><td><i>Monitoring</i> proyek: data pengamatan hari ke-0 hingga terakhir, perubahan, penyebab, dan kendala.</td><td>2 foto dokumentasi</td><td>Persetujuan guru (Tahap 5); Guru 0–100</td></tr>' +
-            '<tr><td>Tahap 6</td><td>Ketercapaian hasil yang diharapkan, penjelasan hasil yang dicapai, dan tautan poster Canva.</td><td>2 foto (produk akhir dan presentasi)</td><td>Persetujuan guru (Tahap 6); Guru 0–100</td></tr>' +
-            '<tr><td>Tahap 7</td><td>Hasil hari ke-0 dan akhir, ciri produk baik beserta sumbernya, kesimpulan, dan manfaat.</td><td>Foto hasil akhir (maksimal 3 foto)</td><td>Persetujuan guru (Tahap 7); Guru 0–100</td></tr>' +
+            '<tr><td>Tahap 1–4<br>(digabung)</td><td>Orientasi masalah dan pertanyaan awal kelompok (Tahap 1), rencana proyek dan anggota (Tahap 2), 6 butir linimasa (Tahap 3), serta hasil hari ke-0 (Tahap 4).</td><td>2 foto dokumentasi pelaksanaan (Tahap 4)</td><td>Status diatur guru; 1 nilai gabungan</td></tr>' +
+            '<tr><td>Tahap 5</td><td><i>Monitoring</i> proyek: data pengamatan hari ke-0 hingga terakhir, perubahan, penyebab, dan kendala.</td><td>2 foto dokumentasi</td><td>Status diatur guru; Guru 0–100</td></tr>' +
+            '<tr><td>Tahap 6</td><td>Penilaian &amp; Presentasi Proyek: ketercapaian hasil yang diharapkan, penjelasan hasil yang dicapai, dan tautan poster Canva.</td><td>2 foto (produk akhir dan presentasi)</td><td>Status diatur guru; Guru 0–100</td></tr>' +
+            '<tr><td>Tahap 7</td><td>Hasil hari ke-0 dan akhir, ciri produk baik beserta sumbernya, kesimpulan, dan manfaat.</td><td>Foto hasil akhir (maksimal 3 foto)</td><td>Status diatur guru; Guru 0–100</td></tr>' +
           '</table>' +
           '<h2>4. Panduan untuk Guru</h2>' +
           imgTag("guru", "Tampilan halaman Guru dan rekap penilaian") +
@@ -9687,11 +10152,11 @@
           '<ol>' +
             '<li>Dari Beranda, tekan <b>Pilih Peran</b> lalu pilih <b>Guru</b>, kemudian masukkan sandi akses guru untuk membuka halaman Guru.</li>' +
             '<li>Pada <i>tab</i> <b>Semua Kelompok</b>, periksa masalah yang dipilih dan usulan produk setiap kelompok. Tambahkan catatan bila perlu, lalu tekan <b>Setujui Solusi</b> atau <b>Minta Revisi</b>.</li>' +
-            '<li>Buka rincian tiap bagian untuk memeriksa tulisan, centang Persetujuan guru (Tahap 2, 4, 5, 6, dan 7), foto Tahap 4, catatan serta foto Tahap 5, tautan poster Canva dan foto Tahap 6, serta foto hasil akhir Tahap 7.</li>' +
-            '<li>Masukkan nilai 0–100 dan umpan balik pada masing-masing bagian, lalu tekan <b>Simpan Nilai</b>.</li>' +
-            '<li>Pada <i>tab</i> <b>Kelola Laporan Masyarakat</b>, guru dapat menghapus laporan yang tidak sesuai. Ulasan masyarakat yang kurang pantas juga dapat dihapus melalui tombol <b>Hapus</b>.</li>' +
+            '<li>Buka rincian tiap bagian untuk memeriksa tulisan, foto Tahap 4, catatan serta foto Tahap 5, tautan poster Canva dan foto Tahap 6, serta foto hasil akhir Tahap 7.</li>' +
+            '<li>Masukkan nilai 0–100 dan umpan balik pada masing-masing bagian, lalu tekan <b>Simpan Nilai</b>. Catatan dan nilai langsung tampil di Ruang Kerja kelompok terkait.</li>' +
+            '<li>Pada <i>tab</i> <b>Kelola Laporan Masyarakat</b>, guru dapat menghapus laporan yang tidak sesuai (dengan peringatan bila laporan sudah dipilih kelompok). Ulasan masyarakat yang kurang pantas juga dapat dihapus melalui tombol <b>Hapus</b>.</li>' +
             '<li>Gunakan <b>Unduh CSV Rekap</b> untuk membuka daftar nilai di Excel atau Google Sheets, <b>Cadangan JSON</b> untuk menyimpan salinan data beserta foto, dan <b>Pulihkan JSON</b> bila ingin membukanya kembali.</li>' +
-            '<li>Tindakan hapus data, penilaian, persetujuan solusi, dan pemulihan JSON hanya tersedia di dalam Mode Guru setelah memasukkan sandi akses yang benar.</li>' +
+            '<li>Gunakan tombol <b>Ganti Sandi</b> dan <b>Keluar (Logout)</b> di kanan atas halaman Guru. Sesi otomatis terkunci setelah 30 menit tidak aktif.</li>' +
           '</ol>' +
           '<h2>5. Pedoman Penilaian</h2>' +
           '<p>Penilaian resmi dilakukan oleh guru pada empat bagian CSP menggunakan skala 0–100 dengan bobot yang sama. Rumus nilai akhir kelompok adalah:</p>' +
@@ -9706,7 +10171,7 @@
           '</table>' +
           '<p>Bintang masyarakat (skala 1–5) pada halaman Aktivitas Murid merupakan apresiasi dan masukan publik, sehingga dicatat terpisah dan tidak dimasukkan ke dalam perhitungan nilai guru.</p>' +
           '<h2>6. Kontak Pendamping</h2>' +
-          '<p>Melalui menu <b>Chat dengan Ahli</b> di bagian atas halaman, pengguna dapat menghubungi dosen pendamping berikut:</p>' +
+          '<p>Melalui menu <b>Konsultasi Ahli</b> di bagian atas halaman, pengguna dapat menghubungi dosen pendamping berikut:</p>' +
           '<ul>' +
             '<li>Dr. Sitti Saenab, S.Pd., M.Pd. — 085255626679</li>' +
             '<li>Dr. Salma Samputri, M.Pd. — 081283100538</li>' +
@@ -9886,6 +10351,74 @@
           navigate("guru");
         };
       }
+
+      /* Tombol Logout & Ganti Sandi di Halaman Guru */
+      const teacherLogoutBtn = document.getElementById("teacherLogoutBtn");
+      if (teacherLogoutBtn) {
+        teacherLogoutBtn.onclick = function () {
+          lockTeacherSession();
+          showToast("Anda telah keluar dari Mode Guru.");
+          state.history = [];
+          navigate("beranda", { isBack: true });
+        };
+      }
+
+      const openTeacherPassBtn = document.getElementById("openTeacherPassBtn");
+      if (openTeacherPassBtn) {
+        openTeacherPassBtn.onclick = function () {
+          const err = document.getElementById("teacherPassError");
+          if (err) { err.style.display = "none"; err.textContent = ""; }
+          const form = document.getElementById("teacherPassForm");
+          if (form) form.reset();
+          openModal("teacherPassModal");
+          const oldEl = document.getElementById("tpOldInput");
+          if (oldEl) setTimeout(function () { oldEl.focus(); }, 60);
+        };
+      }
+
+      const teacherPassForm = document.getElementById("teacherPassForm");
+      if (teacherPassForm) {
+        teacherPassForm.onsubmit = function (ev) {
+          ev.preventDefault();
+          const oldEl = document.getElementById("tpOldInput");
+          const newEl = document.getElementById("tpNewInput");
+          const confEl = document.getElementById("tpConfirmInput");
+          const err = document.getElementById("teacherPassError");
+          const oldVal = oldEl ? oldEl.value.trim() : "";
+          const newVal = newEl ? newEl.value.trim() : "";
+          const confVal = confEl ? confEl.value.trim() : "";
+          const showPassErr = function (msg, focusEl) {
+            if (err) { err.textContent = msg; err.style.display = "block"; }
+            if (focusEl) focusEl.focus();
+          };
+          if (!oldVal) return showPassErr("Masukkan kode akses saat ini.", oldEl);
+          if (sha256Hex(oldVal) !== getTeacherPassHash()) return showPassErr("Kode akses saat ini salah.", oldEl);
+          if (newVal.length < 6) return showPassErr("Kode akses baru minimal 6 karakter.", newEl);
+          if (newVal !== confVal) return showPassErr("Konfirmasi kode akses baru tidak cocok.", confEl);
+          try {
+            localStorage.setItem(TEACHER_AUTH_KEY, sha256Hex(newVal));
+          } catch (_) {
+            return showPassErr("Gagal menyimpan sandi di penyimpanan browser ini.", null);
+          }
+          if (err) { err.style.display = "none"; err.textContent = ""; }
+          touchTeacherSession();
+          closeModal("teacherPassModal");
+          showToast("Kode akses guru berhasil diperbarui pada perangkat ini.");
+        };
+      }
+
+      /* Perbarui aktivitas & auto-lock sesi guru setelah 30 menit tidak aktif */
+      ["click", "keydown", "pointerdown"].forEach(function (evtName) {
+        document.addEventListener(evtName, function () {
+          if (isTeacherUnlocked()) touchTeacherSession();
+        }, { passive: true });
+      });
+      setInterval(function () {
+        if (state.view === "guru" && !isTeacherUnlocked()) {
+          showToast("Sesi Mode Guru otomatis berakhir karena tidak aktif 30 menit.", true);
+          navigate("beranda", { isBack: true });
+        }
+      }, 60 * 1000);
 
       /* Sinkronisasi real-time lintas perangkat (Firebase Firestore) */
       state.pendingCloudRender = false;

@@ -287,9 +287,15 @@ service cloud.firestore {
         && (
           // Action: Claim or detach report (student or teacher)
           incoming().diff(existing()).affectedKeys().hasOnly(['reportId']) ||
-          // Action: Student submits or resubmits solution for review (cannot self-approve or edit teacherNote/reviewedAt)
+          // Action: Student updates group identity (name, kelas, members) and optionally reportId
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'kelas', 'members']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'kelas', 'members', 'reportId']) ||
+          // Action: Student submits or resubmits solution (with optional identity sync; cannot self-approve or edit teacherNote/reviewedAt)
           (
-            incoming().diff(existing()).affectedKeys().hasOnly(['solution'])
+            (
+              incoming().diff(existing()).affectedKeys().hasOnly(['solution']) ||
+              incoming().diff(existing()).affectedKeys().hasOnly(['name', 'kelas', 'members', 'solution'])
+            )
             && incoming().solution.status == 'Menunggu'
             && incoming().solution.teacherNote == existing().solution.teacherNote
             && incoming().solution.reviewedAt == existing().solution.reviewedAt
