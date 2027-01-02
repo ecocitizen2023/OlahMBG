@@ -9,6 +9,43 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'docx-download-headers',
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            const urlPath = (req.url || '').split('?')[0];
+            if (urlPath.toLowerCase().endsWith('.docx')) {
+              const fileName = path.basename(urlPath);
+              res.setHeader(
+                'Content-Type',
+                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+              );
+              res.setHeader(
+                'Content-Disposition',
+                `attachment; filename="${fileName}"`,
+              );
+            }
+            next();
+          });
+        },
+        configurePreviewServer(server) {
+          server.middlewares.use((req, res, next) => {
+            const urlPath = (req.url || '').split('?')[0];
+            if (urlPath.toLowerCase().endsWith('.docx')) {
+              const fileName = path.basename(urlPath);
+              res.setHeader(
+                'Content-Type',
+                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+              );
+              res.setHeader(
+                'Content-Disposition',
+                `attachment; filename="${fileName}"`,
+              );
+            }
+            next();
+          });
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
